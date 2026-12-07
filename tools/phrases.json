@@ -2376,6 +2376,491 @@
    "prio": 0
   },
   {
+   "key": "gevonden",
+   "text": "Gevonden!",
+   "prio": 0
+  },
+  {
+   "key": "geef het aan pompom",
+   "text": "Geef het aan Pompom.",
+   "prio": 0
+  },
+  {
+   "key": "mmm, lekker",
+   "text": "Mmm, lekker!",
+   "prio": 0
+  },
+  {
+   "key": "dank je wel",
+   "text": "Dank je wel!",
+   "prio": 0
+  },
+  {
+   "key": "druk op de knop",
+   "text": "Druk op de knop!",
+   "prio": 0
+  },
+  {
+   "key": "mmm, een lekkere smoothie",
+   "text": "Mmm, een lekkere smoothie!",
+   "prio": 0
+  },
+  {
+   "key": "proost",
+   "text": "Proost!",
+   "prio": 0
+  },
+  {
+   "key": "dit is mijn lichaam",
+   "text": "Dit is mijn lichaam.",
+   "prio": 0
+  },
+  {
+   "key": "tik maar",
+   "text": "Tik maar!",
+   "prio": 0
+  },
+  {
+   "key": "tik op de bellen",
+   "text": "Tik op de bellen!",
+   "prio": 0
+  },
+  {
+   "key": "pompom wil een appel",
+   "text": "Pompom wil een appel!",
+   "prio": 0
+  },
+  {
+   "key": "zoek in de mandjes",
+   "text": "Zoek in de mandjes.",
+   "prio": 0
+  },
+  {
+   "key": "dat is een appel",
+   "text": "Dat is een appel.",
+   "prio": 0
+  },
+  {
+   "key": "zoek verder",
+   "text": "Zoek verder!",
+   "prio": 0
+  },
+  {
+   "key": "doe de appel in de blender",
+   "text": "Doe de appel in de blender!",
+   "prio": 0
+  },
+  {
+   "key": "de appel",
+   "text": "De appel!",
+   "prio": 0
+  },
+  {
+   "key": "dat is de appel",
+   "text": "Dat is de appel.",
+   "prio": 0
+  },
+  {
+   "key": "pompom wil een banaan",
+   "text": "Pompom wil een banaan!",
+   "prio": 0
+  },
+  {
+   "key": "dat is een banaan",
+   "text": "Dat is een banaan.",
+   "prio": 0
+  },
+  {
+   "key": "doe de banaan in de blender",
+   "text": "Doe de banaan in de blender!",
+   "prio": 0
+  },
+  {
+   "key": "de banaan",
+   "text": "De banaan!",
+   "prio": 0
+  },
+  {
+   "key": "dat is de banaan",
+   "text": "Dat is de banaan.",
+   "prio": 0
+  },
+  {
+   "key": "pompom wil een aardbei",
+   "text": "Pompom wil een aardbei!",
+   "prio": 0
+  },
+  {
+   "key": "dat is een aardbei",
+   "text": "Dat is een aardbei.",
+   "prio": 0
+  },
+  {
+   "key": "doe de aardbei in de blender",
+   "text": "Doe de aardbei in de blender!",
+   "prio": 0
+  },
+  {
+   "key": "de aardbei",
+   "text": "De aardbei!",
+   "prio": 0
+  },
+  {
+   "key": "dat is de aardbei",
+   "text": "Dat is de aardbei.",
+   "prio": 0
+  },
+  {
+   "key": "pompom wil een peer",
+   "text": "Pompom wil een peer!",
+   "prio": 0
+  },
+  {
+   "key": "dat is een peer",
+   "text": "Dat is een peer.",
+   "prio": 0
+  },
+  {
+   "key": "doe de peer in de blender",
+   "text": "Doe de peer in de blender!",
+   "prio": 0
+  },
+  {
+   "key": "de peer",
+   "text": "De peer!",
+   "prio": 0
+  },
+  {
+   "key": "dat is de peer",
+   "text": "Dat is de peer.",
+   "prio": 0
+  },
+  {
+   "key": "pompom wil een sinaasappel",
+   "text": "Pompom wil een sinaasappel!",
+   "prio": 0
+  },
+  {
+   "key": "dat is een sinaasappel",
+   "text": "Dat is een sinaasappel.",
+   "prio": 0
+  },
+  {
+   "key": "doe de sinaasappel in de blender",
+   "text": "Doe de sinaasappel in de blender!",
+   "prio": 0
+  },
+  {
+   "key": "de sinaasappel",
+   "text": "De sinaasappel!",
+   "prio": 0
+  },
+  {
+   "key": "dat is de sinaasappel",
+   "text": "Dat is de sinaasappel.",
+   "prio": 0
+  },
+  {
+   "key": "pompom wil druiven",
+   "text": "Pompom wil druiven!",
+   "prio": 0
+  },
+  {
+   "key": "dat zijn druiven",
+   "text": "Dat zijn druiven.",
+   "prio": 0
+  },
+  {
+   "key": "doe de druiven in de blender",
+   "text": "Doe de druiven in de blender!",
+   "prio": 0
+  },
+  {
+   "key": "de druiven",
+   "text": "De druiven!",
+   "prio": 0
+  },
+  {
+   "key": "dat is de druiven",
+   "text": "Dat is de druiven.",
+   "prio": 0
+  },
+  {
+   "key": "pompom wil een watermeloen",
+   "text": "Pompom wil een watermeloen!",
+   "prio": 0
+  },
+  {
+   "key": "dat is een watermeloen",
+   "text": "Dat is een watermeloen.",
+   "prio": 0
+  },
+  {
+   "key": "doe de watermeloen in de blender",
+   "text": "Doe de watermeloen in de blender!",
+   "prio": 0
+  },
+  {
+   "key": "de watermeloen",
+   "text": "De watermeloen!",
+   "prio": 0
+  },
+  {
+   "key": "dat is de watermeloen",
+   "text": "Dat is de watermeloen.",
+   "prio": 0
+  },
+  {
+   "key": "pompom wil kersen",
+   "text": "Pompom wil kersen!",
+   "prio": 0
+  },
+  {
+   "key": "dat zijn kersen",
+   "text": "Dat zijn kersen.",
+   "prio": 0
+  },
+  {
+   "key": "doe de kersen in de blender",
+   "text": "Doe de kersen in de blender!",
+   "prio": 0
+  },
+  {
+   "key": "de kersen",
+   "text": "De kersen!",
+   "prio": 0
+  },
+  {
+   "key": "dat is de kersen",
+   "text": "Dat is de kersen.",
+   "prio": 0
+  },
+  {
+   "key": "waar zijn de ogen?",
+   "text": "Waar zijn de ogen?",
+   "prio": 0
+  },
+  {
+   "key": "dat zijn de ogen",
+   "text": "Dat zijn de ogen.",
+   "prio": 0
+  },
+  {
+   "key": "de ogen",
+   "text": "De ogen!",
+   "prio": 0
+  },
+  {
+   "key": "met je ogen kun je kijken",
+   "text": "Met je ogen kun je kijken.",
+   "prio": 0
+  },
+  {
+   "key": "waar is de neus?",
+   "text": "Waar is de neus?",
+   "prio": 0
+  },
+  {
+   "key": "dat is de neus",
+   "text": "Dat is de neus.",
+   "prio": 0
+  },
+  {
+   "key": "de neus",
+   "text": "De neus!",
+   "prio": 0
+  },
+  {
+   "key": "met je neus kun je ruiken",
+   "text": "Met je neus kun je ruiken.",
+   "prio": 0
+  },
+  {
+   "key": "waar is de mond?",
+   "text": "Waar is de mond?",
+   "prio": 0
+  },
+  {
+   "key": "dat is de mond",
+   "text": "Dat is de mond.",
+   "prio": 0
+  },
+  {
+   "key": "de mond",
+   "text": "De mond!",
+   "prio": 0
+  },
+  {
+   "key": "met je mond kun je eten en praten",
+   "text": "Met je mond kun je eten en praten.",
+   "prio": 0
+  },
+  {
+   "key": "waar zijn de oren?",
+   "text": "Waar zijn de oren?",
+   "prio": 0
+  },
+  {
+   "key": "dat zijn de oren",
+   "text": "Dat zijn de oren.",
+   "prio": 0
+  },
+  {
+   "key": "de oren",
+   "text": "De oren!",
+   "prio": 0
+  },
+  {
+   "key": "met je oren kun je horen",
+   "text": "Met je oren kun je horen.",
+   "prio": 0
+  },
+  {
+   "key": "waar is het haar?",
+   "text": "Waar is het haar?",
+   "prio": 0
+  },
+  {
+   "key": "dat is het haar",
+   "text": "Dat is het haar.",
+   "prio": 0
+  },
+  {
+   "key": "het haar",
+   "text": "Het haar!",
+   "prio": 0
+  },
+  {
+   "key": "je haar kun je kammen",
+   "text": "Je haar kun je kammen.",
+   "prio": 0
+  },
+  {
+   "key": "waar zijn de handen?",
+   "text": "Waar zijn de handen?",
+   "prio": 0
+  },
+  {
+   "key": "dat zijn de handen",
+   "text": "Dat zijn de handen.",
+   "prio": 0
+  },
+  {
+   "key": "de handen",
+   "text": "De handen!",
+   "prio": 0
+  },
+  {
+   "key": "met je handen kun je klappen",
+   "text": "Met je handen kun je klappen!",
+   "prio": 0
+  },
+  {
+   "key": "waar zijn de voeten?",
+   "text": "Waar zijn de voeten?",
+   "prio": 0
+  },
+  {
+   "key": "dat zijn de voeten",
+   "text": "Dat zijn de voeten.",
+   "prio": 0
+  },
+  {
+   "key": "de voeten",
+   "text": "De voeten!",
+   "prio": 0
+  },
+  {
+   "key": "met je voeten kun je lopen",
+   "text": "Met je voeten kun je lopen.",
+   "prio": 0
+  },
+  {
+   "key": "waar is de buik?",
+   "text": "Waar is de buik?",
+   "prio": 0
+  },
+  {
+   "key": "dat is de buik",
+   "text": "Dat is de buik.",
+   "prio": 0
+  },
+  {
+   "key": "de buik",
+   "text": "De buik!",
+   "prio": 0
+  },
+  {
+   "key": "kietel, kietel",
+   "text": "Kietel, kietel!",
+   "prio": 0
+  },
+  {
+   "key": "in je buik zit je eten",
+   "text": "In je buik zit je eten.",
+   "prio": 0
+  },
+  {
+   "key": "waar is het hoofd?",
+   "text": "Waar is het hoofd?",
+   "prio": 0
+  },
+  {
+   "key": "dat is het hoofd",
+   "text": "Dat is het hoofd.",
+   "prio": 0
+  },
+  {
+   "key": "het hoofd",
+   "text": "Het hoofd!",
+   "prio": 0
+  },
+  {
+   "key": "op je hoofd zet je een muts",
+   "text": "Op je hoofd zet je een muts.",
+   "prio": 0
+  },
+  {
+   "key": "waar zijn de armen?",
+   "text": "Waar zijn de armen?",
+   "prio": 0
+  },
+  {
+   "key": "dat zijn de armen",
+   "text": "Dat zijn de armen.",
+   "prio": 0
+  },
+  {
+   "key": "de armen",
+   "text": "De armen!",
+   "prio": 0
+  },
+  {
+   "key": "met je armen kun je knuffelen",
+   "text": "Met je armen kun je knuffelen!",
+   "prio": 0
+  },
+  {
+   "key": "waar zijn de benen?",
+   "text": "Waar zijn de benen?",
+   "prio": 0
+  },
+  {
+   "key": "dat zijn de benen",
+   "text": "Dat zijn de benen.",
+   "prio": 0
+  },
+  {
+   "key": "de benen",
+   "text": "De benen!",
+   "prio": 0
+  },
+  {
+   "key": "met je benen kun je springen",
+   "text": "Met je benen kun je springen!",
+   "prio": 0
+  },
+  {
    "key": "de gouden tractor",
    "text": "De gouden tractor!",
    "prio": 0
@@ -6160,6 +6645,461 @@
   {
    "key": "marchewka",
    "text": "Marchewka!",
+   "prio": 0
+  },
+  {
+   "key": "jest",
+   "text": "Jest!",
+   "prio": 0
+  },
+  {
+   "key": "daj to pompomowi",
+   "text": "Daj to Pompomowi.",
+   "prio": 0
+  },
+  {
+   "key": "mniam, pyszne",
+   "text": "Mniam, pyszne!",
+   "prio": 0
+  },
+  {
+   "key": "dziękuję",
+   "text": "Dziękuję!",
+   "prio": 0
+  },
+  {
+   "key": "naciśnij guzik",
+   "text": "Naciśnij guzik!",
+   "prio": 0
+  },
+  {
+   "key": "mniam, pyszny koktajl",
+   "text": "Mniam, pyszny koktajl!",
+   "prio": 0
+  },
+  {
+   "key": "na zdrowie",
+   "text": "Na zdrowie!",
+   "prio": 0
+  },
+  {
+   "key": "to moje ciało",
+   "text": "To moje ciało.",
+   "prio": 0
+  },
+  {
+   "key": "dotykaj",
+   "text": "Dotykaj!",
+   "prio": 0
+  },
+  {
+   "key": "dotknij baniek",
+   "text": "Dotknij baniek!",
+   "prio": 0
+  },
+  {
+   "key": "pompom chce jabłko",
+   "text": "Pompom chce jabłko!",
+   "prio": 0
+  },
+  {
+   "key": "szukaj w koszykach",
+   "text": "Szukaj w koszykach.",
+   "prio": 0
+  },
+  {
+   "key": "to jest jabłko",
+   "text": "To jest jabłko.",
+   "prio": 0
+  },
+  {
+   "key": "szukaj dalej",
+   "text": "Szukaj dalej!",
+   "prio": 0
+  },
+  {
+   "key": "wrzuć jabłko do blendera",
+   "text": "Wrzuć jabłko do blendera!",
+   "prio": 0
+  },
+  {
+   "key": "jabłko",
+   "text": "Jabłko!",
+   "prio": 0
+  },
+  {
+   "key": "pompom chce banana",
+   "text": "Pompom chce banana!",
+   "prio": 0
+  },
+  {
+   "key": "to jest banan",
+   "text": "To jest banan.",
+   "prio": 0
+  },
+  {
+   "key": "wrzuć banana do blendera",
+   "text": "Wrzuć banana do blendera!",
+   "prio": 0
+  },
+  {
+   "key": "banan",
+   "text": "Banan!",
+   "prio": 0
+  },
+  {
+   "key": "pompom chce truskawkę",
+   "text": "Pompom chce truskawkę!",
+   "prio": 0
+  },
+  {
+   "key": "to jest truskawka",
+   "text": "To jest truskawka.",
+   "prio": 0
+  },
+  {
+   "key": "wrzuć truskawkę do blendera",
+   "text": "Wrzuć truskawkę do blendera!",
+   "prio": 0
+  },
+  {
+   "key": "truskawka",
+   "text": "Truskawka!",
+   "prio": 0
+  },
+  {
+   "key": "pompom chce gruszkę",
+   "text": "Pompom chce gruszkę!",
+   "prio": 0
+  },
+  {
+   "key": "to jest gruszka",
+   "text": "To jest gruszka.",
+   "prio": 0
+  },
+  {
+   "key": "wrzuć gruszkę do blendera",
+   "text": "Wrzuć gruszkę do blendera!",
+   "prio": 0
+  },
+  {
+   "key": "gruszka",
+   "text": "Gruszka!",
+   "prio": 0
+  },
+  {
+   "key": "pompom chce pomarańczę",
+   "text": "Pompom chce pomarańczę!",
+   "prio": 0
+  },
+  {
+   "key": "to jest pomarańcza",
+   "text": "To jest pomarańcza.",
+   "prio": 0
+  },
+  {
+   "key": "wrzuć pomarańczę do blendera",
+   "text": "Wrzuć pomarańczę do blendera!",
+   "prio": 0
+  },
+  {
+   "key": "pomarańcza",
+   "text": "Pomarańcza!",
+   "prio": 0
+  },
+  {
+   "key": "pompom chce winogrona",
+   "text": "Pompom chce winogrona!",
+   "prio": 0
+  },
+  {
+   "key": "to są winogrona",
+   "text": "To są winogrona.",
+   "prio": 0
+  },
+  {
+   "key": "wrzuć winogrona do blendera",
+   "text": "Wrzuć winogrona do blendera!",
+   "prio": 0
+  },
+  {
+   "key": "winogrona",
+   "text": "Winogrona!",
+   "prio": 0
+  },
+  {
+   "key": "to jest winogrona",
+   "text": "To jest winogrona.",
+   "prio": 0
+  },
+  {
+   "key": "pompom chce arbuza",
+   "text": "Pompom chce arbuza!",
+   "prio": 0
+  },
+  {
+   "key": "to jest arbuz",
+   "text": "To jest arbuz.",
+   "prio": 0
+  },
+  {
+   "key": "wrzuć arbuza do blendera",
+   "text": "Wrzuć arbuza do blendera!",
+   "prio": 0
+  },
+  {
+   "key": "arbuz",
+   "text": "Arbuz!",
+   "prio": 0
+  },
+  {
+   "key": "pompom chce wiśnie",
+   "text": "Pompom chce wiśnie!",
+   "prio": 0
+  },
+  {
+   "key": "to są wiśnie",
+   "text": "To są wiśnie.",
+   "prio": 0
+  },
+  {
+   "key": "wrzuć wiśnie do blendera",
+   "text": "Wrzuć wiśnie do blendera!",
+   "prio": 0
+  },
+  {
+   "key": "wiśnie",
+   "text": "Wiśnie!",
+   "prio": 0
+  },
+  {
+   "key": "to jest wiśnie",
+   "text": "To jest wiśnie.",
+   "prio": 0
+  },
+  {
+   "key": "gdzie są oczy?",
+   "text": "Gdzie są oczy?",
+   "prio": 0
+  },
+  {
+   "key": "to są oczy",
+   "text": "To są oczy.",
+   "prio": 0
+  },
+  {
+   "key": "oczy",
+   "text": "Oczy!",
+   "prio": 0
+  },
+  {
+   "key": "oczami patrzymy",
+   "text": "Oczami patrzymy.",
+   "prio": 0
+  },
+  {
+   "key": "gdzie jest nos?",
+   "text": "Gdzie jest nos?",
+   "prio": 0
+  },
+  {
+   "key": "to jest nos",
+   "text": "To jest nos.",
+   "prio": 0
+  },
+  {
+   "key": "nos",
+   "text": "Nos!",
+   "prio": 0
+  },
+  {
+   "key": "nosem wąchamy",
+   "text": "Nosem wąchamy.",
+   "prio": 0
+  },
+  {
+   "key": "gdzie jest buzia?",
+   "text": "Gdzie jest buzia?",
+   "prio": 0
+  },
+  {
+   "key": "to jest buzia",
+   "text": "To jest buzia.",
+   "prio": 0
+  },
+  {
+   "key": "buzia",
+   "text": "Buzia!",
+   "prio": 0
+  },
+  {
+   "key": "buzią jemy i mówimy",
+   "text": "Buzią jemy i mówimy.",
+   "prio": 0
+  },
+  {
+   "key": "gdzie są uszy?",
+   "text": "Gdzie są uszy?",
+   "prio": 0
+  },
+  {
+   "key": "to są uszy",
+   "text": "To są uszy.",
+   "prio": 0
+  },
+  {
+   "key": "uszy",
+   "text": "Uszy!",
+   "prio": 0
+  },
+  {
+   "key": "uszami słuchamy",
+   "text": "Uszami słuchamy.",
+   "prio": 0
+  },
+  {
+   "key": "gdzie są włosy?",
+   "text": "Gdzie są włosy?",
+   "prio": 0
+  },
+  {
+   "key": "to są włosy",
+   "text": "To są włosy.",
+   "prio": 0
+  },
+  {
+   "key": "włosy",
+   "text": "Włosy!",
+   "prio": 0
+  },
+  {
+   "key": "włosy czeszemy",
+   "text": "Włosy czeszemy.",
+   "prio": 0
+  },
+  {
+   "key": "gdzie są rączki?",
+   "text": "Gdzie są rączki?",
+   "prio": 0
+  },
+  {
+   "key": "to są rączki",
+   "text": "To są rączki.",
+   "prio": 0
+  },
+  {
+   "key": "rączki",
+   "text": "Rączki!",
+   "prio": 0
+  },
+  {
+   "key": "rączkami klaszczemy",
+   "text": "Rączkami klaszczemy!",
+   "prio": 0
+  },
+  {
+   "key": "gdzie są stópki?",
+   "text": "Gdzie są stópki?",
+   "prio": 0
+  },
+  {
+   "key": "to są stópki",
+   "text": "To są stópki.",
+   "prio": 0
+  },
+  {
+   "key": "stópki",
+   "text": "Stópki!",
+   "prio": 0
+  },
+  {
+   "key": "stópkami chodzimy",
+   "text": "Stópkami chodzimy.",
+   "prio": 0
+  },
+  {
+   "key": "gdzie jest brzuszek?",
+   "text": "Gdzie jest brzuszek?",
+   "prio": 0
+  },
+  {
+   "key": "to jest brzuszek",
+   "text": "To jest brzuszek.",
+   "prio": 0
+  },
+  {
+   "key": "brzuszek",
+   "text": "Brzuszek!",
+   "prio": 0
+  },
+  {
+   "key": "gili, gili",
+   "text": "Gili, gili!",
+   "prio": 0
+  },
+  {
+   "key": "do brzuszka trafia jedzenie",
+   "text": "Do brzuszka trafia jedzenie.",
+   "prio": 0
+  },
+  {
+   "key": "gdzie jest głowa?",
+   "text": "Gdzie jest głowa?",
+   "prio": 0
+  },
+  {
+   "key": "to jest głowa",
+   "text": "To jest głowa.",
+   "prio": 0
+  },
+  {
+   "key": "głowa",
+   "text": "Głowa!",
+   "prio": 0
+  },
+  {
+   "key": "na głowę zakładamy czapkę",
+   "text": "Na głowę zakładamy czapkę.",
+   "prio": 0
+  },
+  {
+   "key": "gdzie są ramiona?",
+   "text": "Gdzie są ramiona?",
+   "prio": 0
+  },
+  {
+   "key": "to są ramiona",
+   "text": "To są ramiona.",
+   "prio": 0
+  },
+  {
+   "key": "ramiona",
+   "text": "Ramiona!",
+   "prio": 0
+  },
+  {
+   "key": "ramionami się przytulamy",
+   "text": "Ramionami się przytulamy!",
+   "prio": 0
+  },
+  {
+   "key": "gdzie są nóżki?",
+   "text": "Gdzie są nóżki?",
+   "prio": 0
+  },
+  {
+   "key": "to są nóżki",
+   "text": "To są nóżki.",
+   "prio": 0
+  },
+  {
+   "key": "nóżki",
+   "text": "Nóżki!",
+   "prio": 0
+  },
+  {
+   "key": "nóżkami skaczemy",
+   "text": "Nóżkami skaczemy!",
    "prio": 0
   },
   {
@@ -10117,6 +11057,491 @@
   {
    "key": "carrot",
    "text": "Carrot!",
+   "prio": 0
+  },
+  {
+   "key": "found it",
+   "text": "Found it!",
+   "prio": 0
+  },
+  {
+   "key": "give it to pompom",
+   "text": "Give it to Pompom.",
+   "prio": 0
+  },
+  {
+   "key": "yum, delicious",
+   "text": "Yum, delicious!",
+   "prio": 0
+  },
+  {
+   "key": "thank you",
+   "text": "Thank you!",
+   "prio": 0
+  },
+  {
+   "key": "press the button",
+   "text": "Press the button!",
+   "prio": 0
+  },
+  {
+   "key": "yum, a yummy smoothie",
+   "text": "Yum, a yummy smoothie!",
+   "prio": 0
+  },
+  {
+   "key": "cheers",
+   "text": "Cheers!",
+   "prio": 0
+  },
+  {
+   "key": "this is my body",
+   "text": "This is my body.",
+   "prio": 0
+  },
+  {
+   "key": "tap away",
+   "text": "Tap away!",
+   "prio": 0
+  },
+  {
+   "key": "tap the bubbles",
+   "text": "Tap the bubbles!",
+   "prio": 0
+  },
+  {
+   "key": "pompom wants an apple",
+   "text": "Pompom wants an apple!",
+   "prio": 0
+  },
+  {
+   "key": "look in the baskets",
+   "text": "Look in the baskets.",
+   "prio": 0
+  },
+  {
+   "key": "that is an apple",
+   "text": "That is an apple.",
+   "prio": 0
+  },
+  {
+   "key": "keep looking",
+   "text": "Keep looking!",
+   "prio": 0
+  },
+  {
+   "key": "put the apple in the blender",
+   "text": "Put the apple in the blender!",
+   "prio": 0
+  },
+  {
+   "key": "the apple",
+   "text": "The apple!",
+   "prio": 0
+  },
+  {
+   "key": "that is the apple",
+   "text": "That is the apple.",
+   "prio": 0
+  },
+  {
+   "key": "pompom wants a banana",
+   "text": "Pompom wants a banana!",
+   "prio": 0
+  },
+  {
+   "key": "that is a banana",
+   "text": "That is a banana.",
+   "prio": 0
+  },
+  {
+   "key": "put the banana in the blender",
+   "text": "Put the banana in the blender!",
+   "prio": 0
+  },
+  {
+   "key": "the banana",
+   "text": "The banana!",
+   "prio": 0
+  },
+  {
+   "key": "that is the banana",
+   "text": "That is the banana.",
+   "prio": 0
+  },
+  {
+   "key": "pompom wants a strawberry",
+   "text": "Pompom wants a strawberry!",
+   "prio": 0
+  },
+  {
+   "key": "that is a strawberry",
+   "text": "That is a strawberry.",
+   "prio": 0
+  },
+  {
+   "key": "put the strawberry in the blender",
+   "text": "Put the strawberry in the blender!",
+   "prio": 0
+  },
+  {
+   "key": "the strawberry",
+   "text": "The strawberry!",
+   "prio": 0
+  },
+  {
+   "key": "that is the strawberry",
+   "text": "That is the strawberry.",
+   "prio": 0
+  },
+  {
+   "key": "pompom wants a pear",
+   "text": "Pompom wants a pear!",
+   "prio": 0
+  },
+  {
+   "key": "that is a pear",
+   "text": "That is a pear.",
+   "prio": 0
+  },
+  {
+   "key": "put the pear in the blender",
+   "text": "Put the pear in the blender!",
+   "prio": 0
+  },
+  {
+   "key": "the pear",
+   "text": "The pear!",
+   "prio": 0
+  },
+  {
+   "key": "that is the pear",
+   "text": "That is the pear.",
+   "prio": 0
+  },
+  {
+   "key": "pompom wants an orange",
+   "text": "Pompom wants an orange!",
+   "prio": 0
+  },
+  {
+   "key": "that is an orange",
+   "text": "That is an orange.",
+   "prio": 0
+  },
+  {
+   "key": "put the orange in the blender",
+   "text": "Put the orange in the blender!",
+   "prio": 0
+  },
+  {
+   "key": "the orange",
+   "text": "The orange!",
+   "prio": 0
+  },
+  {
+   "key": "that is the orange",
+   "text": "That is the orange.",
+   "prio": 0
+  },
+  {
+   "key": "pompom wants some grapes",
+   "text": "Pompom wants some grapes!",
+   "prio": 0
+  },
+  {
+   "key": "those are grapes",
+   "text": "Those are grapes.",
+   "prio": 0
+  },
+  {
+   "key": "put the grapes in the blender",
+   "text": "Put the grapes in the blender!",
+   "prio": 0
+  },
+  {
+   "key": "the grapes",
+   "text": "The grapes!",
+   "prio": 0
+  },
+  {
+   "key": "that is the grapes",
+   "text": "That is the grapes.",
+   "prio": 0
+  },
+  {
+   "key": "pompom wants a watermelon",
+   "text": "Pompom wants a watermelon!",
+   "prio": 0
+  },
+  {
+   "key": "that is a watermelon",
+   "text": "That is a watermelon.",
+   "prio": 0
+  },
+  {
+   "key": "put the watermelon in the blender",
+   "text": "Put the watermelon in the blender!",
+   "prio": 0
+  },
+  {
+   "key": "the watermelon",
+   "text": "The watermelon!",
+   "prio": 0
+  },
+  {
+   "key": "that is the watermelon",
+   "text": "That is the watermelon.",
+   "prio": 0
+  },
+  {
+   "key": "pompom wants some cherries",
+   "text": "Pompom wants some cherries!",
+   "prio": 0
+  },
+  {
+   "key": "those are cherries",
+   "text": "Those are cherries.",
+   "prio": 0
+  },
+  {
+   "key": "put the cherries in the blender",
+   "text": "Put the cherries in the blender!",
+   "prio": 0
+  },
+  {
+   "key": "the cherries",
+   "text": "The cherries!",
+   "prio": 0
+  },
+  {
+   "key": "that is the cherries",
+   "text": "That is the cherries.",
+   "prio": 0
+  },
+  {
+   "key": "where are the eyes?",
+   "text": "Where are the eyes?",
+   "prio": 0
+  },
+  {
+   "key": "those are the eyes",
+   "text": "Those are the eyes.",
+   "prio": 0
+  },
+  {
+   "key": "the eyes",
+   "text": "The eyes!",
+   "prio": 0
+  },
+  {
+   "key": "you see with your eyes",
+   "text": "You see with your eyes.",
+   "prio": 0
+  },
+  {
+   "key": "where is the nose?",
+   "text": "Where is the nose?",
+   "prio": 0
+  },
+  {
+   "key": "that is the nose",
+   "text": "That is the nose.",
+   "prio": 0
+  },
+  {
+   "key": "the nose",
+   "text": "The nose!",
+   "prio": 0
+  },
+  {
+   "key": "you smell with your nose",
+   "text": "You smell with your nose.",
+   "prio": 0
+  },
+  {
+   "key": "where is the mouth?",
+   "text": "Where is the mouth?",
+   "prio": 0
+  },
+  {
+   "key": "that is the mouth",
+   "text": "That is the mouth.",
+   "prio": 0
+  },
+  {
+   "key": "the mouth",
+   "text": "The mouth!",
+   "prio": 0
+  },
+  {
+   "key": "you eat and talk with your mouth",
+   "text": "You eat and talk with your mouth.",
+   "prio": 0
+  },
+  {
+   "key": "where are the ears?",
+   "text": "Where are the ears?",
+   "prio": 0
+  },
+  {
+   "key": "those are the ears",
+   "text": "Those are the ears.",
+   "prio": 0
+  },
+  {
+   "key": "the ears",
+   "text": "The ears!",
+   "prio": 0
+  },
+  {
+   "key": "you hear with your ears",
+   "text": "You hear with your ears.",
+   "prio": 0
+  },
+  {
+   "key": "where is the hair?",
+   "text": "Where is the hair?",
+   "prio": 0
+  },
+  {
+   "key": "that is the hair",
+   "text": "That is the hair.",
+   "prio": 0
+  },
+  {
+   "key": "the hair",
+   "text": "The hair!",
+   "prio": 0
+  },
+  {
+   "key": "you comb your hair",
+   "text": "You comb your hair.",
+   "prio": 0
+  },
+  {
+   "key": "where are the hands?",
+   "text": "Where are the hands?",
+   "prio": 0
+  },
+  {
+   "key": "those are the hands",
+   "text": "Those are the hands.",
+   "prio": 0
+  },
+  {
+   "key": "the hands",
+   "text": "The hands!",
+   "prio": 0
+  },
+  {
+   "key": "you clap with your hands",
+   "text": "You clap with your hands!",
+   "prio": 0
+  },
+  {
+   "key": "where are the feet?",
+   "text": "Where are the feet?",
+   "prio": 0
+  },
+  {
+   "key": "those are the feet",
+   "text": "Those are the feet.",
+   "prio": 0
+  },
+  {
+   "key": "the feet",
+   "text": "The feet!",
+   "prio": 0
+  },
+  {
+   "key": "you walk with your feet",
+   "text": "You walk with your feet.",
+   "prio": 0
+  },
+  {
+   "key": "where is the belly?",
+   "text": "Where is the belly?",
+   "prio": 0
+  },
+  {
+   "key": "that is the belly",
+   "text": "That is the belly.",
+   "prio": 0
+  },
+  {
+   "key": "the belly",
+   "text": "The belly!",
+   "prio": 0
+  },
+  {
+   "key": "tickle, tickle",
+   "text": "Tickle, tickle!",
+   "prio": 0
+  },
+  {
+   "key": "your food goes in your belly",
+   "text": "Your food goes in your belly.",
+   "prio": 0
+  },
+  {
+   "key": "where is the head?",
+   "text": "Where is the head?",
+   "prio": 0
+  },
+  {
+   "key": "that is the head",
+   "text": "That is the head.",
+   "prio": 0
+  },
+  {
+   "key": "the head",
+   "text": "The head!",
+   "prio": 0
+  },
+  {
+   "key": "you wear a hat on your head",
+   "text": "You wear a hat on your head.",
+   "prio": 0
+  },
+  {
+   "key": "where are the arms?",
+   "text": "Where are the arms?",
+   "prio": 0
+  },
+  {
+   "key": "those are the arms",
+   "text": "Those are the arms.",
+   "prio": 0
+  },
+  {
+   "key": "the arms",
+   "text": "The arms!",
+   "prio": 0
+  },
+  {
+   "key": "you hug with your arms",
+   "text": "You hug with your arms!",
+   "prio": 0
+  },
+  {
+   "key": "where are the legs?",
+   "text": "Where are the legs?",
+   "prio": 0
+  },
+  {
+   "key": "those are the legs",
+   "text": "Those are the legs.",
+   "prio": 0
+  },
+  {
+   "key": "the legs",
+   "text": "The legs!",
+   "prio": 0
+  },
+  {
+   "key": "you jump with your legs",
+   "text": "You jump with your legs!",
    "prio": 0
   },
   {

@@ -127,3 +127,40 @@ const RamadanArt = {
   date: () => `<svg viewBox="0 0 60 40"><g stroke="#22303f" stroke-width="2.5"><ellipse cx="30" cy="20" rx="26" ry="14" fill="#7b3f1d"/><path d="M14 16 Q28 10 44 14" fill="none" stroke="#a0582c" stroke-width="3"/></g></svg>`,
   glass: full => `<svg viewBox="0 0 60 80"><g stroke="#22303f" stroke-width="3" stroke-linejoin="round"><path d="M8 6 H52 L46 74 H14 Z" fill="rgba(220,240,255,.6)"/>${full ? '<path d="M11 26 H49 L46 74 H14 Z" fill="#7cc8ff" stroke="none"/><path d="M11 26 H49" stroke="#fff" stroke-width="3"/>' : ''}</g></svg>`
 };
+
+/* Fruit (viewBox 0 0 100 100) and a friendly child for the body-parts game */
+const FruitArt = (() => {
+  const OL = '#22303f';
+  const w = inner => `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" class="fruit"><g stroke="${OL}" stroke-width="3" stroke-linejoin="round" stroke-linecap="round">${inner}</g></svg>`;
+  const F = {
+    apple: () => Art.food('apple'),
+    banana: () => w(`<path d="M16 28 Q18 80 68 86 Q86 88 92 78 Q62 74 44 58 Q30 44 30 24 Z" fill="#ffd60a"/><path d="M26 30 Q30 62 62 76" fill="none" stroke="#e0a800" stroke-width="2.5"/><path d="M26 24 L28 12 L36 22 Z" fill="#6b4423"/>`),
+    strawberry: () => w(`<path d="M50 94 Q12 64 16 40 Q20 22 50 26 Q80 22 84 40 Q88 64 50 94 Z" fill="#e63946"/>${[[34, 44], [50, 40], [66, 44], [40, 58], [58, 58], [50, 74], [30, 52], [70, 52]].map(([x, y]) => `<ellipse cx="${x}" cy="${y}" rx="2" ry="3" fill="#ffd60a" stroke="none"/>`).join('')}<path d="M28 28 L38 14 L50 24 L62 14 L72 28 Q50 38 28 28 Z" fill="#2a9d3f"/>`),
+    pear: () => w(`<path d="M50 22 Q40 22 40 40 Q40 50 30 60 Q20 74 30 86 Q40 96 50 96 Q60 96 70 86 Q80 74 70 60 Q60 50 60 40 Q60 22 50 22 Z" fill="#c5d86d"/><path d="M50 22 Q50 12 56 6" fill="none" stroke="#6b4423" stroke-width="4"/><path d="M54 14 Q68 6 76 14 Q66 22 54 14 Z" fill="#2a9d3f"/><ellipse cx="38" cy="70" rx="5" ry="8" fill="#fff" opacity=".4" stroke="none"/>`),
+    orange: () => w(`<circle cx="50" cy="56" r="38" fill="#ff9f1c"/>${[[38, 46], [60, 52], [46, 68], [66, 70], [34, 62]].map(([x, y]) => `<circle cx="${x}" cy="${y}" r="1.6" fill="#d96b00" stroke="none"/>`).join('')}<path d="M50 18 Q60 6 74 12 Q66 24 50 18 Z" fill="#2a9d3f"/>`),
+    grapes: () => w(`<path d="M50 20 Q52 10 60 6" fill="none" stroke="#6b4423" stroke-width="4"/><path d="M54 14 Q70 6 80 16 Q66 24 54 14 Z" fill="#2a9d3f"/>${[[34, 30], [50, 28], [66, 30], [26, 46], [42, 44], [58, 44], [74, 46], [34, 60], [50, 60], [66, 60], [42, 75], [58, 75], [50, 89]].map(([x, y]) => `<circle cx="${x}" cy="${y}" r="10" fill="#8e44ad"/>`).join('')}`),
+    watermelon: () => w(`<path d="M6 34 Q50 110 94 34 Z" fill="#ff4d6d"/><path d="M6 34 Q50 110 94 34" fill="none" stroke="#2a9d3f" stroke-width="9"/><path d="M6 34 Q50 110 94 34" fill="none" stroke="${OL}" stroke-width="2"/><path d="M6 34 H94" fill="none"/>${[[30, 46], [50, 50], [70, 46], [40, 62], [60, 62], [50, 76]].map(([x, y]) => `<ellipse cx="${x}" cy="${y}" rx="2.5" ry="4" fill="${OL}" stroke="none"/>`).join('')}`),
+    cherry: () => w(`<path d="M34 66 Q40 30 62 12 M68 70 Q66 34 62 12" fill="none" stroke="#6b4423" stroke-width="4"/><path d="M62 12 Q78 4 86 16 Q74 22 62 12 Z" fill="#2a9d3f"/><circle cx="32" cy="74" r="17" fill="#c1121f"/><circle cx="68" cy="76" r="17" fill="#c1121f"/><circle cx="26" cy="68" r="4" fill="#fff" opacity=".5" stroke="none"/><circle cx="62" cy="70" r="4" fill="#fff" opacity=".5" stroke="none"/>`)
+  };
+  // a cartoon child; every part carries data-part (tap targets)
+  function child() {
+    const skin = '#e8b48a', skinD = '#d39a6f';
+    return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 320" class="child"><g stroke="${OL}" stroke-width="3.5" stroke-linejoin="round" stroke-linecap="round">
+      <g data-part="legs"><rect x="68" y="212" width="28" height="74" rx="10" fill="#3a86ff"/><rect x="104" y="212" width="28" height="74" rx="10" fill="#3a86ff"/></g>
+      <g data-part="feet"><ellipse cx="78" cy="294" rx="24" ry="13" fill="#e63946"/><ellipse cx="122" cy="294" rx="24" ry="13" fill="#e63946"/><path d="M62 296 H94 M106 296 H138" stroke="#fff" stroke-width="3"/></g>
+      <g data-part="arms"><path d="M58 142 Q30 160 28 206" fill="none" stroke="${OL}" stroke-width="26"/><path d="M58 142 Q30 160 28 206" fill="none" stroke="#ffbe0b" stroke-width="19"/>
+        <path d="M142 142 Q170 160 172 206" fill="none" stroke="${OL}" stroke-width="26"/><path d="M142 142 Q170 160 172 206" fill="none" stroke="#ffbe0b" stroke-width="19"/></g>
+      <g data-part="hands"><circle cx="28" cy="218" r="15" fill="${skin}"/><circle cx="172" cy="218" r="15" fill="${skin}"/><path d="M18 210 v-6 M24 206 v-6 M32 206 v-6 M182 210 v-6 M176 206 v-6 M168 206 v-6" stroke="${OL}" stroke-width="3"/></g>
+      <rect x="88" y="120" width="24" height="18" fill="${skin}"/>
+      <g data-part="belly"><path d="M54 140 Q100 122 146 140 L150 214 Q100 226 50 214 Z" fill="#ffbe0b"/><ellipse cx="100" cy="182" rx="26" ry="20" fill="#ffd166" stroke="none"/><circle cx="100" cy="184" r="3" fill="${OL}" stroke="none"/></g>
+      <g data-part="ears"><circle cx="46" cy="84" r="13" fill="${skin}"/><circle cx="154" cy="84" r="13" fill="${skin}"/><path d="M44 80 q4 4 0 8 M156 80 q-4 4 0 8" fill="none" stroke="${skinD}" stroke-width="3"/></g>
+      <g data-part="head"><circle cx="100" cy="80" r="54" fill="${skin}"/></g>
+      <g data-part="hair"><path d="M46 74 Q44 22 100 20 Q156 22 154 74 Q140 46 118 44 Q122 54 112 58 Q100 40 76 46 Q60 50 46 74 Z" fill="#6b4423"/></g>
+      <g data-part="eyes"><ellipse cx="80" cy="80" rx="11" ry="13" fill="#fff"/><ellipse cx="120" cy="80" rx="11" ry="13" fill="#fff"/><circle cx="82" cy="83" r="6.5" fill="${OL}" stroke="none"/><circle cx="122" cy="83" r="6.5" fill="${OL}" stroke="none"/><circle cx="84" cy="80" r="2.4" fill="#fff" stroke="none"/><circle cx="124" cy="80" r="2.4" fill="#fff" stroke="none"/></g>
+      <g data-part="nose"><path d="M100 90 Q92 104 100 106 Q108 104 100 90 Z" fill="${skinD}" stroke-width="2.5"/></g>
+      <ellipse cx="68" cy="102" rx="8" ry="5" fill="#ff8fab" opacity=".6" stroke="none"/><ellipse cx="132" cy="102" rx="8" ry="5" fill="#ff8fab" opacity=".6" stroke="none"/>
+      <g data-part="mouth"><path d="M84 112 Q100 132 116 112 Z" fill="#7a2840"/><path d="M88 113 H112 L110 118 H90 Z" fill="#fff" stroke-width="1.5"/></g>
+    </g></svg>`;
+  }
+  return { fruit: id => F[id](), child };
+})();

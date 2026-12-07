@@ -5,13 +5,13 @@ const { splitSentences, voiceKey } = require('../js/voicekey.js');
 function load(kidId) {
   const ctx = { window: { KID: kidId } }; vm.createContext(ctx);
   vm.runInContext(fs.readFileSync(path.join(__dirname, '../js/kid.js'), 'utf8') + ';\n' + fs.readFileSync(path.join(__dirname, '../js/i18n.js'), 'utf8') +
-    '\n;Object.assign(globalThis,{KIDS,LANGS,VEHICLES,ALL_VEHICLES,ANIMALS,ALL_ANIMALS,NOUNS,COLORS,SIZES,NUMBERS,PARTS,PLACES,FOODS,SHAPES,P,W,cap,TOYS,TOY_PLACES,CLOTHES,WEATHERS});', ctx);
+    '\n;Object.assign(globalThis,{KIDS,LANGS,VEHICLES,ALL_VEHICLES,ANIMALS,ALL_ANIMALS,NOUNS,COLORS,SIZES,NUMBERS,PARTS,PLACES,FOODS,SHAPES,P,W,cap,TOYS,TOY_PLACES,CLOTHES,WEATHERS,FRUITS,BODY});', ctx);
   return ctx;
 }
 const KIDS = load('malik').KIDS;
 const out = {};
 for (const kidId of Object.keys(KIDS)) {
-const { LANGS, VEHICLES, ALL_VEHICLES, ANIMALS, ALL_ANIMALS, NOUNS, COLORS, SIZES, NUMBERS, PARTS, PLACES, FOODS, SHAPES, P, W, cap, TOYS, TOY_PLACES, CLOTHES, WEATHERS } = load(kidId);
+const { LANGS, VEHICLES, ALL_VEHICLES, ANIMALS, ALL_ANIMALS, NOUNS, COLORS, SIZES, NUMBERS, PARTS, PLACES, FOODS, SHAPES, P, W, cap, TOYS, TOY_PLACES, CLOTHES, WEATHERS, FRUITS, BODY } = load(kidId);
 for (const L of LANGS) {
   const S = new Set(), LATER = new Set();
   const add = (...xs) => xs.forEach(x => S.add(x));
@@ -53,6 +53,10 @@ for (const L of LANGS) {
   for (const c of Object.keys(COLORS)) add(P.whereBall[L](c), P.foundEgg[L](c), P.findEgg[L](c), P.whereLantern[L](c), cap(COLORS[c].word[L]) + '.');
   for (let n = 1; n <= 10; n++) { add(P.cookiesIn[L](n), P.easterHi[L](n), P.rmDates[L](n)); }
   add(cap(FOODS.carrot.word[L]) + '!');
+  // v4: fruit, body parts, chibi bubbles
+  ['foundIt', 'yumThanks', 'pressButton', 'smoothieDone', 'bodyHi', 'chibiPlay'].forEach(k => add(P[k][L]));
+  for (const f of Object.keys(FRUITS)) add(P.pompomWants[L](f), P.keepLooking[L](f), P.putBlender[L](f), cap(FRUITS[f].the[L]) + '!', P.thatIs[L](FRUITS[f].the[L]));
+  for (const b of Object.keys(BODY)) add(BODY[b].q[L], BODY[b].is[L], cap(BODY[b].the[L]) + '!', BODY[b].fact[L]);
   // unlock names ("De gouden tractor!")
   for (const [id, sp] of [['tractor', 'gold'], ['plane', 'gold']]) add(cap(W.adj(id, L, { nl: 'gouden', pl: ['złoty', 'złota'], en: 'golden' })) + '!');
   for (const [id, sp] of [['bus', 'pink'], ['car', 'purple'], ['truck', 'black'], ['cow', 'pink'], ['helicopter', 'green'], ['excavator', 'red']]) add(cap(W.adj(id, L, COLORS[sp].adj)) + '!');

@@ -29,7 +29,7 @@ Speech.rate = Store.d.rate;
 Sound.enabled = Store.d.sfx;
 
 const PTS_PER_LEVEL = 5;
-const APP_VERSION = 'v13';
+const APP_VERSION = 'v14';
 
 /* ---------------- rewards: new things unlock as he earns stars ---------------- */
 const Rewards = (() => {
@@ -383,7 +383,7 @@ const App = (() => {
     explore: 'vehicles', find: 'vehicles', sounds: 'vehicles', shadows: 'vehicles', places: 'vehicles', wash: 'vehicles',
     traffic: 'vehicles', garage: 'vehicles', drive: 'vehicles', puzzle: 'vehicles',
     farm: 'farm', moo: 'farm', feed: 'farm', apuzzle: 'farm', ashadows: 'farm',
-    colors: 'learn', count: 'learn', size: 'learn', shapes: 'learn', music: 'learn',
+    fruit: 'learn', body: 'learn', colors: 'learn', count: 'learn', size: 'learn', shapes: 'learn', music: 'learn',
     teeth: 'home', hands: 'home', tidy: 'home', dress: 'home',
     xmas: 'party', sint: 'party', easter: 'party', lantern: 'party'
   };
@@ -395,7 +395,7 @@ const App = (() => {
     party: () => Art2.item('present', '#ff4d6d')
   };
   const ORDER = ['explore', 'find', 'sounds', 'garage', 'traffic', 'drive', 'puzzle', 'shadows', 'places', 'wash',
-    'farm', 'moo', 'feed', 'apuzzle', 'ashadows', 'colors', 'count', 'size', 'shapes', 'music', 'chibibubbles',
+    'farm', 'moo', 'feed', 'apuzzle', 'ashadows', 'fruit', 'body', 'colors', 'count', 'size', 'shapes', 'music', 'chibibubbles',
     'teeth', 'hands', 'tidy', 'dress', 'xmas', 'sint', 'easter', 'lantern'];
   function register(g) { g.cat = g.cat || CAT_OF[g.id] || 'learn'; games.push(g); }
 

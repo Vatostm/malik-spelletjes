@@ -408,3 +408,49 @@ Object.assign(CATEGORIES, {
   home:  { nl: 'Thuis', pl: 'Dom', en: 'Home' },
   party: { nl: 'Feest', pl: 'Święta', en: 'Party' }
 });
+
+/* =========================================================
+   v4: fruit & body parts
+   ========================================================= */
+const FRUITS = {
+  apple:      { color: '#e63946', the: { nl: 'de appel', pl: 'jabłko', en: 'the apple' },       want: { nl: 'een appel', pl: 'jabłko', en: 'an apple' },          acc: 'jabłko' },
+  banana:     { color: '#ffd60a', the: { nl: 'de banaan', pl: 'banan', en: 'the banana' },      want: { nl: 'een banaan', pl: 'banana', en: 'a banana' },         acc: 'banana' },
+  strawberry: { color: '#ff4d6d', the: { nl: 'de aardbei', pl: 'truskawka', en: 'the strawberry' }, want: { nl: 'een aardbei', pl: 'truskawkę', en: 'a strawberry' }, acc: 'truskawkę' },
+  pear:       { color: '#c5d86d', the: { nl: 'de peer', pl: 'gruszka', en: 'the pear' },       want: { nl: 'een peer', pl: 'gruszkę', en: 'a pear' },            acc: 'gruszkę' },
+  orange:     { color: '#ff9f1c', the: { nl: 'de sinaasappel', pl: 'pomarańcza', en: 'the orange' }, want: { nl: 'een sinaasappel', pl: 'pomarańczę', en: 'an orange' }, acc: 'pomarańczę' },
+  grapes:     { color: '#8e44ad', the: { nl: 'de druiven', pl: 'winogrona', en: 'the grapes' }, want: { nl: 'druiven', pl: 'winogrona', en: 'some grapes' },       acc: 'winogrona' },
+  watermelon: { color: '#ff4d6d', the: { nl: 'de watermeloen', pl: 'arbuz', en: 'the watermelon' }, want: { nl: 'een watermeloen', pl: 'arbuza', en: 'a watermelon' }, acc: 'arbuza' },
+  cherry:     { color: '#c1121f', the: { nl: 'de kersen', pl: 'wiśnie', en: 'the cherries' },  want: { nl: 'kersen', pl: 'wiśnie', en: 'some cherries' },         acc: 'wiśnie' }
+};
+const BODY = {
+  eyes:  { q: { nl: 'Waar zijn de ogen?', pl: 'Gdzie są oczy?', en: 'Where are the eyes?' }, is: { nl: 'Dat zijn de ogen.', pl: 'To są oczy.', en: 'Those are the eyes.' }, the: { nl: 'de ogen', pl: 'oczy', en: 'the eyes' }, fact: { nl: 'Met je ogen kun je kijken.', pl: 'Oczami patrzymy.', en: 'You see with your eyes.' } },
+  nose:  { q: { nl: 'Waar is de neus?', pl: 'Gdzie jest nos?', en: 'Where is the nose?' }, is: { nl: 'Dat is de neus.', pl: 'To jest nos.', en: 'That is the nose.' }, the: { nl: 'de neus', pl: 'nos', en: 'the nose' }, fact: { nl: 'Met je neus kun je ruiken.', pl: 'Nosem wąchamy.', en: 'You smell with your nose.' } },
+  mouth: { q: { nl: 'Waar is de mond?', pl: 'Gdzie jest buzia?', en: 'Where is the mouth?' }, is: { nl: 'Dat is de mond.', pl: 'To jest buzia.', en: 'That is the mouth.' }, the: { nl: 'de mond', pl: 'buzia', en: 'the mouth' }, fact: { nl: 'Met je mond kun je eten en praten.', pl: 'Buzią jemy i mówimy.', en: 'You eat and talk with your mouth.' } },
+  ears:  { q: { nl: 'Waar zijn de oren?', pl: 'Gdzie są uszy?', en: 'Where are the ears?' }, is: { nl: 'Dat zijn de oren.', pl: 'To są uszy.', en: 'Those are the ears.' }, the: { nl: 'de oren', pl: 'uszy', en: 'the ears' }, fact: { nl: 'Met je oren kun je horen.', pl: 'Uszami słuchamy.', en: 'You hear with your ears.' } },
+  hair:  { q: { nl: 'Waar is het haar?', pl: 'Gdzie są włosy?', en: 'Where is the hair?' }, is: { nl: 'Dat is het haar.', pl: 'To są włosy.', en: 'That is the hair.' }, the: { nl: 'het haar', pl: 'włosy', en: 'the hair' }, fact: { nl: 'Je haar kun je kammen.', pl: 'Włosy czeszemy.', en: 'You comb your hair.' } },
+  hands: { q: { nl: 'Waar zijn de handen?', pl: 'Gdzie są rączki?', en: 'Where are the hands?' }, is: { nl: 'Dat zijn de handen.', pl: 'To są rączki.', en: 'Those are the hands.' }, the: { nl: 'de handen', pl: 'rączki', en: 'the hands' }, fact: { nl: 'Met je handen kun je klappen!', pl: 'Rączkami klaszczemy!', en: 'You clap with your hands!' } },
+  feet:  { q: { nl: 'Waar zijn de voeten?', pl: 'Gdzie są stópki?', en: 'Where are the feet?' }, is: { nl: 'Dat zijn de voeten.', pl: 'To są stópki.', en: 'Those are the feet.' }, the: { nl: 'de voeten', pl: 'stópki', en: 'the feet' }, fact: { nl: 'Met je voeten kun je lopen.', pl: 'Stópkami chodzimy.', en: 'You walk with your feet.' } },
+  belly: { q: { nl: 'Waar is de buik?', pl: 'Gdzie jest brzuszek?', en: 'Where is the belly?' }, is: { nl: 'Dat is de buik.', pl: 'To jest brzuszek.', en: 'That is the belly.' }, the: { nl: 'de buik', pl: 'brzuszek', en: 'the belly' }, fact: { nl: 'Kietel, kietel! In je buik zit je eten.', pl: 'Gili, gili! Do brzuszka trafia jedzenie.', en: 'Tickle, tickle! Your food goes in your belly.' } },
+  head:  { q: { nl: 'Waar is het hoofd?', pl: 'Gdzie jest głowa?', en: 'Where is the head?' }, is: { nl: 'Dat is het hoofd.', pl: 'To jest głowa.', en: 'That is the head.' }, the: { nl: 'het hoofd', pl: 'głowa', en: 'the head' }, fact: { nl: 'Op je hoofd zet je een muts.', pl: 'Na głowę zakładamy czapkę.', en: 'You wear a hat on your head.' } },
+  arms:  { q: { nl: 'Waar zijn de armen?', pl: 'Gdzie są ramiona?', en: 'Where are the arms?' }, is: { nl: 'Dat zijn de armen.', pl: 'To są ramiona.', en: 'Those are the arms.' }, the: { nl: 'de armen', pl: 'ramiona', en: 'the arms' }, fact: { nl: 'Met je armen kun je knuffelen!', pl: 'Ramionami się przytulamy!', en: 'You hug with your arms!' } },
+  legs:  { q: { nl: 'Waar zijn de benen?', pl: 'Gdzie są nóżki?', en: 'Where are the legs?' }, is: { nl: 'Dat zijn de benen.', pl: 'To są nóżki.', en: 'Those are the legs.' }, the: { nl: 'de benen', pl: 'nóżki', en: 'the legs' }, fact: { nl: 'Met je benen kun je springen!', pl: 'Nóżkami skaczemy!', en: 'You jump with your legs!' } }
+};
+Object.assign(P, {
+  pompomWants: { nl: f => `Pompom wil ${FRUITS[f].want.nl}! Zoek in de mandjes.`, pl: f => `Pompom chce ${FRUITS[f].want.pl}! Szukaj w koszykach.`, en: f => `Pompom wants ${FRUITS[f].want.en}! Look in the baskets.` },
+  foundIt: { nl: 'Gevonden! Geef het aan Pompom.', pl: 'Jest! Daj to Pompomowi.', en: 'Found it! Give it to Pompom.' },
+  keepLooking: {
+    nl: f => `${['grapes', 'cherry'].includes(f) ? 'Dat zijn' : 'Dat is'} ${FRUITS[f].want.nl}. Zoek verder!`,
+    pl: f => `${['grapes', 'cherry'].includes(f) ? 'To są' : 'To jest'} ${FRUITS[f].the.pl}. Szukaj dalej!`,
+    en: f => (['grapes', 'cherry'].includes(f) ? `Those are ${FRUITS[f].the.en.replace('the ', '')}` : `That is ${FRUITS[f].want.en}`) + '. Keep looking!'
+  },
+  yumThanks: { nl: 'Mmm, lekker! Dank je wel!', pl: 'Mniam, pyszne! Dziękuję!', en: 'Yum, delicious! Thank you!' },
+  putBlender: { nl: f => `Doe ${FRUITS[f].the.nl} in de blender!`, pl: f => `Wrzuć ${FRUITS[f].acc} do blendera!`, en: f => `Put ${FRUITS[f].the.en} in the blender!` },
+  pressButton: { nl: 'Druk op de knop!', pl: 'Naciśnij guzik!', en: 'Press the button!' },
+  smoothieDone: { nl: 'Mmm, een lekkere smoothie! Proost!', pl: 'Mniam, pyszny koktajl! Na zdrowie!', en: 'Yum, a yummy smoothie! Cheers!' },
+  bodyHi: { nl: 'Dit is mijn lichaam. Tik maar!', pl: 'To moje ciało. Dotykaj!', en: 'This is my body. Tap away!' },
+  chibiPlay: { nl: 'Tik op de bellen!', pl: 'Dotknij baniek!', en: 'Tap the bubbles!' }
+});
+Object.assign(GAME_TITLES, {
+  fruit: { nl: 'Fruit', pl: 'Owoce', en: 'Fruit' },
+  body:  { nl: 'Mijn lichaam', pl: 'Moje ciało', en: 'My body' }
+});

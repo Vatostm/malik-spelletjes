@@ -352,6 +352,11 @@ const Sound = (() => {
     },
     brake() { if (playBuf('ui-brake', { vol: 0.6 })) return; if (!ready()) return; noise(now(), 0.45, 0.15, { f: [3500, [0.45, 2500]], q: 8, a: 0.02, r: 0.15 }); },
     honk() { if (playBuf('car', { vol: 0.8 })) return; if (!ready()) return; const t = now(); horn(t, [420, 525], 0.14); horn(t + 0.2, [420, 525], 0.2); },
+    blend() {
+      if (playBuf('ui-brush', { rate: 0.7, vol: 0.85, dur: 1.6 })) return;
+      if (!ready()) return;
+      tone('sawtooth', [90, [0.3, 140], [1.5, 120]], now(), 1.6, 0.12, { lp: 900, a: 0.05, r: 0.2 });
+    },
     giggle() {
       if (playBuf('ui-giggle', { vol: 0.8 })) return;
       if (!ready()) return;
