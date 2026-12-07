@@ -43,6 +43,7 @@ svg { display: block; }
 .tile:active { transform: translateY(4px); box-shadow: 0 2px 0 rgba(0, 0, 0, .2); }
 .tile-art { flex: 1; min-height: 0; display: flex; align-items: center; justify-content: center; background: rgba(255, 255, 255, .9); border-radius: 17px; padding: 6px; overflow: hidden; }
 .tile-art > svg { width: 100%; height: 100%; }
+.chibi-tile-art { width: 100%; height: 100%; object-fit: cover; border-radius: 12px; }
 .tile-name { font-weight: 900; color: #fff; font-size: clamp(13px, 3.7vw, 18px); margin-top: 5px; text-shadow: 0 2px 0 rgba(0, 0, 0, .22); text-align: center; line-height: 1.1; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 .tile-lvl { display: flex; justify-content: center; gap: 1px; margin-top: 3px; }
 .tile-lvl svg { width: 15px; height: 15px; }
@@ -779,3 +780,82 @@ svg.cheer { animation: ahop .7s ease-in-out infinite; transform-origin: 50% 100%
 .buddy-prev svg { width: 100%; height: auto; }
 label.btn { display: inline-block; cursor: pointer; }
 .rm-mosque { background: linear-gradient(transparent 77%, #1b1f4a 77%); }
+
+/* Chibi bubbles */
+.game-chibibubbles { background: linear-gradient(#dbeaff, #f8edff 72%, #f9f6ff); }
+.game-chibibubbles .prompt { color: #493170; }
+.chibi-play {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: clamp(12px, 3vh, 28px);
+  flex: 1;
+  min-height: 0;
+  width: min(100%, 790px);
+  margin: 0 auto;
+  padding: clamp(6px, 1.8vh, 16px) clamp(10px, 3vw, 22px) clamp(12px, 3vh, 28px);
+}
+.chibi-friends {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 3 / 2;
+  min-width: 0;
+  min-height: 0;
+  overflow: hidden;
+  border: 4px solid #fff;
+  border-radius: clamp(18px, 5vw, 34px);
+  background: #d3efed;
+  box-shadow: 0 7px 0 #6b549321, 0 12px 30px #6b549322;
+}
+.chibi-friends img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: contain; }
+.chibi-bubbles { display: grid; flex: none; width: 100%; grid-template-columns: repeat(3, 1fr); justify-items: center; gap: 8px; }
+.chibi-bubble {
+  position: relative;
+  display: grid;
+  place-items: center;
+  width: clamp(54px, 24vmin, 124px);
+  aspect-ratio: 1;
+  border-radius: 50%;
+}
+.chibi-pink { --chibi-color: #ef80cf; --chibi-light: #ffd2ed; }
+.chibi-blue { --chibi-color: #60c3f5; --chibi-light: #c9faff; }
+.chibi-gold { --chibi-color: #f3b04d; --chibi-light: #fff3ae; }
+.chibi-orb {
+  position: absolute;
+  inset: 3%;
+  border-radius: inherit;
+  border: 2px solid #fff;
+  background: radial-gradient(circle at 30% 23%, #fff 0 7%, transparent 8%),
+    radial-gradient(circle at 68% 76%, #ffffffe8, transparent 34%),
+    radial-gradient(circle at 33% 30%, var(--chibi-light), var(--chibi-color));
+  box-shadow: inset 0 -7px 14px #55409421, 0 6px 10px #6b54932b;
+  animation: chibi-float 2.8s ease-in-out infinite;
+}
+.chibi-blue .chibi-orb { animation-delay: -.8s; }
+.chibi-gold .chibi-orb { animation-delay: -1.6s; }
+.chibi-bubble:active .chibi-orb { scale: .92; }
+.chibi-spark, .chibi-cheer { pointer-events: none; opacity: 0; color: #fff7ab; }
+.chibi-spark { font-size: clamp(38px, 12vmin, 72px); text-shadow: 0 2px 6px var(--chibi-color); }
+.chibi-cheer { position: absolute; top: 6%; right: 12%; font-size: clamp(42px, 13vmin, 96px); text-shadow: 0 2px 8px #b76a4d; }
+.chibi-popped .chibi-orb { opacity: 0; scale: .35; transition: opacity .16s, scale .16s; }
+.chibi-popped .chibi-spark { animation: chibi-spark .45s ease-out; }
+.chibi-happy .chibi-cheer { animation: chibi-spark .7s ease-out; }
+.chibi-happy img { animation: chibi-hop .7s ease-out; }
+.chibi-friends:focus-visible, .chibi-bubble:focus-visible { outline: 3px solid #6541b0; outline-offset: 3px; }
+@keyframes chibi-float { 50% { transform: translateY(-5px); } }
+@keyframes chibi-spark { 15% { opacity: 1; transform: scale(1.13); } 100% { opacity: 0; transform: translateY(-14px) scale(.8); } }
+@keyframes chibi-hop { 35% { transform: scale(1.045); } }
+
+@media (orientation: landscape) and (max-height: 520px) {
+  .chibi-play { flex-direction: row; }
+  .chibi-friends { width: auto; height: 100%; }
+  .chibi-bubbles { width: auto; }
+  .chibi-bubble { width: clamp(54px, 19vmin, 96px); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .chibi-orb, .chibi-happy img { animation: none; }
+  .chibi-popped .chibi-orb { transition: none; }
+  .chibi-popped .chibi-spark, .chibi-happy .chibi-cheer { animation-name: chibi-fade; }
+}
+@keyframes chibi-fade { 15% { opacity: 1; } 100% { opacity: 0; } }

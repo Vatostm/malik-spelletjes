@@ -394,7 +394,7 @@ const App = (() => {
     party: () => Art2.item('present', '#ff4d6d')
   };
   const ORDER = ['explore', 'find', 'sounds', 'garage', 'traffic', 'drive', 'puzzle', 'shadows', 'places', 'wash',
-    'farm', 'moo', 'feed', 'apuzzle', 'ashadows', 'colors', 'count', 'size', 'shapes', 'music',
+    'farm', 'moo', 'feed', 'apuzzle', 'ashadows', 'colors', 'count', 'size', 'shapes', 'music', 'chibibubbles',
     'teeth', 'hands', 'tidy', 'dress', 'xmas', 'sint', 'easter', 'lantern'];
   function register(g) { g.cat = g.cat || CAT_OF[g.id] || 'learn'; games.push(g); }
 

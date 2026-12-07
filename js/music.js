@@ -38,7 +38,7 @@ const Music = (() => {
   // which music fits where
   function forGame(g) {
     const season = Season.current();
-    const SPECIAL = { music: null, garage: 'sneaky', easter: 'sneaky', teeth: 'polka', hands: 'polka', drive: 'carefree', xmas: 'jinglebells', sint: 'jinglebells', lantern: 'wallpaper' };
+    const SPECIAL = { music: null, chibibubbles: null, garage: 'sneaky', easter: 'sneaky', teeth: 'polka', hands: 'polka', drive: 'carefree', xmas: 'jinglebells', sint: 'jinglebells', lantern: 'wallpaper' };
     if (g.id in SPECIAL) return SPECIAL[g.id];
     return ({ vehicles: 'monkeys', farm: 'duck', learn: 'merrygo', home: 'wallpaper', party: season === 'xmas' ? 'jinglebells' : 'riley' })[g.cat] || 'carefree';
   }
