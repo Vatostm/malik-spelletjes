@@ -333,6 +333,15 @@ const Speech = (() => {
   let current = null; // keep a reference (Chrome bug: GC drops onend)
 
   function load() { if (synth) voices = synth.getVoices(); }
+  // Phones only allow speech after it was started inside a tap. Recorded clips load first (async),
+  // so we "wake up" the phone voice with a silent utterance on the very first touch.
+  let unlocked = false;
+  function unlock() {
+    if (unlocked || !synth) return;
+    unlocked = true;
+    try { const u = new SpeechSynthesisUtterance(' '); u.volume = 0; u.rate = 2; synth.speak(u); } catch (e) { unlocked = false; }
+  }
+  ['pointerdown', 'touchend', 'click', 'keydown'].forEach(ev => document.addEventListener(ev, unlock, { capture: true, passive: true }));
   if (synth) {
     load();
     if (synth.addEventListener) synth.addEventListener('voiceschanged', load);
@@ -468,6 +477,7 @@ const Speech = (() => {
 
   return {
     say,
+    unlock,
     stop() { counter++; stopClip(); if (pendingResolve) { const p = pendingResolve; pendingResolve = null; p(false); } if (synth) synth.cancel(); },
     // number of recorded sentences per language
     clipCount: L => (manifest && manifest[L] ? manifest[L].size : 0),

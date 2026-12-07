@@ -859,3 +859,8 @@ label.btn { display: inline-block; cursor: pointer; }
   .chibi-popped .chibi-spark, .chibi-happy .chibi-cheer { animation-name: chibi-fade; }
 }
 @keyframes chibi-fade { 15% { opacity: 1; } 100% { opacity: 0; } }
+/* fixes: toothbrush follows the finger; Christmas star stays inside the scene */
+.th-brush { margin: 0; }
+.xm-tree { margin-top: clamp(30px, 7vh, 56px); }
+.xm-top { top: 0; transform: translate(-50%, -62%); }
+.xm-under { bottom: 5%; left: 76%; }

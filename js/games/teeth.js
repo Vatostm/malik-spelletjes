@@ -57,7 +57,7 @@ App.register({
       const done = new Promise(r => { finish = r; });
       const moveBrush = e => {
         const r = ctx.stage.getBoundingClientRect();
-        brushEl.style.transform = `translate(${e.clientX - r.left}px, ${e.clientY - r.top}px)`;
+        brushEl.style.transform = `translate(${e.clientX - r.left}px, ${e.clientY - r.top}px) translate(-86%, -58%)`;
       };
       function scrub(e) {
         moveBrush(e);

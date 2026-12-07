@@ -667,6 +667,7 @@ const App = (() => {
     });
     ov.querySelector('.start-btn').addEventListener('click', () => {
       Sound.init();
+      Speech.unlock();
       Sound.vehicle('bus');
       Music.play(Music.home());
       d.setup = true; Store.save();
