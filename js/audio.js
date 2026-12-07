@@ -5,6 +5,18 @@ const Sound = (() => {
   let ac = null, out = null, nbuf = null;
   let enabled = true;
 
+  /* real recordings (sfx/<id>.mp3) — synthesized sounds below are only a fallback */
+  const SFX_IDS = ['cow', 'pig', 'sheep', 'chicken', 'duck', 'horse', 'dog', 'cat', 'car', 'bus', 'tractor', 'truck', 'plane',
+    'helicopter', 'train', 'boat', 'ship', 'firetruck', 'police', 'excavator'];
+  const sfxBuf = {}, sfxRaw = {};
+  let lastSfx = null;
+  function decodeSfx(id) {
+    if (!ac || !sfxRaw[id] || sfxBuf[id]) return;
+    const b = sfxRaw[id]; sfxRaw[id] = null;
+    try { ac.decodeAudioData(b, buf => { sfxBuf[id] = buf; }, () => {}); } catch (e) { /* ignore */ }
+  }
+  SFX_IDS.forEach(id => fetch(`sfx/${id}.mp3`).then(r => r.ok ? r.arrayBuffer() : null).then(b => { if (b) { sfxRaw[id] = b; decodeSfx(id); } }).catch(() => {}));
+
   function init() {
     if (!ac) {
       const AC = window.AudioContext || window.webkitAudioContext;
@@ -19,6 +31,7 @@ const Sound = (() => {
       nbuf = ac.createBuffer(1, len, ac.sampleRate);
       const d = nbuf.getChannelData(0);
       for (let i = 0; i < len; i++) d[i] = Math.random() * 2 - 1;
+      SFX_IDS.forEach(decodeSfx);
     }
     if (ac.state === 'suspended') ac.resume();
     return ac;
@@ -224,7 +237,20 @@ const Sound = (() => {
     init,
     set enabled(v) { enabled = v; },
     get enabled() { return enabled; },
-    vehicle(id) { if (!ready() || !V[id]) return 0; return V[id](now()); },
+    vehicle(id) {
+      if (!ready()) return 0;
+      const b = sfxBuf[id];
+      if (b) {
+        if (lastSfx) { try { lastSfx.stop(); } catch (e) { /* ignore */ } }
+        const src = ac.createBufferSource(), g = ac.createGain();
+        src.buffer = b; g.gain.value = 0.95;
+        src.connect(g); g.connect(out);
+        src.start(now());
+        lastSfx = src;
+        return b.duration;
+      }
+      return V[id] ? V[id](now()) : 0;
+    },
     pop(step = 0) { if (!ready()) return; tone('sine', [500 + step * 60, [0.08, 900 + step * 80]], now(), 0.12, 0.3); },
     tap() { if (!ready()) return; tone('triangle', [700, [0.05, 500]], now(), 0.07, 0.15); },
     correct() {
@@ -383,6 +409,10 @@ const Speech = (() => {
   // speak text: every sentence uses its recorded clip when there is one, otherwise the phone voice
   async function say(text, L) {
     const my = ++counter;
+    if (window.Music) Music.duck(true);
+    try { return await sayInner(text, L, my); } finally { if (my === counter && window.Music) Music.duck(false); }
+  }
+  async function sayInner(text, L, my) {
     if (pendingResolve) { const p = pendingResolve; pendingResolve = null; p(); }
     stopClip();
     if (synth) { try { synth.cancel(); } catch (e) { /* ignore */ } }

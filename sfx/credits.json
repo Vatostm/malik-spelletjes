@@ -1,0 +1,162 @@
+{
+ "cow": {
+  "title": "Cow Moos 3x",
+  "license": "CC BY 3.0",
+  "author": "BootstrapMade",
+  "source": "https://soundbible.com/1703-Cow-Moos-3x.html",
+  "clap": 0.49,
+  "start": 0.5
+ },
+ "pig": {
+  "title": "Pig Oinking",
+  "license": "CC BY 3.0",
+  "author": "BootstrapMade",
+  "source": "https://soundbible.com/1220-Pig-Oinking.html",
+  "clap": 0.487,
+  "start": 0.0
+ },
+ "sheep": {
+  "title": "Bleat",
+  "license": "CC BY 3.0",
+  "author": "BootstrapMade",
+  "source": "https://soundbible.com/821-Bleat.html",
+  "clap": 0.471,
+  "start": 0.0
+ },
+ "chicken": {
+  "title": "Chicken",
+  "license": "Public Domain",
+  "author": "BootstrapMade",
+  "source": "https://soundbible.com/871-Chicken.html",
+  "clap": 0.53,
+  "start": 2.5
+ },
+ "duck": {
+  "title": "Mallard Duck Quacking",
+  "license": "CC BY 3.0",
+  "author": "BootstrapMade",
+  "source": "https://soundbible.com/1862-Mallard-Duck-Quacking.html",
+  "clap": 0.586,
+  "start": 0.5
+ },
+ "horse": {
+  "title": "Horse Neigh",
+  "license": "CC BY 3.0",
+  "author": "BootstrapMade",
+  "source": "https://soundbible.com/1296-Horse-Neigh.html",
+  "clap": 0.533,
+  "start": 0.0
+ },
+ "dog": {
+  "title": "Labrador Barking Dog",
+  "license": "CC BY 3.0",
+  "author": "BootstrapMade",
+  "source": "https://soundbible.com/2215-Labrador-Barking-Dog.html",
+  "clap": 0.639,
+  "start": 2.0
+ },
+ "cat": {
+  "title": "Cat Meow 2",
+  "license": "CC BY 3.0",
+  "author": "BootstrapMade",
+  "source": "https://soundbible.com/1954-Cat-Meow-2.html",
+  "clap": 0.467,
+  "start": 0.0
+ },
+ "car": {
+  "title": "Horn Honk",
+  "license": "CC BY 3.0",
+  "author": "BootstrapMade",
+  "source": "https://soundbible.com/1048-Horn-Honk.html",
+  "clap": 0.448,
+  "start": 0.0
+ },
+ "bus": {
+  "title": "Truck Idle And Pull Off",
+  "license": "CC BY 3.0",
+  "author": "BootstrapMade",
+  "source": "https://soundbible.com/1116-Truck-Idle-And-Pull-Off.html",
+  "clap": 0.405,
+  "start": 4.0
+ },
+ "tractor": {
+  "title": "Tractor Digging",
+  "license": "CC BY 3.0",
+  "author": "BootstrapMade",
+  "source": "https://soundbible.com/2134-Tractor-Digging.html",
+  "clap": 0.494,
+  "start": 10.5
+ },
+ "truck": {
+  "title": "Fire Truck Horn",
+  "license": "CC BY 3.0",
+  "author": "BootstrapMade",
+  "source": "https://soundbible.com/2192-Fire-Truck-Horn.html",
+  "clap": 0.451,
+  "start": 4.0
+ },
+ "plane": {
+  "title": "Airplane Takeoff",
+  "license": "CC BY 3.0",
+  "author": "BootstrapMade",
+  "source": "https://soundbible.com/2195-Airplane-Takeoff.html",
+  "clap": 0.524,
+  "start": 9.0
+ },
+ "helicopter": {
+  "title": "Helicopter Approach",
+  "license": "CC BY 3.0",
+  "author": "BootstrapMade",
+  "source": "https://soundbible.com/2074-Helicopter-Approach.html",
+  "clap": 0.582,
+  "start": 13.5
+ },
+ "train": {
+  "title": "Steam Train Whistle",
+  "license": "CC BY 3.0",
+  "author": "BootstrapMade",
+  "source": "https://soundbible.com/2177-Steam-Train-Whistle.html",
+  "clap": 0.673,
+  "start": 2.0
+ },
+ "boat": {
+  "title": "Fog Horn",
+  "license": "CC BY 3.0",
+  "author": "BootstrapMade",
+  "source": "https://soundbible.com/1594-Fog-Horn.html",
+  "clap": 0.256,
+  "start": 0.0
+ },
+ "ship": {
+  "title": "FogHorn Barge",
+  "license": "CC BY 3.0",
+  "author": "BootstrapMade",
+  "source": "https://soundbible.com/2142-FogHorn-Barge.html",
+  "clap": 0.44,
+  "start": 1.5
+ },
+ "firetruck": {
+  "title": "Fire Trucks Sirens 2",
+  "license": "CC BY 3.0",
+  "author": "BootstrapMade",
+  "source": "https://soundbible.com/1494-Fire-Trucks-Sirens-2.html",
+  "clap": 0.466,
+  "start": 2.0
+ },
+ "police": {
+  "title": "Police",
+  "license": "Public Domain",
+  "author": "BootstrapMade",
+  "source": "https://soundbible.com/1819-Police.html",
+  "clap": 0.531,
+  "start": 8.0
+ },
+ "excavator": {
+  "title": "Trash Truck Reverse Beep",
+  "license": "CC BY 3.0",
+  "author": "BootstrapMade",
+  "source": "https://soundbible.com/1050-Trash-Truck-Reverse-Beep.html",
+  "clap": 0.532,
+  "start": 4.0
+ }
+}

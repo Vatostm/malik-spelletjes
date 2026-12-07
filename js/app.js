@@ -498,6 +498,7 @@ const App = (() => {
     current = { g, scr, ctx };
     scr.querySelector('.home-btn').addEventListener('click', () => closeGame(false));
     history.pushState({ game: g.id }, '');
+    Music.play(Music.forGame(g));
     beginRound();
     g.start(ctx);
   }
@@ -512,6 +513,7 @@ const App = (() => {
     Store.save();
     renderHome();
     homeEl.classList.remove('hidden');
+    Music.play(Music.home());
     if (!fromPop) history.back();
   }
 
@@ -549,6 +551,8 @@ const App = (() => {
         </div>
         <h3>Sound effects</h3>
         <div class="seg sfx-seg"><button data-sfx="1" class="${d.sfx ? 'on' : ''}">On</button><button data-sfx="0" class="${!d.sfx ? 'on' : ''}">Off</button></div>
+        <h3>Background music</h3>
+        <div class="seg music-seg"><button data-music="1" class="${Music.enabled ? 'on' : ''}">On</button><button data-music="0" class="${!Music.enabled ? 'on' : ''}">Off</button></div>
         <h3>Natural voices (recorded)</h3>
         <div class="voice-row">${LANGS.map(L => `<span class="flag">${FLAG[L]}</span><b>${Speech.clipCount(L)}</b>`).join(' ')}<span class="vname">sentences</span></div>
         <button class="btn small dl-voices">Save voices for offline use</button> <span class="dl-status note"></span>
@@ -561,6 +565,10 @@ const App = (() => {
         <table class="prog"><tr><th>Game</th><th>Level</th><th>Rounds</th><th>First try</th></tr>${rows}</table>
         <div class="words"><span>Words heard (vehicles + animals):</span>${words}</div>
         <button class="btn danger reset">Reset progress</button>
+        <h3>Credits</h3>
+        <p class="note credits">Music: Kevin MacLeod (incompetech.com), licensed under Creative Commons: By Attribution 4.0 — Carefree, Fluffing a Duck, Monkeys Spinning Monkeys, Wallpaper, Merry Go, Pixel Peeker Polka (faster), Jingle Bells, Sneaky Snitch, Life of Riley.<br>
+        Animal &amp; vehicle sounds: SoundBible.com (Public Domain / CC BY 3.0, authors listed in sfx/credits.json).<br>
+        Voices: Chatterbox Multilingual (Resemble AI), recorded locally. Pompom and all drawings: made for this app.</p>
       </div>`;
     document.body.appendChild(ov);
     const close = () => { ov.remove(); renderHome(); };
@@ -575,6 +583,10 @@ const App = (() => {
       d.rate = parseFloat(b.dataset.rate); Speech.rate = d.rate; Store.save();
       ov.querySelectorAll('[data-rate]').forEach(x => x.classList.toggle('on', x === b));
       Speech.say(P.hello[curLang], curLang);
+    });
+    ov.querySelectorAll('[data-music]').forEach(b => b.onclick = () => {
+      Music.enabled = b.dataset.music === '1';
+      ov.querySelectorAll('[data-music]').forEach(x => x.classList.toggle('on', x === b));
     });
     ov.querySelectorAll('[data-sfx]').forEach(b => b.onclick = () => {
       d.sfx = b.dataset.sfx === '1'; Sound.enabled = d.sfx; Store.save();
@@ -622,6 +634,7 @@ const App = (() => {
     ov.querySelector('.start-btn').addEventListener('click', () => {
       Sound.init();
       Sound.vehicle('bus');
+      Music.play(Music.home());
       d.setup = true; Store.save();
       beginRound();
       Speech.say(P.hello[curLang], curLang);

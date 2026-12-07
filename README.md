@@ -108,3 +108,7 @@ node tools/phrases.js                                   # list every sentence ->
 set ATTEMPT=1 & <cb-env>\python tools/voice_gen.py tools/phrases.json <wavdir> 0 1 redo.json   # retry weak ones
 python tools/voice_finalize.py tools/phrases.json <wavdir> qa.json .     # -> voice/*.mp3 + manifest
 ```
+
+## Sounds & music credits
+- **Music:** Kevin MacLeod (incompetech.com), licensed under Creative Commons: By Attribution 4.0 (https://creativecommons.org/licenses/by/4.0/) — Carefree, Fluffing a Duck, Monkeys Spinning Monkeys, Wallpaper, Merry Go, Pixel Peeker Polka (faster), Jingle Bells, Sneaky Snitch, Life of Riley. The music gets quieter while someone is speaking. You can switch it on or off in the parent area.
+- **Animal & vehicle sounds:** real recordings from SoundBible.com (Public Domain / CC BY 3.0). Title, author and source page for each sound are in `sfx/credits.json`. The best moment of each recording was picked automatically with the CLAP audio-text model (`tools/sfx_build.py`).
