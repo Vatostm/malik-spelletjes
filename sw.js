@@ -2,7 +2,7 @@
    - Program code (html/js/css/json): always fetched fresh from the internet first; the saved copy is only used offline.
    - Media (voices, sounds, icons, pictures): saved once in a separate cache that survives updates.
    Bump VERSION after changing files. */
-const VERSION = 'malik-v12';
+const VERSION = 'malik-v13';
 const CODE = 'malik-code-' + VERSION;
 const MEDIA = 'malik-media-v1';
 const ASSETS = [

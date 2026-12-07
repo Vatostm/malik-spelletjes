@@ -29,7 +29,7 @@ Speech.rate = Store.d.rate;
 Sound.enabled = Store.d.sfx;
 
 const PTS_PER_LEVEL = 5;
-const APP_VERSION = 'v12';
+const APP_VERSION = 'v13';
 
 /* ---------------- rewards: new things unlock as he earns stars ---------------- */
 const Rewards = (() => {
@@ -582,7 +582,7 @@ const App = (() => {
         <button class="btn danger reset">Reset progress</button>
         <h3>Credits</h3>
         <p class="note credits">Music: Kevin MacLeod (incompetech.com), licensed under Creative Commons: By Attribution 4.0 — Carefree, Fluffing a Duck, Monkeys Spinning Monkeys, Wallpaper, Merry Go, Pixel Peeker Polka (faster), Jingle Bells, Sneaky Snitch, Life of Riley.<br>
-        Animal &amp; vehicle sounds: SoundBible.com (Public Domain / CC BY 3.0, authors listed in sfx/credits.json).<br>
+        Animal, vehicle &amp; effect sounds: SoundBible.com (Public Domain / CC BY 3.0, authors listed in sfx/credits.json).<br>
         Voices: Chatterbox Multilingual (Resemble AI), recorded locally. Pompom and all drawings: made for this app.</p>
       </div>`;
     document.body.appendChild(ov);

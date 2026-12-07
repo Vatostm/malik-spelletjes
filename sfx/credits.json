@@ -158,5 +158,109 @@
   "source": "https://soundbible.com/1050-Trash-Truck-Reverse-Beep.html",
   "clap": 0.532,
   "start": 4.0
+ },
+ "ui-correct": {
+  "title": "Service Bell Help",
+  "license": "CC BY 3.0",
+  "author": "BootstrapMade",
+  "source": "https://soundbible.com/2218-Service-Bell-Help.html",
+  "clap": 0.344,
+  "start": 0.5
+ },
+ "ui-wrong": {
+  "title": "Bouncy Bounce",
+  "license": "Public Domain",
+  "author": "BootstrapMade",
+  "source": "https://soundbible.com/1650-Bouncy-Bounce.html",
+  "clap": 0.353,
+  "start": 2.0
+ },
+ "ui-pop": {
+  "title": "Blop",
+  "license": "CC BY 3.0",
+  "author": "BootstrapMade",
+  "source": "https://soundbible.com/2067-Blop.html",
+  "clap": 0.457,
+  "start": 0.0
+ },
+ "ui-fanfare": {
+  "title": "5 Sec Crowd Cheer",
+  "license": "CC BY 3.0",
+  "author": "BootstrapMade",
+  "source": "https://soundbible.com/1700-5-Sec-Crowd-Cheer.html",
+  "clap": 0.586,
+  "start": 0.5
+ },
+ "ui-sparkle": {
+  "title": "Magic Wand Noise",
+  "license": "CC BY 3.0",
+  "author": "BootstrapMade",
+  "source": "https://soundbible.com/474-Magic-Wand-Noise.html",
+  "clap": 0.424,
+  "start": 0.0
+ },
+ "ui-whoosh": {
+  "title": "Woosh",
+  "license": "CC BY 3.0",
+  "author": "BootstrapMade",
+  "source": "https://soundbible.com/2068-Woosh.html",
+  "clap": 0.432,
+  "start": 0.0
+ },
+ "ui-scrub": {
+  "title": "Electric Toothbrush",
+  "license": "CC BY 3.0",
+  "author": "BootstrapMade",
+  "source": "https://soundbible.com/1731-Electric-Toothbrush.html",
+  "clap": 0.277,
+  "start": 9.0
+ },
+ "ui-brush": {
+  "title": "Electric Toothbrush",
+  "license": "CC BY 3.0",
+  "author": "BootstrapMade",
+  "source": "https://soundbible.com/1731-Electric-Toothbrush.html",
+  "clap": 0.347,
+  "start": 9.0
+ },
+ "ui-water": {
+  "title": "Water",
+  "license": "Public Domain",
+  "author": "BootstrapMade",
+  "source": "https://soundbible.com/2032-Water.html",
+  "clap": 0.409,
+  "start": 8.5
+ },
+ "ui-munch": {
+  "title": "Eating Chips",
+  "license": "CC BY 3.0",
+  "author": "BootstrapMade",
+  "source": "https://soundbible.com/402-Eating-Chips.html",
+  "clap": 0.101,
+  "start": 0.0
+ },
+ "ui-giggle": {
+  "title": "Toddler Laugh",
+  "license": "CC BY 3.0",
+  "author": "BootstrapMade",
+  "source": "https://soundbible.com/1303-Toddler-Laugh.html",
+  "clap": 0.466,
+  "start": 0.0
+ },
+ "ui-brake": {
+  "title": "Truck Air Brakes",
+  "license": "CC BY 3.0",
+  "author": "BootstrapMade",
+  "source": "https://soundbible.com/1056-Truck-Air-Brakes.html",
+  "clap": 0.222,
+  "start": 1.0
+ },
+ "ui-bubble": {
+  "title": "Bubbles",
+  "license": "CC BY 3.0",
+  "author": "BootstrapMade",
+  "source": "https://soundbible.com/1137-Bubbles.html",
+  "clap": 0.575,
+  "start": 2.5
  }
 }

@@ -1,7 +1,7 @@
 /* Background music (instrumental). Quiet, and it ducks automatically while someone is speaking.
    Music: Kevin MacLeod (incompetech.com), licensed under Creative Commons: By Attribution 4.0. */
 const Music = (() => {
-  const VOL = 0.2, DUCK = 0.06;
+  const VOL = 1, DUCK = 0.35; // files are mastered quietly; iPhone ignores volume, so the file itself is the level
   let el = null, gain = null, cur = null, wanted = null;
   let enabled = Store.d.music !== false;
   function ensure() {
@@ -10,15 +10,8 @@ const Music = (() => {
       el = new Audio();
       el.loop = true;
       el.preload = 'auto';
-      if (ac) {
-        try {
-          const src = ac.createMediaElementSource(el);
-          gain = ac.createGain();
-          gain.gain.value = VOL;
-          src.connect(gain); gain.connect(ac.destination);
-        } catch (e) { gain = null; }
-      }
-      if (!gain) el.volume = VOL;
+      el.setAttribute('playsinline', '');
+      el.volume = VOL; // plain <audio>: no routing through Web Audio (that made music stutter on iPhone)
     }
     return el;
   }

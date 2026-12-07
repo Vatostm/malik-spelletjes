@@ -3,7 +3,10 @@ then write sfx/<key>.mp3 and sfx/credits.json. usage: sfx_build.py srcdir projec
 import os, sys, json, subprocess, tempfile, wave, numpy as np, torch
 from transformers import ClapModel, ClapProcessor
 src, proj = sys.argv[1], sys.argv[2]
-sources = json.load(open(os.path.join(src, 'sources.json'), encoding='utf-8'))
+sources = {}
+for fn in ('sources.json', 'sources_ui.json', 'sources_ui2.json'):
+    if os.path.exists(os.path.join(src, fn)):
+        for k, v in json.load(open(os.path.join(src, fn), encoding='utf-8')).items(): sources.setdefault(k, []).extend(v)
 # which candidates to consider (by title) + text prompt + clip length (s)
 SPEC = {
   'cow': (['Cow Moo', 'Cow Moos 3x', 'Cow Mooing'], 'a cow mooing loudly', 2.4),
@@ -27,6 +30,23 @@ SPEC = {
   'police': (['Police'], 'a police car siren', 2.4),
   'excavator': (['Trash Truck Reverse Beep', 'Tractor Digging'], 'a construction vehicle reversing beep beep', 2.4),
 }
+SPEC_UI = {
+  'ui-correct': (['Front Desk Bell', 'Service Bell Help'], 'a bright bell ding', 1.0),
+  'ui-wrong': (['Bouncy Bounce', 'Jack In The Box'], 'a soft cartoon boing bounce', 0.8),
+  'ui-pop': (['Blop'], 'a soft bubble pop blop', 0.45),
+  'ui-fanfare': (['5 Sec Crowd Cheer', 'Applause', '10 Second Applause'], 'people cheering and clapping hooray', 2.6),
+  'ui-sparkle': (['Magic Wand Noise', 'Shooting Star'], 'a magical sparkle twinkle', 1.2),
+  'ui-whoosh': (['Woosh', 'Flyby'], 'a quick whoosh', 0.6),
+  'ui-scrub': (['Shampoo Hair', 'Electric Toothbrush', 'Broom Sweeping'], 'scrubbing and rubbing with soap', 0.6),
+  'ui-brush': (['Electric Toothbrush'], 'brushing teeth with a toothbrush', 0.6),
+  'ui-water': (['Running Water', 'Water'], 'water running from a tap', 1.6),
+  'ui-munch': (['Apple Bite', 'Eating Chips'], 'crunchy munching eating', 1.2),
+  'ui-giggle': (['Toddler Laugh', 'Funny Kid Giggle', 'Kid Giggle 2', 'Kids Laughing'], 'a happy toddler giggling', 1.4),
+  'ui-brake': (['Truck Air Brakes'], 'air brakes hissing', 1.0),
+  'ui-bubble': (['Large Bubble', 'Gum Bubble Pop', 'Bubbles'], 'a water bubble bloop', 0.5)
+}
+if len(sys.argv) > 3 and sys.argv[3] == 'ui': SPEC = SPEC_UI
+if len(sys.argv) > 4: SPEC = {k: v for k, v in SPEC.items() if k in sys.argv[4].split(',')}
 allsrc = {it['title']: it for lst in sources.values() for it in lst}
 def load48k(fn):
     r = subprocess.run(['ffmpeg', '-loglevel', 'error', '-i', fn, '-ac', '1', '-ar', '48000', '-f', 'f32le', '-'], capture_output=True)
@@ -50,7 +70,7 @@ for key, (titles, prompt, length) in SPEC.items():
         it = allsrc.get(title)
         if not it: continue
         a = load48k(it['file'])
-        if len(a) < 48000 * 0.5: continue
+        if len(a) < 48000 * 0.12: continue
         L = int(length * 48000); hop = 24000
         starts = list(range(0, max(1, len(a) - L + 1), hop))[:40] or [0]
         wins = [np.pad(a[s:s + L], (0, max(0, L - len(a[s:s + L])))) for s in starts]
@@ -79,4 +99,7 @@ for key, (titles, prompt, length) in SPEC.items():
     credits[key] = {'title': it['title'], 'license': 'Public Domain' if it['license'] == 'Public Domain' else 'CC BY 3.0',
                     'author': it.get('author', 'SoundBible.com'), 'source': it['page'], 'clap': round(sim, 3), 'start': round(start, 2)}
     print(f'{key:10s} {sim:.3f}  {it["title"]}  @{start:.1f}s', flush=True)
-json.dump(credits, open(os.path.join(proj, 'sfx', 'credits.json'), 'w', encoding='utf-8'), indent=1, ensure_ascii=False)
+cp = os.path.join(proj, 'sfx', 'credits.json')
+old = json.load(open(cp, encoding='utf-8')) if os.path.exists(cp) else {}
+old.update(credits)
+json.dump(old, open(cp, 'w', encoding='utf-8'), indent=1, ensure_ascii=False)

@@ -7,7 +7,8 @@ const Sound = (() => {
 
   /* real recordings (sfx/<id>.mp3) — synthesized sounds below are only a fallback */
   const SFX_IDS = ['cow', 'pig', 'sheep', 'chicken', 'duck', 'horse', 'dog', 'cat', 'car', 'bus', 'tractor', 'truck', 'plane',
-    'helicopter', 'train', 'boat', 'ship', 'firetruck', 'police', 'excavator'];
+    'helicopter', 'train', 'boat', 'ship', 'firetruck', 'police', 'excavator',
+    'ui-correct', 'ui-wrong', 'ui-pop', 'ui-fanfare', 'ui-sparkle', 'ui-whoosh', 'ui-scrub', 'ui-brush', 'ui-water', 'ui-munch', 'ui-giggle', 'ui-brake', 'ui-bubble'];
   const sfxBuf = {}, sfxRaw = {};
   let lastSfx = null;
   function decodeSfx(id) {
@@ -58,6 +59,22 @@ const Sound = (() => {
     }, 100);
   }
   const ready = () => enabled && ac && ac.state !== 'closed';
+  // play a real recording; returns false if it is not loaded (caller then uses the synth fallback)
+  function playBuf(id, o = {}) {
+    const b = sfxBuf[id];
+    if (!b || !ready()) return false;
+    whenRunning(() => {
+      const src = ac.createBufferSource(), g = ac.createGain();
+      src.buffer = b;
+      src.playbackRate.value = o.rate || 1;
+      const t = now(), dur = Math.min(o.dur || b.duration, b.duration - (o.offset || 0));
+      g.gain.setValueAtTime(o.vol ?? 0.9, t);
+      if (o.dur) { g.gain.setValueAtTime(o.vol ?? 0.9, t + Math.max(0, dur / (o.rate || 1) - 0.06)); g.gain.linearRampToValueAtTime(0, t + dur / (o.rate || 1)); }
+      src.connect(g); g.connect(out);
+      src.start(t, o.offset || 0, o.dur ? dur : undefined);
+    });
+    return true;
+  }
   const now = () => ac.currentTime + 0.03;
 
   function envGain(t, dur, vol, o) {
@@ -276,21 +293,24 @@ const Sound = (() => {
       if (ac.state !== 'running') { kick(); }
       return V[id](now());
     },
-    pop(step = 0) { if (!ready()) return; tone('sine', [500 + step * 60, [0.08, 900 + step * 80]], now(), 0.12, 0.3); },
-    tap() { if (!ready()) return; tone('triangle', [700, [0.05, 500]], now(), 0.07, 0.15); },
+    pop(step = 0) { if (playBuf('ui-pop', { rate: 1 + Math.min(step, 10) * 0.05, vol: 0.8 })) return; if (!ready()) return; tone('sine', [500 + step * 60, [0.08, 900 + step * 80]], now(), 0.12, 0.3); },
+    tap() { if (playBuf('ui-pop', { rate: 1.35, vol: 0.35 })) return; if (!ready()) return; tone('triangle', [700, [0.05, 500]], now(), 0.07, 0.15); },
     correct() {
+      if (playBuf('ui-correct', { vol: 0.75 })) return;
       if (!ready()) return;
       const t = now();
       [523.25, 659.25, 783.99, 1046.5].forEach((f, i) => tone('triangle', f, t + i * 0.08, 0.22, 0.22));
       tone('sine', 2093, t + 0.32, 0.3, 0.06);
     },
     wrong() {
+      if (playBuf('ui-wrong', { vol: 0.55 })) return;
       if (!ready()) return;
       const t = now();
       tone('sine', [392, [0.15, 370]], t, 0.16, 0.16);
       tone('sine', [311, [0.2, 294]], t + 0.17, 0.24, 0.16);
     },
     fanfare() {
+      if (playBuf('ui-fanfare', { vol: 0.8 })) { playBuf('ui-sparkle', { vol: 0.6 }); return; }
       if (!ready()) return;
       const t = now();
       const n = [523.25, 523.25, 523.25, 659.25, 783.99, 1046.5], d = [0, 0.12, 0.24, 0.36, 0.52, 0.7];
@@ -302,13 +322,14 @@ const Sound = (() => {
       for (let i = 0; i < 12; i++) tone('sine', 1500 + Math.random() * 2500, t + 0.75 + i * 0.05, 0.12, 0.06);
     },
     sparkle() {
+      if (playBuf('ui-sparkle', { vol: 0.7 })) return;
       if (!ready()) return;
       const t = now();
       for (let i = 0; i < 10; i++) tone('sine', 1500 + Math.random() * 2500, t + i * 0.05, 0.12, 0.07);
     },
-    scrub() { if (!ready()) return; noise(now(), 0.14, 0.14, { f: 1500 + Math.random() * 2000, q: 2 }); },
-    whoosh() { if (!ready()) return; noise(now(), 0.45, 0.2, { f: [300, [0.45, 2200]], q: 1 }); },
-    bubble() { if (!ready()) return; tone('sine', [300 + Math.random() * 300, [0.06, 900]], now(), 0.08, 0.08); },
+    scrub() { if (playBuf('ui-scrub', { vol: 0.5, offset: Math.random() * 0.3, dur: 0.22 })) return; if (!ready()) return; noise(now(), 0.14, 0.14, { f: 1500 + Math.random() * 2000, q: 2 }); },
+    whoosh() { if (playBuf('ui-whoosh', { vol: 0.6 })) return; if (!ready()) return; noise(now(), 0.45, 0.2, { f: [300, [0.45, 2200]], q: 1 }); },
+    bubble() { if (playBuf('ui-bubble', { vol: 0.5, rate: 0.9 + Math.random() * 0.4, dur: 0.35 })) return; if (!ready()) return; tone('sine', [300 + Math.random() * 300, [0.06, 900]], now(), 0.08, 0.08); },
     // musical note with a friendly "toeter" (horn) colour
     note(f, len = 0.45) {
       if (!ready()) return;
@@ -317,38 +338,42 @@ const Sound = (() => {
       tone('square', f, t, len * 0.8, 0.05, { lp: 1800, a: 0.01, r: 0.2 });
       tone('sine', f * 2, t, 0.12, 0.05, { a: 0.005, r: 0.08 });
     },
-    snap() { if (!ready()) return; const t = now(); noise(t, 0.05, 0.3, { f: 2500, q: 2, a: 0.002, r: 0.04 }); tone('sine', [900, [0.08, 1300]], t, 0.1, 0.15); },
+    snap() { if (playBuf('ui-pop', { rate: 0.85, vol: 0.8 })) return; if (!ready()) return; const t = now(); noise(t, 0.05, 0.3, { f: 2500, q: 2, a: 0.002, r: 0.04 }); tone('sine', [900, [0.08, 1300]], t, 0.1, 0.15); },
     shutter(up = true) {
       if (!ready()) return;
       const t = now();
       for (let i = 0; i < 9; i++) noise(t + i * 0.045, 0.03, 0.18, { f: up ? 1200 + i * 120 : 2200 - i * 120, q: 4, a: 0.002, r: 0.02 });
     },
     rev(speed = 0.5) {
+      if (playBuf('tractor', { offset: 0.3 + Math.random() * 0.5, dur: 0.24, rate: 0.9 + speed * 0.3, vol: 0.35 })) return;
       if (!ready()) return;
       const f = 60 + speed * 80;
       tone('sawtooth', [f, [0.18, f * 1.25]], now(), 0.22, 0.09, { lp: 600, a: 0.02, r: 0.08 });
     },
-    brake() { if (!ready()) return; noise(now(), 0.45, 0.15, { f: [3500, [0.45, 2500]], q: 8, a: 0.02, r: 0.15 }); },
-    honk() { if (!ready()) return; const t = now(); horn(t, [420, 525], 0.14); horn(t + 0.2, [420, 525], 0.2); },
+    brake() { if (playBuf('ui-brake', { vol: 0.6 })) return; if (!ready()) return; noise(now(), 0.45, 0.15, { f: [3500, [0.45, 2500]], q: 8, a: 0.02, r: 0.15 }); },
+    honk() { if (playBuf('car', { vol: 0.8 })) return; if (!ready()) return; const t = now(); horn(t, [420, 525], 0.14); horn(t + 0.2, [420, 525], 0.2); },
     giggle() {
+      if (playBuf('ui-giggle', { vol: 0.8 })) return;
       if (!ready()) return;
       const t = now();
       [0, 0.12, 0.23, 0.33].forEach((d, i) => tone('sine', [620 + i * 90, [0.04, 900 + i * 110], [0.09, 700 + i * 90]], t + d, 0.1, 0.16, { vib: [28, 30] }));
     },
-    water(dur = 1.2) { if (!ready()) return; noise(now(), dur, 0.16, { type: 'bandpass', f: 2400, q: 0.6, env: [[0.1, 1], [dur - 0.2, 0.9], [dur, 0]] }); },
+    water(dur = 1.2) { if (playBuf('ui-water', { vol: 0.6, dur: Math.min(dur, 1.6) })) return; if (!ready()) return; noise(now(), dur, 0.16, { type: 'bandpass', f: 2400, q: 0.6, env: [[0.1, 1], [dur - 0.2, 0.9], [dur, 0]] }); },
     pop2() { if (!ready()) return; const t = now(); tone('sine', [900, [0.06, 250]], t, 0.08, 0.25); noise(t, 0.05, 0.15, { f: 3000, q: 1 }); },
     munch() {
+      if (playBuf('ui-munch', { vol: 0.8 })) return;
       if (!ready()) return;
       const t = now();
       for (let i = 0; i < 4; i++) noise(t + i * 0.18, 0.1, 0.35, { f: 700 + Math.random() * 600, q: 1.5, a: 0.005, r: 0.06 });
     },
-    ding(step = 0) { if (!ready()) return; const t = now(); tone('sine', 1046.5 * Math.pow(2, step / 12), t, 0.35, 0.15, { a: 0.005, r: 0.3 }); tone('sine', 2093 * Math.pow(2, step / 12), t, 0.2, 0.05, { a: 0.005, r: 0.15 }); }
+    ding(step = 0) { if (playBuf('ui-correct', { rate: Math.pow(2, Math.min(step, 12) / 12), vol: 0.55, dur: 0.6 })) return; if (!ready()) return; const t = now(); tone('sine', 1046.5 * Math.pow(2, step / 12), t, 0.35, 0.15, { a: 0.005, r: 0.3 }); tone('sine', 2093 * Math.pow(2, step / 12), t, 0.2, 0.05, { a: 0.005, r: 0.15 }); }
   };
 })();
 
 /* =========================================================
    Speech (uses the phone's built-in voices)
    ========================================================= */
+const IOS = /iP(hone|od|ad)/.test(navigator.userAgent) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
 const Speech = (() => {
   const synth = window.speechSynthesis;
   let voices = [];
@@ -361,10 +386,18 @@ const Speech = (() => {
   // Phones only allow speech after it was started inside a tap. Recorded clips load first (async),
   // so we "wake up" the phone voice with a silent utterance on the very first touch.
   let unlocked = false;
+  // iPhone: one shared <audio> element, unlocked by the first tap, plays every voice clip
+  let voiceEl = null;
+  const SILENT = 'data:audio/wav;base64,UklGRiQAAABXQVZFZm10IBAAAAABAAEAQB8AAIA+AAACABAAZGF0YQAAAAA=';
   function unlock() {
-    if (unlocked || !synth) return;
+    if (unlocked) return;
     unlocked = true;
-    try { const u = new SpeechSynthesisUtterance(' '); u.volume = 0; u.rate = 2; synth.speak(u); } catch (e) { unlocked = false; }
+    if (IOS) {
+      voiceEl = voiceEl || new Audio();
+      voiceEl.preload = 'auto';
+      voiceEl.setAttribute('playsinline', '');
+      try { voiceEl.src = SILENT; const p = voiceEl.play(); if (p && p.catch) p.catch(() => {}); } catch (e) { /* ignore */ }
+    }
   }
   ['pointerdown', 'touchend', 'click', 'keydown'].forEach(ev => document.addEventListener(ev, unlock, { capture: true, passive: true }));
   if (synth) {
@@ -413,6 +446,7 @@ const Speech = (() => {
     return bufCache.get(url);
   }
   function stopClip() {
+    if (voiceEl && !voiceEl.paused) { try { voiceEl.pause(); } catch (e) { /* ignore */ } }
     if (!curClip) return;
     const c = curClip; curClip = null;
     try { c.src.onended = null; c.src.stop(); } catch (e) { /* ignore */ }
@@ -440,6 +474,22 @@ const Speech = (() => {
     });
   }
 
+  function playEl(url) {
+    return new Promise(res => {
+      const el = voiceEl || (voiceEl = new Audio());
+      let done = false, t = null;
+      const fin = ok => { if (done) return; done = true; clearTimeout(t); el.onended = el.onerror = null; if (curClip === c) curClip = null; res(ok); };
+      const c = { src: { stop: () => { try { el.pause(); } catch (e) { /* */ } }, onended: null }, done: () => fin(true) };
+      curClip = c;
+      el.onended = () => fin(true);
+      el.onerror = () => fin(false);
+      el.src = url;
+      const p = el.play();
+      if (p && p.catch) p.catch(() => fin(false));
+      t = setTimeout(() => fin(true), 9000);
+    });
+  }
+
   // speak text: every sentence uses its recorded clip when there is one, otherwise the phone voice
   async function say(text, L) {
     const my = ++counter;
@@ -457,16 +507,26 @@ const Speech = (() => {
       const url = clipUrl(parts[i], L);
       let ok = false;
       if (url) {
-        try {
-          const buf = await loadClip(url);
-          if (my !== counter) return false;
-          const next = parts[i + 1] && clipUrl(parts[i + 1], L);
-          if (next) loadClip(next).catch(() => {});
-          await playBuffer(buf);
-          ok = true;
-        } catch (e) { ok = false; }
+        const next = parts[i + 1] && clipUrl(parts[i + 1], L);
+        if (IOS) {
+          if (next) fetch(next).catch(() => {});
+          ok = await playEl(url);
+        } else {
+          try {
+            const buf = await loadClip(url);
+            if (my !== counter) return false;
+            if (next) loadClip(next).catch(() => {});
+            await playBuffer(buf);
+            ok = true;
+          } catch (e) { ok = false; }
+        }
       }
-      if (!ok) await ttsSay(parts[i], L, my);
+      if (my !== counter) return false;
+      // no robot voice once the recorded voices are available: the text is on screen anyway
+      if (!ok) {
+        if (manifest) await new Promise(r => setTimeout(r, 350));
+        else await ttsSay(parts[i], L, my);
+      }
     }
     return my === counter;
   }
