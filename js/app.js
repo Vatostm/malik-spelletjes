@@ -29,6 +29,7 @@ Speech.rate = Store.d.rate;
 Sound.enabled = Store.d.sfx;
 
 const PTS_PER_LEVEL = 5;
+const APP_VERSION = 'v12';
 
 /* ---------------- rewards: new things unlock as he earns stars ---------------- */
 const Rewards = (() => {
@@ -521,6 +522,7 @@ const App = (() => {
     homeEl.classList.remove('hidden');
     Music.play(Music.home());
     if (!fromPop) history.back();
+    if (window.__reloadOnHome) setTimeout(() => location.reload(), 300);
   }
 
   /* ---------------- parent area ---------------- */
@@ -544,7 +546,7 @@ const App = (() => {
     }).join('');
     ov.innerHTML = `
       <div class="panel">
-        <div class="panel-head"><h2>Parents</h2><button class="btn close">Done</button></div>
+        <div class="panel-head"><h2>Parents <small class="ver">${APP_VERSION}</small></h2><button class="btn close">Done</button></div>
         <h3>Language</h3>
         <div class="seg lang-seg">
           ${LANGS.map(L => `<button data-mode="${L}" class="${d.mode === L ? 'on' : ''}"><span class="flag">${FLAG[L]}</span>${LANG_NAMES[L]}</button>`).join('')}
@@ -695,7 +697,19 @@ const App = (() => {
       else Sound.init();
     });
     if ('serviceWorker' in navigator && location.protocol === 'https:') {
-      navigator.serviceWorker.register('sw.js').catch(() => {});
+      // check for a new version on every start and every time the app comes back; reload once it is installed
+      const hadController = !!navigator.serviceWorker.controller;
+      navigator.serviceWorker.register('sw.js', { updateViaCache: 'none' }).then(reg => {
+        reg.update().catch(() => {});
+        document.addEventListener('visibilitychange', () => { if (!document.hidden) reg.update().catch(() => {}); });
+      }).catch(() => {});
+      let reloaded = false;
+      navigator.serviceWorker.addEventListener('controllerchange', () => {
+        if (!hadController || reloaded) return;
+        reloaded = true;
+        if (!current) location.reload();
+        else window.__reloadOnHome = true;
+      });
     }
   }
   document.addEventListener('DOMContentLoaded', boot);

@@ -1008,3 +1008,4 @@ label.btn { display: inline-block; cursor: pointer; }
 .xm-tree { margin-top: clamp(30px, 7vh, 56px); }
 .xm-top { top: 0; transform: translate(-50%, -62%); }
 .xm-under { bottom: 5%; left: 76%; }
+.panel-head .ver { font-size: 13px; color: #8a96a3; font-weight: 700; margin-left: 6px; }
