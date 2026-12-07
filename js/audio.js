@@ -32,9 +32,30 @@ const Sound = (() => {
       const d = nbuf.getChannelData(0);
       for (let i = 0; i < len; i++) d[i] = Math.random() * 2 - 1;
       SFX_IDS.forEach(decodeSfx);
+      // phones pause the audio engine (phone voice, lock screen, notifications) — restart it automatically
+      ac.onstatechange = () => { if (ac.state === 'suspended' || ac.state === 'interrupted') setTimeout(kick, 250); };
     }
-    if (ac.state === 'suspended') ac.resume();
+    kick();
     return ac;
+  }
+  function kick() {
+    if (ac && ac.state !== 'running' && ac.state !== 'closed') { try { const p = ac.resume(); if (p && p.catch) p.catch(() => {}); } catch (e) { /* ignore */ } }
+  }
+  // every tap is allowed to (re)start audio — do it on all of them
+  ['pointerdown', 'touchend', 'click'].forEach(ev => document.addEventListener(ev, () => init(), { capture: true, passive: true }));
+  document.addEventListener('visibilitychange', () => { if (!document.hidden) kick(); });
+  // iPhone: play like a media app (not interrupted by the ringer switch / other audio)
+  try { if (navigator.audioSession) navigator.audioSession.type = 'playback'; } catch (e) { /* ignore */ }
+  // run fn now, or as soon as the audio engine is running again
+  function whenRunning(fn) {
+    if (ac.state === 'running') { fn(); return; }
+    kick();
+    const t0 = Date.now();
+    const iv = setInterval(() => {
+      if (ac.state === 'running') { clearInterval(iv); fn(); }
+      else if (Date.now() - t0 > 2500) clearInterval(iv);
+      else kick();
+    }, 100);
   }
   const ready = () => enabled && ac && ac.state !== 'closed';
   const now = () => ac.currentTime + 0.03;
@@ -241,15 +262,19 @@ const Sound = (() => {
       if (!ready()) return 0;
       const b = sfxBuf[id];
       if (b) {
-        if (lastSfx) { try { lastSfx.stop(); } catch (e) { /* ignore */ } }
-        const src = ac.createBufferSource(), g = ac.createGain();
-        src.buffer = b; g.gain.value = 0.95;
-        src.connect(g); g.connect(out);
-        src.start(now());
-        lastSfx = src;
+        whenRunning(() => {
+          if (lastSfx) { try { lastSfx.stop(); } catch (e) { /* ignore */ } }
+          const src = ac.createBufferSource(), g = ac.createGain();
+          src.buffer = b; g.gain.value = 0.95;
+          src.connect(g); g.connect(out);
+          src.start(now());
+          lastSfx = src;
+        });
         return b.duration;
       }
-      return V[id] ? V[id](now()) : 0;
+      if (!V[id]) return 0;
+      if (ac.state !== 'running') { kick(); }
+      return V[id](now());
     },
     pop(step = 0) { if (!ready()) return; tone('sine', [500 + step * 60, [0.08, 900 + step * 80]], now(), 0.12, 0.3); },
     tap() { if (!ready()) return; tone('triangle', [700, [0.05, 500]], now(), 0.07, 0.15); },
@@ -395,10 +420,10 @@ const Speech = (() => {
   }
   async function playBuffer(buf) {
     const ac = Sound.init();
-    if (ac.state !== 'running') {
-      try { await Promise.race([ac.resume(), new Promise(r => setTimeout(r, 300))]); } catch (e) { /* ignore */ }
-      if (ac.state !== 'running') throw new Error('audio locked');
+    for (let i = 0; i < 8 && ac.state !== 'running'; i++) {
+      try { await Promise.race([ac.resume(), new Promise(r => setTimeout(r, 120))]); } catch (e) { /* ignore */ }
     }
+    if (ac.state !== 'running') throw new Error('audio locked');
     return new Promise(res => {
       const src = ac.createBufferSource();
       src.buffer = buf;
