@@ -1,0 +1,365 @@
+/* =========================================================
+   Sound effects (synthesised with Web Audio — no files needed)
+   ========================================================= */
+const Sound = (() => {
+  let ac = null, out = null, nbuf = null;
+  let enabled = true;
+
+  function init() {
+    if (!ac) {
+      const AC = window.AudioContext || window.webkitAudioContext;
+      if (!AC) return null;
+      ac = new AC();
+      const comp = ac.createDynamicsCompressor();
+      out = ac.createGain();
+      out.gain.value = 0.8;
+      out.connect(comp);
+      comp.connect(ac.destination);
+      const len = ac.sampleRate * 2;
+      nbuf = ac.createBuffer(1, len, ac.sampleRate);
+      const d = nbuf.getChannelData(0);
+      for (let i = 0; i < len; i++) d[i] = Math.random() * 2 - 1;
+    }
+    if (ac.state === 'suspended') ac.resume();
+    return ac;
+  }
+  const ready = () => enabled && ac && ac.state !== 'closed';
+  const now = () => ac.currentTime + 0.03;
+
+  function envGain(t, dur, vol, o) {
+    const g = ac.createGain();
+    g.gain.setValueAtTime(0, t);
+    if (o.env) {
+      o.env.forEach(([dt, v]) => g.gain.linearRampToValueAtTime(vol * v, t + dt));
+    } else {
+      const a = o.a ?? 0.01, r = o.r ?? 0.05;
+      g.gain.linearRampToValueAtTime(vol, t + a);
+      g.gain.setValueAtTime(vol, t + Math.max(a, dur - r));
+      g.gain.linearRampToValueAtTime(0, t + dur);
+    }
+    return g;
+  }
+  function setFreq(param, f, t) {
+    if (Array.isArray(f)) {
+      param.setValueAtTime(f[0], t);
+      f.slice(1).forEach(([dt, v]) => param.linearRampToValueAtTime(v, t + dt));
+    } else param.setValueAtTime(f, t);
+  }
+  function tone(type, f, t, dur, vol, o = {}) {
+    const osc = ac.createOscillator();
+    osc.type = type;
+    setFreq(osc.frequency, f, t);
+    const g = envGain(t, dur, vol, o);
+    let node = osc;
+    if (o.lp) {
+      const fl = ac.createBiquadFilter();
+      fl.type = 'lowpass';
+      if (o.q) fl.Q.value = o.q;
+      setFreq(fl.frequency, o.lp, t);
+      osc.connect(fl); node = fl;
+    }
+    node.connect(g); g.connect(out);
+    if (o.vib) {
+      const l = ac.createOscillator(), lg = ac.createGain();
+      l.frequency.value = o.vib[0]; lg.gain.value = o.vib[1];
+      l.connect(lg); lg.connect(osc.frequency);
+      l.start(t); l.stop(t + dur + 0.05);
+    }
+    osc.start(t); osc.stop(t + dur + 0.05);
+  }
+  function noise(t, dur, vol, o = {}) {
+    const s = ac.createBufferSource();
+    s.buffer = nbuf; s.loop = true;
+    const fl = ac.createBiquadFilter();
+    fl.type = o.type || 'bandpass';
+    fl.Q.value = o.q ?? 1;
+    setFreq(fl.frequency, o.f ?? 1000, t);
+    const g = envGain(t, dur, vol, o);
+    s.connect(fl); fl.connect(g); g.connect(out);
+    s.start(t, Math.random() * 1.5); s.stop(t + dur + 0.05);
+  }
+  const horn = (t, freqs, dur, vol = 0.07) => freqs.forEach(f => tone('square', f, t, dur, vol, { lp: 2200, a: 0.01, r: 0.03 }));
+
+  /* ---- vehicle sounds: each returns its duration in seconds ---- */
+  const V = {
+    car(t) {
+      tone('sawtooth', [70, [0.5, 140], [1.0, 95]], t, 1.1, 0.18, { lp: 700, a: 0.05, r: 0.2 });
+      tone('sawtooth', [35, [0.5, 70], [1.0, 48]], t, 1.1, 0.12, { lp: 400, a: 0.05, r: 0.2 });
+      horn(t + 1.05, [420, 525], 0.16); horn(t + 1.3, [420, 525], 0.22);
+      return 1.6;
+    },
+    police(t) {
+      const sweep = [600, [0.5, 1300], [1.0, 600], [1.5, 1300], [2.0, 600]];
+      tone('triangle', sweep, t, 2.0, 0.16, { a: 0.05, r: 0.1 });
+      tone('square', sweep, t, 2.0, 0.03, { lp: 2200, a: 0.05, r: 0.1 });
+      return 2.0;
+    },
+    bus(t) {
+      tone('sawtooth', [50, [0.8, 75]], t, 0.9, 0.16, { lp: 500, a: 0.05, r: 0.2 });
+      noise(t + 0.1, 0.6, 0.3, { type: 'highpass', f: 2500, env: [[0.02, 1], [0.6, 0]] });
+      horn(t + 0.85, [277, 349], 0.55, 0.08);
+      return 1.45;
+    },
+    tractor(t) {
+      let k = t;
+      for (let i = 0; i < 16; i++) {
+        tone('sine', [95, [0.06, 45]], k, 0.08, 0.45);
+        noise(k, 0.06, 0.3, { type: 'lowpass', f: 500 });
+        k += 0.125 - i * 0.002;
+      }
+      tone('sawtooth', [40, [1.8, 55]], t, 1.9, 0.06, { lp: 300 });
+      return 2.0;
+    },
+    truck(t) {
+      tone('sawtooth', [45, [0.6, 70]], t, 0.7, 0.16, { lp: 400, a: 0.05 });
+      [185, 233, 277].forEach(f => tone('sawtooth', f, t + 0.5, 0.9, 0.07, { lp: 1400, a: 0.06, r: 0.15, vib: [5, 3] }));
+      return 1.45;
+    },
+    plane(t) {
+      noise(t, 2.4, 0.55, { f: [300, [1.2, 2200], [2.4, 700]], q: 1.2, env: [[1.0, 1], [1.8, 0.8], [2.4, 0]] });
+      noise(t, 2.4, 0.3, { type: 'lowpass', f: 400, env: [[1.0, 1], [2.4, 0]] });
+      tone('sine', [900, [1.2, 2400], [2.4, 1500]], t, 2.4, 0.025, { a: 1, r: 1 });
+      return 2.4;
+    },
+    helicopter(t) {
+      for (let i = 0; i < 26; i++) {
+        const k = t + i * 0.072;
+        noise(k, 0.05, 0.55, { type: 'lowpass', f: 260, a: 0.005, r: 0.03 });
+        tone('sine', [70, [0.05, 50]], k, 0.05, 0.25, { a: 0.005, r: 0.03 });
+      }
+      noise(t, 1.9, 0.05, { f: 3000, q: 0.8, env: [[0.3, 1], [1.6, 1], [1.9, 0]] });
+      return 1.9;
+    },
+    train(t) {
+      const whistle = (s, d) => {
+        [740, 932].forEach(f => tone('sine', f, s, d, 0.09, { a: 0.04, r: 0.08, vib: [6, 6] }));
+        noise(s, d, 0.08, { f: 1800, q: 3, a: 0.04, r: 0.08 });
+      };
+      whistle(t, 0.35); whistle(t + 0.45, 0.7);
+      let k = t + 1.2;
+      for (let i = 0; i < 10; i++) {
+        noise(k, 0.12, 0.38, { f: 1200, q: 0.7, env: [[0.01, 1], [0.12, 0]] });
+        k += 0.2 - i * 0.01;
+      }
+      return 2.6;
+    },
+    boat(t) {
+      const h = (s, d) => [147, 220].forEach(f => tone('sawtooth', f, s, d, 0.09, { lp: 700, a: 0.05, r: 0.1 }));
+      h(t, 0.45); h(t + 0.6, 0.9);
+      noise(t, 1.6, 0.1, { type: 'lowpass', f: [800, [0.8, 400], [1.6, 900]], env: [[0.4, 1], [1.6, 0]] });
+      return 1.6;
+    },
+    ship(t) {
+      [73, 110].forEach(f => tone('sawtooth', f, t, 1.6, 0.15, { lp: 450, a: 0.15, r: 0.3, vib: [3, 1] }));
+      noise(t, 1.8, 0.08, { type: 'lowpass', f: 500, env: [[0.5, 1], [1.8, 0]] });
+      return 1.8;
+    },
+    firetruck(t) {
+      for (let i = 0; i < 4; i++) {
+        const f = i % 2 ? 880 : 660, s = t + i * 0.45;
+        tone('triangle', f, s, 0.45, 0.16, { a: 0.02, r: 0.02 });
+        tone('square', f, s, 0.45, 0.035, { lp: 2000, a: 0.02, r: 0.02 });
+      }
+      return 1.85;
+    },
+    excavator(t) {
+      tone('sawtooth', [140, [0.9, 330], [1.1, 300]], t, 1.1, 0.1, { lp: 900, a: 0.1, r: 0.15 });
+      tone('sawtooth', [45, [1, 60]], t, 1.1, 0.12, { lp: 300 });
+      for (let i = 0; i < 3; i++) tone('square', 1040, t + 1.2 + i * 0.4, 0.22, 0.06, { lp: 3000 });
+      return 2.3;
+    }
+  };
+
+  /* ---- farm animals (cartoon-style synthesis) ---- */
+  Object.assign(V, {
+    cow(t) {
+      tone('sawtooth', [105, [0.2, 122], [1.2, 92]], t, 1.3, 0.3, { lp: [250, [0.35, 950], [1.3, 300]], q: 4, a: 0.12, r: 0.35, vib: [5, 2] });
+      tone('sawtooth', [52, [1.2, 46]], t, 1.3, 0.12, { lp: 300, a: 0.15, r: 0.35 });
+      return 1.4;
+    },
+    pig(t) {
+      [0, 0.24, 0.5].forEach((d, i) => {
+        tone('sawtooth', [230 - i * 10, [0.13, 150]], t + d, 0.15, 0.28, { lp: [1500, [0.15, 450]], q: 6, a: 0.01, r: 0.05 });
+        noise(t + d, 0.13, 0.12, { type: 'lowpass', f: 700, a: 0.01, r: 0.05 });
+      });
+      return 0.75;
+    },
+    sheep(t) {
+      tone('sawtooth', [340, [0.7, 300]], t, 0.8, 0.18, { lp: 1600, q: 3, vib: [9, 28], a: 0.04, r: 0.25 });
+      tone('sawtooth', [680, [0.7, 600]], t, 0.8, 0.05, { lp: 2500, vib: [9, 50], a: 0.04, r: 0.25 });
+      return 0.9;
+    },
+    chicken(t) {
+      [0, 0.16, 0.3, 0.42].forEach((d, i) => tone('square', [650 + i * 30, [0.04, 950], [0.08, 600]], t + d, 0.09, 0.1, { lp: 2600 }));
+      tone('square', [700, [0.12, 1150], [0.45, 800]], t + 0.6, 0.5, 0.1, { lp: 2600, vib: [18, 30], a: 0.02, r: 0.15 });
+      return 1.15;
+    },
+    duck(t) {
+      [0, 0.32].forEach(d => {
+        tone('sawtooth', [320, [0.2, 250]], t + d, 0.22, 0.24, { lp: [2600, [0.22, 900]], q: 8, vib: [35, 18], a: 0.01, r: 0.06 });
+        noise(t + d, 0.2, 0.08, { f: 1300, q: 4, a: 0.01, r: 0.06 });
+      });
+      return 0.6;
+    },
+    horse(t) {
+      tone('sawtooth', [520, [0.25, 980], [0.9, 520], [1.4, 300]], t, 1.4, 0.13, { lp: 2800, vib: [13, 45], a: 0.05, r: 0.35 });
+      tone('sawtooth', [260, [0.25, 490], [1.4, 150]], t, 1.4, 0.06, { lp: 1500, vib: [13, 22], a: 0.05, r: 0.35 });
+      noise(t + 1.3, 0.4, 0.15, { type: 'lowpass', f: 600, a: 0.05, r: 0.2 });
+      return 1.75;
+    },
+    dog(t) {
+      [0, 0.28].forEach(d => {
+        tone('sawtooth', [300, [0.11, 170]], t + d, 0.13, 0.32, { lp: [1800, [0.13, 400]], q: 3, a: 0.005, r: 0.05 });
+        noise(t + d, 0.09, 0.22, { type: 'lowpass', f: 1000, a: 0.005, r: 0.04 });
+      });
+      return 0.55;
+    },
+    cat(t) {
+      tone('sawtooth', [480, [0.25, 760], [0.75, 430]], t, 0.8, 0.16, { lp: [600, [0.25, 2300], [0.8, 700]], q: 5, a: 0.05, r: 0.2 });
+      return 0.85;
+    }
+  });
+
+  return {
+    init,
+    set enabled(v) { enabled = v; },
+    get enabled() { return enabled; },
+    vehicle(id) { if (!ready() || !V[id]) return 0; return V[id](now()); },
+    pop(step = 0) { if (!ready()) return; tone('sine', [500 + step * 60, [0.08, 900 + step * 80]], now(), 0.12, 0.3); },
+    tap() { if (!ready()) return; tone('triangle', [700, [0.05, 500]], now(), 0.07, 0.15); },
+    correct() {
+      if (!ready()) return;
+      const t = now();
+      [523.25, 659.25, 783.99, 1046.5].forEach((f, i) => tone('triangle', f, t + i * 0.08, 0.22, 0.22));
+      tone('sine', 2093, t + 0.32, 0.3, 0.06);
+    },
+    wrong() {
+      if (!ready()) return;
+      const t = now();
+      tone('sine', [392, [0.15, 370]], t, 0.16, 0.16);
+      tone('sine', [311, [0.2, 294]], t + 0.17, 0.24, 0.16);
+    },
+    fanfare() {
+      if (!ready()) return;
+      const t = now();
+      const n = [523.25, 523.25, 523.25, 659.25, 783.99, 1046.5], d = [0, 0.12, 0.24, 0.36, 0.52, 0.7];
+      n.forEach((f, i) => {
+        const len = i === 5 ? 0.7 : 0.11;
+        tone('square', f, t + d[i], len, 0.07, { lp: 2500 });
+        tone('triangle', f, t + d[i], len, 0.15);
+      });
+      for (let i = 0; i < 12; i++) tone('sine', 1500 + Math.random() * 2500, t + 0.75 + i * 0.05, 0.12, 0.06);
+    },
+    sparkle() {
+      if (!ready()) return;
+      const t = now();
+      for (let i = 0; i < 10; i++) tone('sine', 1500 + Math.random() * 2500, t + i * 0.05, 0.12, 0.07);
+    },
+    scrub() { if (!ready()) return; noise(now(), 0.14, 0.14, { f: 1500 + Math.random() * 2000, q: 2 }); },
+    whoosh() { if (!ready()) return; noise(now(), 0.45, 0.2, { f: [300, [0.45, 2200]], q: 1 }); },
+    bubble() { if (!ready()) return; tone('sine', [300 + Math.random() * 300, [0.06, 900]], now(), 0.08, 0.08); },
+    // musical note with a friendly "toeter" (horn) colour
+    note(f, len = 0.45) {
+      if (!ready()) return;
+      const t = now();
+      tone('triangle', f, t, len, 0.22, { a: 0.01, r: 0.2 });
+      tone('square', f, t, len * 0.8, 0.05, { lp: 1800, a: 0.01, r: 0.2 });
+      tone('sine', f * 2, t, 0.12, 0.05, { a: 0.005, r: 0.08 });
+    },
+    snap() { if (!ready()) return; const t = now(); noise(t, 0.05, 0.3, { f: 2500, q: 2, a: 0.002, r: 0.04 }); tone('sine', [900, [0.08, 1300]], t, 0.1, 0.15); },
+    shutter(up = true) {
+      if (!ready()) return;
+      const t = now();
+      for (let i = 0; i < 9; i++) noise(t + i * 0.045, 0.03, 0.18, { f: up ? 1200 + i * 120 : 2200 - i * 120, q: 4, a: 0.002, r: 0.02 });
+    },
+    rev(speed = 0.5) {
+      if (!ready()) return;
+      const f = 60 + speed * 80;
+      tone('sawtooth', [f, [0.18, f * 1.25]], now(), 0.22, 0.09, { lp: 600, a: 0.02, r: 0.08 });
+    },
+    brake() { if (!ready()) return; noise(now(), 0.45, 0.15, { f: [3500, [0.45, 2500]], q: 8, a: 0.02, r: 0.15 }); },
+    honk() { if (!ready()) return; const t = now(); horn(t, [420, 525], 0.14); horn(t + 0.2, [420, 525], 0.2); },
+    munch() {
+      if (!ready()) return;
+      const t = now();
+      for (let i = 0; i < 4; i++) noise(t + i * 0.18, 0.1, 0.35, { f: 700 + Math.random() * 600, q: 1.5, a: 0.005, r: 0.06 });
+    },
+    ding(step = 0) { if (!ready()) return; const t = now(); tone('sine', 1046.5 * Math.pow(2, step / 12), t, 0.35, 0.15, { a: 0.005, r: 0.3 }); tone('sine', 2093 * Math.pow(2, step / 12), t, 0.2, 0.05, { a: 0.005, r: 0.15 }); }
+  };
+})();
+
+/* =========================================================
+   Speech (uses the phone's built-in voices)
+   ========================================================= */
+const Speech = (() => {
+  const synth = window.speechSynthesis;
+  let voices = [];
+  let rate = 0.9;
+  let counter = 0;
+  let pendingResolve = null;
+  let current = null; // keep a reference (Chrome bug: GC drops onend)
+
+  function load() { if (synth) voices = synth.getVoices(); }
+  if (synth) {
+    load();
+    if (synth.addEventListener) synth.addEventListener('voiceschanged', load);
+    else synth.onvoiceschanged = load;
+  }
+
+  const PREF = { nl: ['nl-nl', 'nl-be'], pl: ['pl-pl'], en: ['en-gb', 'en-us', 'en-au'] };
+  function voiceFor(L) {
+    const cands = voices.filter(v => v.lang.replace('_', '-').toLowerCase().startsWith(L));
+    if (!cands.length) return null;
+    const score = v => {
+      const lang = v.lang.replace('_', '-').toLowerCase();
+      let s = 0;
+      const i = PREF[L].indexOf(lang);
+      if (i >= 0) s += 6 - i * 2;
+      if (/google|enhanced|premium|natural|neural|siri/i.test(v.name)) s += 3;
+      if (/compact|novelty|eloquence|bad news|bells|whisper|zarvox|trinoids|jester|organ|bubbles|boing|cellos|albert|fred|junior|ralph|kathy|superstar|wobble|grandma|grandpa|rocko|shelley|sandy|flo|reed|eddy/i.test(v.name)) s -= 5;
+      return s;
+    };
+    return cands.sort((a, b) => score(b) - score(a))[0];
+  }
+
+  function say(text, L) {
+    return new Promise(resolve => {
+      const my = ++counter;
+      // whoever was speaking before us has now been interrupted
+      if (pendingResolve) { const p = pendingResolve; pendingResolve = null; p(); }
+      if (!synth || !text) { setTimeout(() => resolve(my === counter), 300); return; }
+      try { synth.cancel(); } catch (e) { /* ignore */ }
+      const u = new SpeechSynthesisUtterance(text);
+      u.lang = LANG_CODES[L] || L;
+      const v = voiceFor(L);
+      if (v) u.voice = v;
+      u.rate = rate;
+      u.pitch = 1.1;
+      let done = false;
+      const fin = () => {
+        if (done) return;
+        done = true;
+        clearTimeout(to);
+        if (pendingResolve === fin) pendingResolve = null;
+        resolve(my === counter);
+      };
+      const to = setTimeout(fin, 1200 + text.length * 95 / rate);
+      u.onend = fin;
+      u.onerror = fin;
+      pendingResolve = fin;
+      current = u;
+      // tiny delay: some Android/Chrome builds drop speak() right after cancel()
+      setTimeout(() => { if (!done) { try { synth.resume(); synth.speak(u); } catch (e) { fin(); } } }, 30);
+    });
+  }
+
+  return {
+    say,
+    stop() { counter++; if (pendingResolve) { const p = pendingResolve; pendingResolve = null; p(false); } if (synth) synth.cancel(); },
+    set rate(r) { rate = r; },
+    get rate() { return rate; },
+    voiceFor,
+    get supported() { return !!synth; },
+    reload: load
+  };
+})();

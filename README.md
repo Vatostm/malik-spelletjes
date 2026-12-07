@@ -1,0 +1,96 @@
+# Malik's Spelletjes 🚜🚌✈️🚚🚗
+
+Ad-free learning games for a 2-year-old who loves vehicles. Works in **Dutch, Polish and English**.
+It's a web app (PWA): put it online once, then "Add to Home Screen" on Android or iPhone. After that it works offline.
+
+## The games (20, in 3 worlds)
+
+The home screen has 3 tabs: **🚗 Vehicles**, **🐄 Farm** and **⭐ Learn**.
+
+### First 9 games
+
+| # | Game | What he learns | How it gets harder (levels) |
+|---|------|----------------|-----------------------------|
+| 1 | **Explore** (Ontdekken / Odkrywaj) | Vehicle names, sounds and short sentences. Flags let you hear the word in all 3 languages | Free play |
+| 2 | **Where is…?** (Waar is…? / Gdzie jest…?) | Understanding words (*receptive vocabulary*) | 2 → 3 → 4 → 6 choices, more vehicles |
+| 3 | **Colors** (Kleuren / Kolory) | 8 colours, plus adjective + noun ("de rode auto", "czerwona ciężarówka") | 4 → 6 → 8 colours, 2 → 4 choices |
+| 4 | **Counting** (Tellen / Liczenie) | Counting 1-to-1, numbers 1–10, then "How many?" | 2–3 → 2–5 → 3–7 (+ "how many?") → 4–10 |
+| 5 | **Big & small** (Groot & klein / Duży i mały) | Size words, then "biggest / smallest" | Big size gap → small gap → 3 sizes |
+| 6 | **Sounds** (Geluiden / Dźwięki) | Listening: which vehicle makes this sound? | 2 → 3 → 4 choices |
+| 7 | **Shadows** (Schaduwen / Cienie) | Shape matching. Drag or tap the vehicle into its shadow | 2 → 3 → 4 choices |
+| 8 | **Where does it go?** (Waar hoort het? / Gdzie pasuje?) | Sorting: sky / road / water | 2 zones → 3 zones |
+| 9 | **Car wash** (Wasstraat / Myjnia) | Fine motor skills (scrubbing), parts: wheel, window, light, door | wheel → + window → + light, door |
+
+### Added in version 2
+| Game | World | What he learns |
+|------|-------|----------------|
+| **Traffic light** (Stoplicht / Światła) | Vehicles | Red = stop and wait, green = go. Colours plus waiting (impulse control). Level 2 adds orange. |
+| **Garage** (Garage / Garaż) | Vehicles | Peekaboo: the doors open and close. "Where is the tractor?" Words plus memory. 2 → 3 → 4 garages. |
+| **Drive** (Rijden / Jazda) | Vehicles | Drive along a winding road with a finger, collect stars, get home. Fine motor skills and pre-writing. |
+| **Puzzle** (Puzzel) | Vehicles | 2 → 3 → 4 → 6 pieces. Drag a piece, or tap the piece and then its place. |
+| **Farm** (Boerderij / Farma) | Farm | 8 animals: name, sound, "the cow says moo", in 3 languages. |
+| **Who says moo?** (Wie zegt boe? / Kto tak robi?) | Farm | "Where is the cow?" → "Who says moo?" → sound only. |
+| **Feeding** (Dieren voeren / Karmienie) | Farm | Give the animal the right food: grass, apple, corn, carrot, bone, fish. |
+| **Animal puzzle / Animal shadows** | Farm | The same as the puzzle and shadows games, with animals. |
+| **Shapes** (Vormen / Kształty) | Learn | Load the truck: circle, square, triangle, star, heart. |
+| **Music** (Muziek / Muzyka) | Learn | Rainbow honk piano. Free play, or "follow the light" with 3 songs (Twinkle Twinkle / Altijd is Kortjakje ziek, Alle eendjes, Vader Jacob). |
+
+Counting now includes animals too.
+
+**Toddler-friendly rules used everywhere**
+- No "fail" sounds and no losing. A wrong tap gets a gentle wobble, and the app names what he tapped ("That is the bus"). Then it asks again.
+- After 2 wrong taps the right answer starts to glow, so he always finishes with a success.
+- 5 first-try answers fill the 5 stars and he goes up a level, with confetti. If he struggles a lot, the game quietly goes down a level.
+- The 🔊 button (top right) repeats the question. 🏠 (top left) goes home.
+
+## Parent area
+**Hold** the sliders button (top right on the home screen) for about 2 seconds. In there you can:
+- Choose the language: Nederlands / Polski / English / **Mix** (switches language every round)
+- Set the speech speed (slow / normal / fast) and turn sound effects on or off
+- See which voices the phone has, with a test button for each
+- See progress: level per game, rounds played, % right on the first try, and which vehicle words he has heard in each language
+- Reset progress
+
+## Voices (important!)
+Speech uses the phone's own text-to-speech voices. If a language says "No voice installed":
+- **Android:** Settings → Accessibility (or General management) → Text-to-speech → Google speech engine → ⚙ → Install voice data → download **Dutch** and **Polish**.
+- **iPhone:** Settings → Accessibility → Spoken Content → Voices → download **Dutch** (e.g. Xander/Claire) and **Polish** (Zosia). Pick the "Enhanced" ones for better quality.
+- iPhone: the ring/silent switch must be off, or sounds will be muted.
+
+## Putting it on the phone
+
+It needs to be online over **https** (needed for the home-screen app and offline mode). Two free and easy options:
+
+**Option A – Netlify Drop (2 minutes, no coding)**
+1. Go to https://app.netlify.com/drop
+2. Drag the whole `malik-spelletjes` folder onto the page (you can skip the `README.md`).
+3. You get a link like `https://something.netlify.app`. Create a free account to keep it permanently.
+
+**Option B – GitHub Pages:** upload the folder to a GitHub repository → Settings → Pages → deploy from the main branch.
+
+**Then on the phone:**
+- **Android (Chrome):** open the link → ⋮ menu → *Add to Home screen* / *Install app*.
+- **iPhone (Safari):** open the link → Share button → *Add to Home Screen*.
+
+It opens full screen like a real app, with a tractor icon. After the first visit it also works without internet.
+
+**Updating later:** after changing files, change `VERSION` in `sw.js` (e.g. `malik-v2`). Then upload again. The phone picks up the new version the next time the app is opened twice.
+
+**Testing on your PC:** in this folder run `python -m http.server 8000` and open http://localhost:8000.
+(Offline mode only switches on over https.)
+
+## Tips
+- Turn on *Guided Access* (iPhone) or *App pinning* (Android) so he can't leave the app by accident.
+- Sit with him for the first few times and say the words together. Talking back and forth helps him learn much more than playing alone.
+
+## Files
+```
+index.html            the page
+css/style.css         all styling
+js/i18n.js            ALL words & sentences (NL/PL/EN) – edit here to change or add words
+js/vehicles.js        vehicle drawings (SVG)
+js/audio.js           sound effects (generated, no audio files) + speech
+js/app.js             home screen, levels/progress, parent area, shared game logic
+js/games/*.js         one file per game
+sw.js, manifest.webmanifest, icons/   home-screen app + offline support
+```
