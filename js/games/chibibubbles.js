@@ -6,7 +6,7 @@
     pl: { title: 'Bańki chibi', play: 'Dotknij baniek!', bubble: 'Bańka mydlana', friends: 'Rozśmiesz przyjaciół' },
     en: { title: 'Chibi bubbles', play: 'Tap the bubbles!', bubble: 'Soap bubble', friends: 'Make the friends giggle' }
   };
-  GAME_TITLES.chibibubbles = { nl: 'Picknick met Chubi', pl: 'Piknik z Chubi', en: 'Picnic with Chubi' };
+  GAME_TITLES.chibibubbles = { nl: 'Picknick', pl: 'Piknik', en: 'Picnic' };
   if (localPhoebe) {
     GAME_TITLES.chibibubbles = { nl: 'Phoebes picknick', pl: 'Piknik Phoebe', en: 'Phoebe’s picnic' };
   }
@@ -17,7 +17,8 @@
     color: '#7655bf',
     maxLevel: 0,
     localEntry: localPhoebe ? 'phoebe' : undefined,
-    icon: () => `<img class="chibi-tile-art${localPhoebe ? ' chibi-phoebe' : ''}" src="${image}" alt="">`,
+    // online: the buddy photo the parent chose on this phone (e.g. his own Chibi), otherwise the felt picture
+    icon: () => `<img class="chibi-tile-art${localPhoebe ? ' chibi-phoebe' : ''}" src="${localPhoebe ? image : (Store.d.buddy || image)}" alt="">`,
     start(ctx) {
       // the picnic runs everywhere: with Phoebe's photos on this PC, with Chubi (art/chibi-bubbles.webp) online
       startPicnic(ctx);
@@ -89,12 +90,14 @@
   });
 
   function startPicnic(ctx) {
-    const searching = localPhoebe ? 'local-phoebe/phoebe-search.png' : image;
-    const tomatoPhoto = localPhoebe ? 'local-phoebe/phoebe-tomato.png' : image;
+    const friendPic = Store.d.buddy || image;
+    const searching = localPhoebe ? 'local-phoebe/phoebe-search.png' : friendPic;
+    const tomatoPhoto = localPhoebe ? 'local-phoebe/phoebe-tomato.png' : friendPic;
+    // online the friend is not named: it is whoever is on the buddy photo
     const chubiCopy = {
-      nl: { search: 'Waar is de tomaat van Chubi?', feed: 'Gevonden! Geef Chubi de tomaat.', done: 'Mmm, dank je!', basket: 'Mandje', replay: 'Nog een keer!', phoebe: 'Luister naar Chubi', food: ['Tomaat', 'Aardbei', 'Banaan', 'Druiven', 'Appel'] },
-      pl: { search: 'Gdzie jest pomidor Chubi?', feed: 'Jest! Daj Chubi pomidora.', done: 'Mmm, dziękuję!', basket: 'Koszyk', replay: 'Jeszcze raz!', phoebe: 'Posłuchaj Chubi', food: ['Pomidor', 'Truskawka', 'Banan', 'Winogrona', 'Jabłko'] },
-      en: { search: "Where is Chubi's tomato?", feed: 'You found it! Give Chubi the tomato.', done: 'Yum, thank you!', basket: 'Basket', replay: 'Play again!', phoebe: 'Listen to Chubi', food: ['Tomato', 'Strawberry', 'Banana', 'Grapes', 'Apple'] }
+      nl: { search: 'Waar is de tomaat?', feed: 'Gevonden! Geef de tomaat!', done: 'Mmm, dank je!', basket: 'Mandje', replay: 'Nog een keer!', phoebe: 'Vriendje', food: ['Tomaat', 'Aardbei', 'Banaan', 'Druiven', 'Appel'] },
+      pl: { search: 'Gdzie jest pomidor?', feed: 'Jest! Daj pomidora!', done: 'Mmm, dziękuję!', basket: 'Koszyk', replay: 'Jeszcze raz!', phoebe: 'Przyjaciel', food: ['Pomidor', 'Truskawka', 'Banan', 'Winogrona', 'Jabłko'] },
+      en: { search: 'Where is the tomato?', feed: 'You found it! Give the tomato!', done: 'Yum, thank you!', basket: 'Basket', replay: 'Play again!', phoebe: 'Friend', food: ['Tomato', 'Strawberry', 'Banana', 'Grapes', 'Apple'] }
     };
     const phoebeCopy = {
       nl: { search: 'Waar is Phoebes tomaat?', feed: 'Gevonden! Geef Phoebe de tomaat.', done: 'Mmm, dank je!', basket: 'Mandje', replay: 'Nog een keer!', phoebe: 'Luister naar Phoebe', food: ['Tomaat', 'Aardbei', 'Banaan', 'Druiven', 'Appel'] },
@@ -134,7 +137,7 @@
     const photo = phoebe.querySelector('img');
     const baskets = [...board.querySelectorAll('.phoebe-basket')];
     const again = board.querySelector('.phoebe-again');
-    const warmImages = [image, tomatoPhoto].map(src => {
+    const warmImages = [localPhoebe ? image : friendPic, tomatoPhoto].map(src => {
       const img = new Image();
       img.src = src;
       return img;

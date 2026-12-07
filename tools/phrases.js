@@ -56,8 +56,8 @@ for (const L of LANGS) {
   // v4: fruit, body parts, chibi bubbles
   ['foundIt', 'yumThanks', 'pressButton', 'smoothieDone', 'bodyHi', 'chibiPlay'].forEach(k => add(P[k][L]));
   // picnic with Chubi (online version of the chibi game)
-  ({ nl: ['Waar is de tomaat van Chubi?', 'Gevonden! Geef Chubi de tomaat.', 'Mmm, dank je!'], pl: ['Gdzie jest pomidor Chubi?', 'Jest! Daj Chubi pomidora.', 'Mmm, dziękuję!'],
-     en: ["Where is Chubi's tomato?", 'You found it! Give Chubi the tomato.', 'Yum, thank you!'] })[L].forEach(t => add(t));
+  ({ nl: ['Waar is de tomaat?', 'Gevonden! Geef de tomaat!', 'Mmm, dank je!'], pl: ['Gdzie jest pomidor?', 'Jest! Daj pomidora!', 'Mmm, dziękuję!'],
+     en: ['Where is the tomato?', 'You found it! Give the tomato!', 'Yum, thank you!'] })[L].forEach(t => add(t));
   for (const f of Object.keys(FRUITS)) add(P.pompomWants[L](f), P.keepLooking[L](f), P.putBlender[L](f), cap(FRUITS[f].the[L]) + '!', P.thatIs[L](FRUITS[f].the[L]));
   for (const b of Object.keys(BODY)) add(BODY[b].q[L], BODY[b].is[L], cap(BODY[b].the[L]) + '!', BODY[b].fact[L]);
   // unlock names ("De gouden tractor!")

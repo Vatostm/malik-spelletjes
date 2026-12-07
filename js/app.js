@@ -29,7 +29,7 @@ Speech.rate = Store.d.rate;
 Sound.enabled = Store.d.sfx;
 
 const PTS_PER_LEVEL = 5;
-const APP_VERSION = 'v15';
+const APP_VERSION = 'v16';
 
 /* ---------------- rewards: new things unlock as he earns stars ---------------- */
 const Rewards = (() => {
@@ -565,7 +565,7 @@ const App = (() => {
           <label class="btn small">Choose photo<input type="file" accept="image/*" class="buddy-file" hidden></label>
           ${Store.d.buddy ? '<button class="btn small buddy-del">Use Pompom</button>' : ''}
         </div>
-        <p class="note">A photo of his own cuddly toy becomes his buddy on the home screen and cheers along with every NEW! sticker.</p>
+        <p class="note">A photo of his favourite friend or cuddly toy (stays on this phone only). It becomes his buddy on the home screen, cheers along with every NEW! sticker, and is the friend in the Picnic game.</p>
         <h3>Background music</h3>
         <div class="seg music-seg"><button data-music="1" class="${Music.enabled ? 'on' : ''}">On</button><button data-music="0" class="${!Music.enabled ? 'on' : ''}">Off</button></div>
         <h3>Natural voices (recorded)</h3>

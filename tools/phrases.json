@@ -2426,13 +2426,13 @@
    "prio": 0
   },
   {
-   "key": "waar is de tomaat van chubi?",
-   "text": "Waar is de tomaat van Chubi?",
+   "key": "waar is de tomaat?",
+   "text": "Waar is de tomaat?",
    "prio": 0
   },
   {
-   "key": "geef chubi de tomaat",
-   "text": "Geef Chubi de tomaat.",
+   "key": "geef de tomaat",
+   "text": "Geef de tomaat!",
    "prio": 0
   },
   {
@@ -6713,13 +6713,13 @@
    "prio": 0
   },
   {
-   "key": "gdzie jest pomidor chubi?",
-   "text": "Gdzie jest pomidor Chubi?",
+   "key": "gdzie jest pomidor?",
+   "text": "Gdzie jest pomidor?",
    "prio": 0
   },
   {
-   "key": "daj chubi pomidora",
-   "text": "Daj Chubi pomidora.",
+   "key": "daj pomidora",
+   "text": "Daj pomidora!",
    "prio": 0
   },
   {
@@ -11140,8 +11140,8 @@
    "prio": 0
   },
   {
-   "key": "where is chubi's tomato?",
-   "text": "Where is Chubi's tomato?",
+   "key": "where is the tomato?",
+   "text": "Where is the tomato?",
    "prio": 0
   },
   {
@@ -11150,8 +11150,8 @@
    "prio": 0
   },
   {
-   "key": "give chubi the tomato",
-   "text": "Give Chubi the tomato.",
+   "key": "give the tomato",
+   "text": "Give the tomato!",
    "prio": 0
   },
   {
