@@ -1,0 +1,75 @@
+// Lists every sentence the app can speak (per language, for every child) -> tools/phrases.json
+// Run: node tools/phrases.js
+const fs = require('fs'), vm = require('vm'), path = require('path');
+const { splitSentences, voiceKey } = require('../js/voicekey.js');
+function load(kidId) {
+  const ctx = { window: { KID: kidId } }; vm.createContext(ctx);
+  vm.runInContext(fs.readFileSync(path.join(__dirname, '../js/kid.js'), 'utf8') + ';\n' + fs.readFileSync(path.join(__dirname, '../js/i18n.js'), 'utf8') +
+    '\n;Object.assign(globalThis,{KIDS,LANGS,VEHICLES,ALL_VEHICLES,ANIMALS,ALL_ANIMALS,NOUNS,COLORS,SIZES,NUMBERS,PARTS,PLACES,FOODS,SHAPES,P,W,cap,TOYS,TOY_PLACES,CLOTHES,WEATHERS});', ctx);
+  return ctx;
+}
+const KIDS = load('malik').KIDS;
+const out = {};
+for (const kidId of Object.keys(KIDS)) {
+const { LANGS, VEHICLES, ALL_VEHICLES, ANIMALS, ALL_ANIMALS, NOUNS, COLORS, SIZES, NUMBERS, PARTS, PLACES, FOODS, SHAPES, P, W, cap, TOYS, TOY_PLACES, CLOTHES, WEATHERS } = load(kidId);
+for (const L of LANGS) {
+  const S = new Set(), LATER = new Set();
+  const add = (...xs) => xs.forEach(x => S.add(x));
+  const addLater = (...xs) => xs.forEach(x => LATER.add(x));
+  const nouns = Object.keys(NOUNS);
+  add(P.hello[L], P.levelUp[L], P.tryAgain[L], P.explore[L], P.farmHi[L], P.letsCount[L], P.tapEach[L], P.goodCount[L], P.howMany[L],
+    P.whatHear[L], P.listen[L], P.whichFits[L], P.notFit[L], P.scrub[L], P.red[L], P.wait[L], P.orange[L], P.green[L], P.notYet[L],
+    P.lookGarage[L], P.makePuzzle[L], P.truckFull[L], P.followLight[L], P.song[L], P.tapToGo[L]('car'));
+  P.praise[L].forEach(x => add(x));
+  for (const id of nouns) {
+    add(P.where[L](W.the(id, L)), P.thatIs[L](W.the(id, L)), cap(W.the(id, L)) + '!', cap(W.name(id, L)) + '!');
+  }
+  for (const id of ALL_VEHICLES) add(VEHICLES[id].say[L], P.tapToGo[L](id), P.driveTo[L](id), P.home[L](id), P.whereGo[L](W.the(id, L)), P.dirty[L](id), P.clean[L](id));
+  for (const a of ALL_ANIMALS) {
+    add(P.animalSays[L](a), P.whoSays[L](a), P.hungry[L](a), P.whatEats[L](a), P.eats[L](a, ANIMALS[a].food), P.yuck[L](a));
+  }
+  for (const c of Object.keys(COLORS)) {
+    add(cap(COLORS[c].word[L]) + '!');
+    for (const t of ['car', 'bus', 'truck', 'tractor', 'helicopter', 'boat', 'plane', 'excavator']) {
+      addLater(P.where[L](W.adj(t, L, COLORS[c].adj)), P.thatIs[L](W.adj(t, L, COLORS[c].adj)), cap(W.adj(t, L, COLORS[c].adj)) + '!');
+    }
+  }
+  for (const sz of Object.keys(SIZES)) for (const t of ['car', 'bus', 'tractor', 'truck', 'plane', 'train', 'helicopter', 'excavator', 'firetruck', 'boat']) {
+    addLater(P.where[L](W.adj(t, L, SIZES[sz])), P.thatIs[L](W.adj(t, L, SIZES[sz])), cap(W.adj(t, L, SIZES[sz])) + '!');
+  }
+  NUMBERS[L].forEach(n => add(cap(n) + '!', cap(n) + '?'));
+  for (const k of Object.keys(PARTS)) add(PARTS[k].q[L], PARTS[k].is[L], cap(PARTS[k].the[L]) + '!');
+  for (const k of Object.keys(PLACES)) add(PLACES[k].at[L], P.thatIs[L](PLACES[k].the[L]));
+  for (const k of Object.keys(FOODS)) add(cap(FOODS[k].word[L]) + '?');
+  for (const k of Object.keys(SHAPES)) add(cap(SHAPES[k].the[L]) + '!', P.whereShape[L](SHAPES[k].the[L]), P.thatIs[L](SHAPES[k].the[L]), cap(SHAPES[k].word[L]) + '!');
+  add(`${P.hello[L]} ${cap(W.the('tractor', L))}!`);
+  // v3: rewards, Pompom, home routines, holidays
+  ['newItem', 'pompomHi', 'moreStars', 'teethHi', 'brush', 'teethDone', 'handsTap', 'handsSoap', 'handsRub', 'handsRinse', 'handsDry', 'handsDone',
+   'tidyAll', 'tidySort', 'notThere', 'tidyDone', 'whatWear', 'dressDone', 'xmasHi', 'starTop', 'xmasDone', 'present', 'sintHi', 'night', 'morning',
+   'sintDone', 'notHere', 'easterDone', 'lanternHi', 'lanternDone', 'moon'].forEach(k => add(P[k][L]));
+  for (const t of Object.keys(TOYS)) { add(cap(TOYS[t].the[L]) + '!'); for (const p of Object.keys(TOY_PLACES)) add(P.toyGoes[L](t, p)); }
+  for (const c of Object.keys(CLOTHES)) add(cap(CLOTHES[c].the[L]) + '!', P.notNow[L](c));
+  for (const w of Object.keys(WEATHERS)) add(WEATHERS[w].say[L]);
+  for (const c of Object.keys(COLORS)) add(P.whereBall[L](c), P.foundEgg[L](c), P.findEgg[L](c), P.whereLantern[L](c), cap(COLORS[c].word[L]) + '.');
+  for (let n = 1; n <= 10; n++) { add(P.cookiesIn[L](n), P.easterHi[L](n)); }
+  add(cap(FOODS.carrot.word[L]) + '!');
+  // unlock names ("De gouden tractor!")
+  for (const [id, sp] of [['tractor', 'gold'], ['plane', 'gold']]) add(cap(W.adj(id, L, { nl: 'gouden', pl: ['złoty', 'złota'], en: 'golden' })) + '!');
+  for (const [id, sp] of [['bus', 'pink'], ['car', 'purple'], ['truck', 'black'], ['cow', 'pink'], ['helicopter', 'green'], ['excavator', 'red']]) add(cap(W.adj(id, L, COLORS[sp].adj)) + '!');
+
+  // split into sentences, dedupe by key (keep first spelling, prefer "!" over ".")
+  const byKey = new Map();
+  const put = (set, prio) => { for (const text of set) for (const s of splitSentences(text)) {
+    const k = voiceKey(s);
+    if (!k) continue;
+    if (!byKey.has(k)) byKey.set(k, { text: s, prio });
+    else if (byKey.get(k).text.endsWith('.') && s.endsWith('!')) byKey.get(k).text = s;
+  } };
+  put(S, 0); put(LATER, 1);
+  const prev = out[L] || [];
+  const have = new Set(prev.map(x => x.key));
+  out[L] = prev.concat([...byKey.entries()].filter(([k]) => !have.has(k)).map(([key, v]) => ({ key, text: v.text, prio: v.prio })));
+}
+}
+fs.writeFileSync(path.join(__dirname, 'phrases.json'), JSON.stringify(out, null, 1));
+for (const L of Object.keys(out)) console.log(L, out[L].length);

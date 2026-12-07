@@ -48,7 +48,7 @@ App.register({
       cancelAnimationFrame(raf);
       ctx.stage.innerHTML = '';
       const L = ctx.newRound();
-      const type = pick(TYPES.filter(t => t !== lastType));
+      const type = pick(Rewards.pool(TYPES, 3).filter(t => t !== lastType));
       lastType = type;
       const ctrl = pick(ROUTES[ctx.level]);
 

@@ -13,9 +13,10 @@ App.register({
       ctx.stage.innerHTML = '';
       const L = ctx.newRound();
       const lvl = ctx.level;
-      const target = pick(ALL_ANIMALS.filter(x => x !== last));
+      const pool = Rewards.pool(ALL_ANIMALS, N[lvl] + 1);
+      const target = pick(pool.filter(x => x !== last));
       last = target;
-      const opts = shuffle([target, ...sample(ALL_ANIMALS.filter(x => x !== target), N[lvl] - 1)]);
+      const opts = shuffle([target, ...sample(pool.filter(x => x !== target), N[lvl] - 1)]);
       const play = () => Sound.vehicle(target);
       let q, ask;
       if (lvl === 1) { q = P.where[L](W.the(target, L)); ask = () => ctx.speak(q); }

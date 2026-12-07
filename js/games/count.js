@@ -18,7 +18,7 @@ App.register({
       let n = randInt(lo, hi);
       if (n === lastN) n = randInt(lo, hi);
       lastN = n;
-      const type = pick(TYPES);
+      const type = pick(Rewards.pool(TYPES, 4));
 
       const top = h('div', 'count-top', `<div class="count-num">0</div>`);
       const field = h('div', 'choices count-field');

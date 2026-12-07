@@ -15,7 +15,7 @@ App.register({
       ctx.stage.innerHTML = '';
       const L = ctx.newRound();
       const lvl = ctx.level;
-      const pool = POOL[lvl];
+      const pool = Rewards.pool(POOL[lvl], N[lvl] + 1);
       const target = pick(pool.filter(x => x !== last));
       last = target;
       const opts = shuffle([target, ...sample(pool.filter(x => x !== target), N[lvl] - 1)]);

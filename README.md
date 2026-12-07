@@ -94,3 +94,17 @@ js/app.js             home screen, levels/progress, parent area, shared game log
 js/games/*.js         one file per game
 sw.js, manifest.webmanifest, icons/   home-screen app + offline support
 ```
+
+## Natural voices (recorded clips)
+All spoken sentences are pre-recorded with **Chatterbox Multilingual** (its built-in default voice, run locally on the GPU). They live in `voice/<lang>/<hash>.mp3` and are listed in `voice/manifest.json`.
+The app splits every spoken text into sentences and plays the clip for each one. If a sentence has no clip, it uses the phone's own voice instead.
+Parents can download all clips for offline use: Parents → "Save voices for offline use".
+
+Regenerating (after adding or changing sentences in `js/i18n.js`):
+```
+node tools/phrases.js                                   # list every sentence -> tools/phrases.json
+<cb-env>\python tools/voice_gen.py tools/phrases.json <wavdir> 0 1          # record (skips existing)
+<kk-env>\python tools/voice_qa.py tools/phrases.json <wavdir> qa.json redo.json   # Whisper check + trim points
+set ATTEMPT=1 & <cb-env>\python tools/voice_gen.py tools/phrases.json <wavdir> 0 1 redo.json   # retry weak ones
+python tools/voice_finalize.py tools/phrases.json <wavdir> qa.json .     # -> voice/*.mp3 + manifest
+```

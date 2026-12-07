@@ -279,6 +279,13 @@ const Sound = (() => {
     },
     brake() { if (!ready()) return; noise(now(), 0.45, 0.15, { f: [3500, [0.45, 2500]], q: 8, a: 0.02, r: 0.15 }); },
     honk() { if (!ready()) return; const t = now(); horn(t, [420, 525], 0.14); horn(t + 0.2, [420, 525], 0.2); },
+    giggle() {
+      if (!ready()) return;
+      const t = now();
+      [0, 0.12, 0.23, 0.33].forEach((d, i) => tone('sine', [620 + i * 90, [0.04, 900 + i * 110], [0.09, 700 + i * 90]], t + d, 0.1, 0.16, { vib: [28, 30] }));
+    },
+    water(dur = 1.2) { if (!ready()) return; noise(now(), dur, 0.16, { type: 'bandpass', f: 2400, q: 0.6, env: [[0.1, 1], [dur - 0.2, 0.9], [dur, 0]] }); },
+    pop2() { if (!ready()) return; const t = now(); tone('sine', [900, [0.06, 250]], t, 0.08, 0.25); noise(t, 0.05, 0.15, { f: 3000, q: 1 }); },
     munch() {
       if (!ready()) return;
       const t = now();
@@ -322,11 +329,87 @@ const Speech = (() => {
     return cands.sort((a, b) => score(b) - score(a))[0];
   }
 
-  function say(text, L) {
+  /* ---- recorded voice clips (natural voices, generated with Chatterbox) ---- */
+  let manifest = null;           // { nl: Set(fileHash), ... }
+  const bufCache = new Map();    // url -> Promise<AudioBuffer>
+  let curClip = null;
+  const ready = fetch('voice/manifest.json').then(r => r.ok ? r.json() : null).then(m => {
+    if (m) { manifest = {}; for (const L in m) manifest[L] = new Set(m[L]); }
+  }).catch(() => {});
+  function clipUrl(sentence, L) {
+    if (!manifest || !manifest[L] || !window.VoiceKey) return null;
+    const f = VoiceKey.voiceFile(VoiceKey.voiceKey(sentence));
+    return manifest[L].has(f) ? `voice/${L}/${f}.mp3` : null;
+  }
+  function loadClip(url) {
+    if (!bufCache.has(url)) {
+      const ac = Sound.init();
+      if (!ac) return Promise.reject(new Error('no audio'));
+      const p = fetch(url).then(r => { if (!r.ok) throw new Error(r.status); return r.arrayBuffer(); })
+        .then(b => new Promise((res, rej) => ac.decodeAudioData(b, res, rej)));
+      p.catch(() => bufCache.delete(url));
+      bufCache.set(url, p);
+    }
+    return bufCache.get(url);
+  }
+  function stopClip() {
+    if (!curClip) return;
+    const c = curClip; curClip = null;
+    try { c.src.onended = null; c.src.stop(); } catch (e) { /* ignore */ }
+    c.done();
+  }
+  async function playBuffer(buf) {
+    const ac = Sound.init();
+    if (ac.state !== 'running') {
+      try { await Promise.race([ac.resume(), new Promise(r => setTimeout(r, 300))]); } catch (e) { /* ignore */ }
+      if (ac.state !== 'running') throw new Error('audio locked');
+    }
+    return new Promise(res => {
+      const src = ac.createBufferSource();
+      src.buffer = buf;
+      src.playbackRate.value = rate <= 0.8 ? 0.92 : rate >= 1 ? 1.06 : 1;
+      src.connect(ac.destination);
+      let t = null;
+      const finish = () => { clearTimeout(t); if (curClip === c) curClip = null; res(); };
+      const c = { src, done: finish };
+      curClip = c;
+      src.onended = finish;
+      // safety net: never wait longer than the clip itself
+      t = setTimeout(finish, buf.duration / src.playbackRate.value * 1000 + 400);
+      src.start();
+    });
+  }
+
+  // speak text: every sentence uses its recorded clip when there is one, otherwise the phone voice
+  async function say(text, L) {
+    const my = ++counter;
+    if (pendingResolve) { const p = pendingResolve; pendingResolve = null; p(); }
+    stopClip();
+    if (synth) { try { synth.cancel(); } catch (e) { /* ignore */ } }
+    if (!manifest) await Promise.race([ready, new Promise(r => setTimeout(r, 800))]);
+    const parts = window.VoiceKey ? VoiceKey.splitSentences(text || '') : [text];
+    for (let i = 0; i < parts.length; i++) {
+      if (my !== counter) return false;
+      const url = clipUrl(parts[i], L);
+      let ok = false;
+      if (url) {
+        try {
+          const buf = await loadClip(url);
+          if (my !== counter) return false;
+          const next = parts[i + 1] && clipUrl(parts[i + 1], L);
+          if (next) loadClip(next).catch(() => {});
+          await playBuffer(buf);
+          ok = true;
+        } catch (e) { ok = false; }
+      }
+      if (!ok) await ttsSay(parts[i], L, my);
+    }
+    return my === counter;
+  }
+
+  function ttsSay(text, L, my) {
     return new Promise(resolve => {
-      const my = ++counter;
-      // whoever was speaking before us has now been interrupted
-      if (pendingResolve) { const p = pendingResolve; pendingResolve = null; p(); }
+      if (my !== counter) { resolve(false); return; }
       if (!synth || !text) { setTimeout(() => resolve(my === counter), 300); return; }
       try { synth.cancel(); } catch (e) { /* ignore */ }
       const u = new SpeechSynthesisUtterance(text);
@@ -355,7 +438,20 @@ const Speech = (() => {
 
   return {
     say,
-    stop() { counter++; if (pendingResolve) { const p = pendingResolve; pendingResolve = null; p(false); } if (synth) synth.cancel(); },
+    stop() { counter++; stopClip(); if (pendingResolve) { const p = pendingResolve; pendingResolve = null; p(false); } if (synth) synth.cancel(); },
+    // number of recorded sentences per language
+    clipCount: L => (manifest && manifest[L] ? manifest[L].size : 0),
+    // download every clip so the voices also work offline (service worker caches them)
+    async downloadAll(onProgress) {
+      await ready;
+      if (!manifest) return 0;
+      const urls = [];
+      for (const L in manifest) manifest[L].forEach(f => urls.push(`voice/${L}/${f}.mp3`));
+      let done = 0, i = 0;
+      const worker = async () => { while (i < urls.length) { const u = urls[i++]; try { await fetch(u); } catch (e) { /* ignore */ } done++; if (onProgress) onProgress(done, urls.length); } };
+      await Promise.all(Array.from({ length: 6 }, worker));
+      return urls.length;
+    },
     set rate(r) { rate = r; },
     get rate() { return rate; },
     voiceFor,

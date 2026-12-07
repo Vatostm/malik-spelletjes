@@ -13,7 +13,7 @@ App.register({
       ctx.stage.innerHTML = '';
       const L = ctx.newRound();
       const lvl = ctx.level;
-      const type = pick(TYPES.filter(t => t !== lastType));
+      const type = pick(Rewards.pool(TYPES, 3).filter(t => t !== lastType));
       lastType = type;
 
       const scene = h('div', 'tl-scene', `

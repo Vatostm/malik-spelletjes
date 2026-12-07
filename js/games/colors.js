@@ -18,7 +18,7 @@ App.register({
       ctx.stage.innerHTML = '';
       const L = ctx.newRound();
       const lvl = ctx.level;
-      const type = pick(TYPES);
+      const type = pick(Rewards.pool(TYPES, 3));
       const set = SETS[lvl];
       const target = pick(set.filter(c => c !== last));
       last = target;

@@ -13,7 +13,7 @@ function makePuzzle(cfg) {
       async function round() {
         ctx.stage.innerHTML = '';
         const L = ctx.newRound();
-        const id = pick(cfg.pool.filter(x => x !== last));
+        const id = pick(Rewards.pool(cfg.pool, 3).filter(x => x !== last));
         last = id;
         const [cols, rows] = GRID[ctx.level];
         const pw = 200 / cols, ph = 130 / rows;

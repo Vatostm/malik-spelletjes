@@ -6,7 +6,7 @@ App.register({
   maxLevel: 0,
   icon: () => Art.svg('cow'),
   start(ctx) {
-    const ids = ALL_ANIMALS;
+    const items = [...ALL_ANIMALS.filter(Rewards.unlocked).map(id => ({ id })), ...Rewards.specials().filter(e => ANIMALS[e.id]), ...ALL_ANIMALS.filter(id => !Rewards.unlocked(id)).map(id => ({ id, locked: true }))];
     ctx.stage.innerHTML = `<div class="ex-wrap"></div><div class="wordbar"><div class="word">👆</div><div class="flags">${LANGS.map(L => `<button class="flag-btn" data-l="${L}">${FLAG[L]}</button>`).join('')}</div></div>`;
     const wrap = ctx.stage.querySelector('.ex-wrap');
     const grid = h('div', 'choices ex-grid');
@@ -15,15 +15,19 @@ App.register({
     const flagBtns = [...ctx.stage.querySelectorAll('.flag-btn')];
     let cur = null;
 
-    ids.forEach(id => {
-      const c = h('button', 'card ex-card farm-card', Art.svg(id));
-      c.addEventListener('pointerdown', e => { e.preventDefault(); tap(id, c); });
+    items.forEach(it => {
+      const c = h('button', 'card ex-card farm-card' + (it.locked ? ' locked' : ''), it.locked ? `<div class="sil">${Art.svg(it.id)}</div><b class="q">?</b>` : Rewards.art(it));
+      c.addEventListener('pointerdown', e => {
+        e.preventDefault();
+        if (it.locked) { c.classList.remove('wrong'); void c.offsetWidth; c.classList.add('wrong'); Sound.tap(); return; }
+        tap(it, c);
+      });
       grid.appendChild(c);
     });
-    ctx.fitGrid(grid, ids.length);
+    ctx.fitGrid(grid, items.length);
 
-    function showWord(id, L) {
-      wordEl.textContent = L === 'pl' ? W.name(id, L) : W.the(id, L);
+    function showWord(it, L) {
+      wordEl.textContent = it.sp ? Rewards.name(it, L) : (L === 'pl' ? W.name(it.id, L) : W.the(it.id, L));
       wordEl.classList.remove('pop'); void wordEl.offsetWidth; wordEl.classList.add('pop');
       flagBtns.forEach(b => b.classList.toggle('on', b.dataset.l === L));
     }
@@ -34,13 +38,14 @@ App.register({
       clearTimeout(card._t);
       card._t = setTimeout(() => svg.classList.remove(cls), 1600);
     }
-    async function tap(id, card) {
+    async function tap(it, card) {
+      const id = it.id;
       const L = ctx.newRound();
-      cur = id;
+      cur = it;
       card.classList.remove('correct'); void card.offsetWidth; card.classList.add('correct');
       setTimeout(() => card.classList.remove('correct'), 700);
       animate(card, id);
-      showWord(id, L);
+      showWord(it, L);
       ctx.heard(id, L);
       ctx.prompt(P.animalSays[L](id));
       ctx.st.rounds++;
@@ -51,10 +56,10 @@ App.register({
       if (!cur) return;
       const L = b.dataset.l;
       showWord(cur, L);
-      ctx.heard(cur, L);
-      ctx.speak({ t: P.animalSays[L](cur), L });
+      ctx.heard(cur.id, L);
+      ctx.speak({ t: P.animalSays[L](cur.id), L });
     }));
-    ctx.onRepeat(() => { if (cur) ctx.speak(P.animalSays[ctx.L](cur)); });
+    ctx.onRepeat(() => { if (cur) ctx.speak(P.animalSays[ctx.L](cur.id)); });
     ctx.prompt(P.farmHi[ctx.L]);
     ctx.speak(P.farmHi[ctx.L]);
   }

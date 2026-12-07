@@ -10,7 +10,7 @@ function h(tag, cls, html) { const e = document.createElement(tag); if (cls) e.c
 
 /* ---------------- storage ---------------- */
 const Store = (() => {
-  const KEY = 'malik-games-v1';
+  const KEY = KID_ID + '-games-v1';
   let d = {};
   try { d = JSON.parse(localStorage.getItem(KEY)) || {}; } catch (e) { d = {}; }
   d = Object.assign({ mode: 'nl', rate: 0.9, sfx: true, stars: 0, setup: false, games: {}, heard: {} }, d);
@@ -29,6 +29,42 @@ Speech.rate = Store.d.rate;
 Sound.enabled = Store.d.sfx;
 
 const PTS_PER_LEVEL = 5;
+
+/* ---------------- rewards: new things unlock as he earns stars ---------------- */
+const Rewards = (() => {
+  const BASE = ['car', 'bus', 'tractor', 'truck', 'plane', 'helicopter', 'cow', 'pig', 'chicken', 'duck'];
+  const SPECIAL_ADJ = { gold: { nl: 'gouden', pl: ['złoty', 'złota'], en: 'golden' } };
+  // in order; "at" = total stars needed
+  const UNLOCKS = [
+    { at: 3, id: 'train' }, { at: 6, id: 'sheep' }, { at: 10, id: 'firetruck' }, { at: 14, id: 'horse' },
+    { at: 18, id: 'boat' }, { at: 23, id: 'dog' }, { at: 28, id: 'excavator' }, { at: 34, id: 'cat' },
+    { at: 40, id: 'police' }, { at: 47, id: 'ship' },
+    { at: 55, id: 'tractor', sp: 'gold', color: '#ffc300' }, { at: 64, id: 'bus', sp: 'pink', color: '#ff6fb5' },
+    { at: 74, id: 'car', sp: 'purple', color: '#8e44ad' }, { at: 85, id: 'plane', sp: 'gold', color: '#ffc300' },
+    { at: 97, id: 'truck', sp: 'black', color: '#2b2d42' }, { at: 110, id: 'cow', sp: 'pink', color: '#ffb3d9' },
+    { at: 125, id: 'helicopter', sp: 'green', color: '#2a9d3f' }, { at: 140, id: 'excavator', sp: 'red', color: '#e63946' }
+  ];
+  const stars = () => Store.d.stars || 0;
+  const isOpen = e => stars() >= e.at;
+  const unlocked = id => BASE.includes(id) || UNLOCKS.some(e => !e.sp && e.id === id && isOpen(e));
+  function pool(list, min = 0) {
+    const out = list.filter(unlocked);
+    for (const e of UNLOCKS) {
+      if (out.length >= min) break;
+      if (!e.sp && list.includes(e.id) && !out.includes(e.id)) out.push(e.id);
+    }
+    for (const id of list) { if (out.length >= min) break; if (!out.includes(id)) out.push(id); }
+    return out;
+  }
+  const all = () => [...BASE.map(id => ({ at: 0, id })), ...UNLOCKS];
+  const specials = () => UNLOCKS.filter(e => e.sp && isOpen(e));
+  const next = () => UNLOCKS.find(e => !isOpen(e)) || null;
+  const newSince = prev => UNLOCKS.filter(e => e.at > prev && e.at <= stars());
+  const art = (e, cls) => Art.svg(e.id, e.color || null, cls ? { cls } : undefined);
+  const adj = e => SPECIAL_ADJ[e.sp] || (COLORS[e.sp] && COLORS[e.sp].adj);
+  const name = (e, L) => e.sp ? W.adj(e.id, L, adj(e)) : W.the(e.id, L);
+  return { BASE, UNLOCKS, unlocked, pool, all, specials, next, newSince, art, name, isOpen: e => e.at === 0 || isOpen(e) };
+})();
 
 /* ---------------- App ---------------- */
 const App = (() => {
@@ -262,6 +298,7 @@ const App = (() => {
       // record a finished round; returns true when a level was gained
       async result(firstTry) {
         st.rounds++;
+        const before = Store.d.stars;
         let up = false;
         if (firstTry) {
           st.correct++; st.pts++; st.miss = 0;
@@ -272,12 +309,15 @@ const App = (() => {
         }
         if (st.pts >= PTS_PER_LEVEL) {
           st.pts = 0;
-          if (st.level < g.maxLevel) st.level++;
-          up = true;
+          if (g.maxLevel) {
+            if (st.level < g.maxLevel) st.level++;
+            up = true;
+          }
         }
         Store.save();
         drawDots(firstTry && !up);
         if (up) await celebrate(ctx);
+        for (const e of Rewards.newSince(before)) await showUnlock(ctx, e);
         return up;
       },
       _kill() {
@@ -290,6 +330,27 @@ const App = (() => {
     drawDots();
     ctx.onRepeat(null);
     return ctx;
+  }
+
+  // "NEW!" — a vehicle/animal has been unlocked
+  async function showUnlock(ctx, e) {
+    const L = ctx.L;
+    const ov = h('div', 'celebrate unlock', `
+      <div class="new-badge">${({ nl: 'NIEUW!', pl: 'NOWE!', en: 'NEW!' })[L]}</div>
+      <div class="new-item">${Rewards.art(e, 'anim')}</div>
+      <div class="new-pom">${Art2.pompom({ mood: 'wow', cls: 'cheer' })}</div>`);
+    document.body.appendChild(ov);
+    ctx.cleanup(() => ov.remove());
+    Sound.fanfare();
+    confetti();
+    vibrate([30, 40, 30, 40, 60]);
+    ctx.heard(e.id);
+    await ctx.wait(700);
+    await ctx.speak(P.newItem[L], cap(Rewards.name(e, L)) + '!', () => Math.min(Sound.vehicle(e.id), 1.6));
+    await ctx.wait(400);
+    ov.classList.add('out');
+    await ctx.wait(350);
+    ov.remove();
   }
 
   async function celebrate(ctx) {
@@ -315,28 +376,37 @@ const App = (() => {
     explore: 'vehicles', find: 'vehicles', sounds: 'vehicles', shadows: 'vehicles', places: 'vehicles', wash: 'vehicles',
     traffic: 'vehicles', garage: 'vehicles', drive: 'vehicles', puzzle: 'vehicles',
     farm: 'farm', moo: 'farm', feed: 'farm', apuzzle: 'farm', ashadows: 'farm',
-    colors: 'learn', count: 'learn', size: 'learn', shapes: 'learn', music: 'learn'
+    colors: 'learn', count: 'learn', size: 'learn', shapes: 'learn', music: 'learn',
+    teeth: 'home', hands: 'home', tidy: 'home', dress: 'home',
+    xmas: 'party', sint: 'party', easter: 'party', lantern: 'party'
   };
   const CAT_ICON = {
     vehicles: () => Art.svg('car'),
     farm: () => Art.svg('cow'),
-    learn: () => Art.shape('star')
+    learn: () => Art.shape('star'),
+    home: () => Art2.pompom(),
+    party: () => Art2.item('present', '#ff4d6d')
   };
   const ORDER = ['explore', 'find', 'sounds', 'garage', 'traffic', 'drive', 'puzzle', 'shadows', 'places', 'wash',
-    'farm', 'moo', 'feed', 'apuzzle', 'ashadows', 'colors', 'count', 'size', 'shapes', 'music'];
+    'farm', 'moo', 'feed', 'apuzzle', 'ashadows', 'colors', 'count', 'size', 'shapes', 'music',
+    'teeth', 'hands', 'tidy', 'dress', 'xmas', 'sint', 'easter', 'lantern'];
   function register(g) { g.cat = g.cat || CAT_OF[g.id] || 'learn'; games.push(g); }
 
   function renderHome() {
     const L = uiLang();
+    const season = Season.current();
+    homeEl.dataset.season = season || '';
     homeEl.innerHTML = `
       <div class="clouds"><i></i><i></i><i></i></div>
+      ${Season.decor(season)}
       <header class="home-head">
-        <div class="hello-name">Malik Jakub</div>
-        <div class="star-total">${ICON.star}<b>${Store.d.stars}</b></div>
+        <div class="hello-name">${KID.name}</div>
+        <button class="star-total" aria-label="Stickers">${ICON.star}<b>${Store.d.stars}</b></button>
         <button class="parent-btn" aria-label="Parents (hold)">${ICON.parent}<svg class="ring" viewBox="0 0 50 50"><circle cx="25" cy="25" r="22"/></svg></button>
       </header>
       <div class="cats">${Object.keys(CATEGORIES).map(c => `<button class="cat cat-${c}${(Store.d.tab || 'vehicles') === c ? ' on' : ''}" data-cat="${c}"><span class="cat-art">${CAT_ICON[c]()}</span><span class="cat-name">${CATEGORIES[c][L]}</span></button>`).join('')}</div>
       <div class="tiles"></div>
+      <button class="home-pom" aria-label="Pompom">${Art2.pompom({ wear: season === 'xmas' ? ['santa'] : [] })}</button>
       <div class="home-road"><div class="road-line"></div><div class="road-car">${Art.svg(({ farm: 'tractor', learn: 'bus' })[Store.d.tab] || 'car', null, { cls: 'anim' })}</div></div>`;
     const tiles = homeEl.querySelector('.tiles');
     const tab = Store.d.tab || 'vehicles';
@@ -347,16 +417,55 @@ const App = (() => {
       if (b.dataset.cat === 'farm') Sound.vehicle('cow');
       renderHome();
     }));
-    games.filter(g => g.cat === tab).sort((a, b) => ORDER.indexOf(a.id) - ORDER.indexOf(b.id)).forEach(g => {
+    const rank = g => (g.id === Season.game(season) ? -1 : ORDER.indexOf(g.id));
+    games.filter(g => g.cat === tab).sort((a, b) => rank(a) - rank(b)).forEach(g => {
       const st = Store.game(g.id);
       const stars = g.maxLevel ? `<div class="tile-lvl">${Array.from({ length: g.maxLevel }, (_, i) => i < st.level ? ICON.star : ICON.starEmpty).join('')}</div>` : '';
-      const t = h('button', 'tile', `<div class="tile-art">${g.icon()}</div><div class="tile-name">${GAME_TITLES[g.id][L]}</div>${stars}`);
+      const t = h('button', 'tile' + (g.id === Season.game(season) ? ' now' : ''), `<div class="tile-art">${g.icon()}</div><div class="tile-name">${GAME_TITLES[g.id][L]}</div>${stars}`);
       t.style.setProperty('--tc', g.color);
       t.addEventListener('click', () => { Sound.init(); Sound.pop(); openGame(g); });
       tiles.appendChild(t);
     });
     homeEl.querySelector('.road-car').addEventListener('pointerdown', () => { Sound.init(); Sound.vehicle(({ farm: 'tractor', learn: 'bus' })[Store.d.tab] || 'car'); });
     holdButton(homeEl.querySelector('.parent-btn'), openParent);
+    homeEl.querySelector('.star-total').addEventListener('click', () => { Sound.init(); Sound.pop(4); openBook(); });
+    const pom = homeEl.querySelector('.home-pom');
+    pom.addEventListener('pointerdown', e => {
+      e.preventDefault();
+      Sound.init(); Sound.giggle();
+      pom.classList.remove('boing'); void pom.offsetWidth; pom.classList.add('boing');
+      const Lh = uiLang();
+      Speech.say(pick([P.hello[Lh], P.pompomHi[Lh]]), Lh);
+    });
+  }
+
+  /* ---------------- sticker book ---------------- */
+  function openBook() {
+    const L = uiLang();
+    const nx = Rewards.next();
+    const need = nx ? nx.at - Store.d.stars : 0;
+    const ov = h('div', 'book', `
+      <div class="book-panel">
+        <div class="book-head">
+          <div class="book-title">${ICON.star}<span>${({ nl: 'Mijn plakboek', pl: 'Moje naklejki', en: 'My stickers' })[L]}</span></div>
+          <button class="tb-btn book-close">✕</button>
+        </div>
+        ${nx ? `<div class="book-next"><div class="bn-art sil">${Rewards.art(nx)}</div><div class="bn-stars">${Array.from({ length: Math.min(need, 10) }, () => ICON.starEmpty).join('')}${need > 10 ? `<b>+${need - 10}</b>` : ''}</div></div>` : ''}
+        <div class="book-grid">${Rewards.all().map((e, i) => `<button class="stk ${Rewards.isOpen(e) ? 'got' : 'locked'}" data-i="${i}">${Rewards.isOpen(e) ? Rewards.art(e) : `<div class="sil">${Rewards.art(e)}</div><b>?</b>`}</button>`).join('')}</div>
+      </div>`);
+    document.body.appendChild(ov);
+    const all = Rewards.all();
+    ov.querySelector('.book-close').onclick = () => { Speech.stop(); ov.remove(); };
+    ov.querySelectorAll('.stk').forEach(b => b.addEventListener('pointerdown', e => {
+      e.preventDefault();
+      const it = all[+b.dataset.i];
+      b.classList.remove('wrong', 'pop'); void b.offsetWidth;
+      if (!Rewards.isOpen(it)) { b.classList.add('wrong'); Sound.tap(); return; }
+      b.classList.add('pop');
+      Sound.vehicle(it.id);
+      Speech.say(cap(Rewards.name(it, L)) + '!', L);
+    }));
+    if (nx) Speech.say(P.moreStars[L], L);
   }
 
   function holdButton(btn, fn) {
@@ -440,7 +549,10 @@ const App = (() => {
         </div>
         <h3>Sound effects</h3>
         <div class="seg sfx-seg"><button data-sfx="1" class="${d.sfx ? 'on' : ''}">On</button><button data-sfx="0" class="${!d.sfx ? 'on' : ''}">Off</button></div>
-        <h3>Voices on this phone</h3>
+        <h3>Natural voices (recorded)</h3>
+        <div class="voice-row">${LANGS.map(L => `<span class="flag">${FLAG[L]}</span><b>${Speech.clipCount(L)}</b>`).join(' ')}<span class="vname">sentences</span></div>
+        <button class="btn small dl-voices">Save voices for offline use</button> <span class="dl-status note"></span>
+        <h3>Voices on this phone (fallback)</h3>
         ${LANGS.map(voiceRow).join('')}
         <p class="note">No voice? Android: Settings → Text-to-speech → Google → Install voice data (Dutch, Polish).
           iPhone: Settings → Accessibility → Spoken Content → Voices → download Dutch &amp; Polish (Enhanced).</p>
@@ -473,6 +585,13 @@ const App = (() => {
       const L = b.dataset.test;
       Speech.say(`${P.hello[L]} ${cap(W.the('tractor', L))}!`, L);
     });
+    ov.querySelector('.dl-voices').onclick = async e => {
+      const st = ov.querySelector('.dl-status');
+      e.target.disabled = true;
+      const n = await Speech.downloadAll((d, t) => { st.textContent = ` ${d} / ${t}`; });
+      st.textContent = n ? ' ✓ Done — voices work offline' : ' No recorded voices found';
+      e.target.disabled = false;
+    };
     ov.querySelector('.reset').onclick = () => {
       if (confirm('Reset all progress and stars?')) { Store.reset(); close(); }
     };
@@ -484,7 +603,7 @@ const App = (() => {
     const ov = h('div', 'start', `
       <div class="start-art">${Art.svg('bus', null, { cls: 'anim' })}</div>
       <button class="start-btn" aria-label="Start">${ICON.play}</button>
-      <div class="start-name">Malik Jakub</div>
+      <div class="start-name">${KID.name}</div>
       <div class="start-lang ${d.setup ? 'small' : ''}">
         ${d.setup ? '' : '<div class="start-q">Taal · Język · Language</div>'}
         <div class="seg">

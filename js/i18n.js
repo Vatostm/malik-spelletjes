@@ -172,7 +172,7 @@ const W = {
 };
 
 const P = {
-  hello: { nl: 'Hallo Malik!', pl: 'Cześć Malik!', en: 'Hello Malik!' },
+  hello: { nl: `Hallo ${KID.call}!`, pl: `Cześć ${KID.call}!`, en: `Hello ${KID.call}!` },
   where: { nl: x => `Waar is ${x}?`, pl: x => `Gdzie jest ${x}?`, en: x => `Where is ${x}?` },
   thatIs: { nl: x => `Dat is ${x}.`, pl: x => `To jest ${x}.`, en: x => `That is ${x}.` },
   praise: {
@@ -181,7 +181,7 @@ const P = {
     en: ['Well done!', 'Super!', 'Great job!', 'Hooray!', 'Very good!', 'Yes, well done!']
   },
   tryAgain: { nl: 'Kijk nog eens goed.', pl: 'Popatrz jeszcze raz.', en: 'Look again.' },
-  levelUp: { nl: 'Hoera! Wat knap, Malik!', pl: 'Hurra! Wspaniale, Malik!', en: 'Hooray! Amazing, Malik!' },
+  levelUp: { nl: `Hoera! Wat knap, ${KID.call}!`, pl: `Hurra! Wspaniale, ${KID.call}!`, en: `Hooray! Amazing, ${KID.call}!` },
   explore: { nl: 'Tik op een voertuig!', pl: 'Dotknij pojazdu!', en: 'Tap a vehicle!' },
   letsCount: { nl: 'Laten we tellen!', pl: 'Policzmy!', en: "Let's count!" },
   tapEach: { nl: 'Tik ze allemaal aan.', pl: 'Dotknij każdego.', en: 'Tap each one.' },
@@ -290,3 +290,110 @@ const CATEGORIES = {
   farm:     { nl: 'Boerderij', pl: 'Farma', en: 'Farm' },
   learn:    { nl: 'Leren', pl: 'Nauka', en: 'Learn' }
 };
+
+/* =========================================================
+   v3: rewards, Pompom, home routines, holidays
+   ========================================================= */
+const N_ = (L, n) => NUMBERS[L][n - 1];
+const plAccF = a => a.replace(/a$/, 'ą');   // czerwona -> czerwoną
+
+const TOYS = {
+  ball:   { the: { nl: 'de bal', pl: 'piłka', en: 'the ball' } },
+  teddy:  { the: { nl: 'de beer', pl: 'miś', en: 'the teddy bear' } },
+  blocks: { the: { nl: 'de blokken', pl: 'klocki', en: 'the blocks' }, plural: true },
+  book:   { the: { nl: 'het boek', pl: 'książka', en: 'the book' } },
+  car:    { the: { nl: 'de auto', pl: 'samochodzik', en: 'the car' }, vehicle: true },
+  train:  { the: { nl: 'de trein', pl: 'pociąg', en: 'the train' }, vehicle: true }
+};
+const TOY_PLACES = {
+  box:    { to: { nl: 'in de kist', pl: 'do pudła', en: 'in the toy box' } },
+  shelf:  { to: { nl: 'op de plank', pl: 'na półkę', en: 'on the shelf' } },
+  garage: { to: { nl: 'in de garage', pl: 'do garażu', en: 'in the garage' } }
+};
+const CLOTHES = {
+  hat:        { the: { nl: 'de muts', pl: 'czapka', en: 'the hat' } },
+  scarf:      { the: { nl: 'de sjaal', pl: 'szalik', en: 'the scarf' } },
+  mittens:    { the: { nl: 'de wanten', pl: 'rękawiczki', en: 'the mittens' } },
+  boots:      { the: { nl: 'de laarzen', pl: 'kalosze', en: 'the boots' } },
+  sunglasses: { the: { nl: 'de zonnebril', pl: 'okulary', en: 'the sunglasses' } },
+  cap:        { the: { nl: 'de pet', pl: 'czapka z daszkiem', en: 'the cap' } },
+  umbrella:   { the: { nl: 'de paraplu', pl: 'parasol', en: 'the umbrella' } }
+};
+const WEATHERS = {
+  cold: { items: ['hat', 'scarf', 'mittens'], say: { nl: 'Brrr, het is koud! Het sneeuwt.', pl: 'Brrr, jest zimno! Pada śnieg.', en: 'Brrr, it is cold! It is snowing.' } },
+  warm: { items: ['sunglasses', 'cap'], say: { nl: 'Het is warm! De zon schijnt.', pl: 'Jest ciepło! Świeci słońce.', en: 'It is warm! The sun is shining.' } },
+  rain: { items: ['boots', 'umbrella'], say: { nl: 'Het regent!', pl: 'Pada deszcz!', en: 'It is raining!' } }
+};
+
+Object.assign(P, {
+  newItem: { nl: 'Nieuw!', pl: 'Nowość!', en: 'New!' },
+  pompomHi: { nl: 'Ik ben Pompom! Kom je spelen?', pl: 'Jestem Pompom! Pobawimy się?', en: "I'm Pompom! Let's play!" },
+  moreStars: { nl: 'Verzamel sterren voor nieuwe plaatjes!', pl: 'Zbieraj gwiazdki, a dostaniesz nowe naklejki!', en: 'Collect stars for new stickers!' },
+  // teeth
+  teethHi: { nl: 'Pompom gaat tandenpoetsen! Poets de beestjes weg.', pl: 'Pompom myje ząbki! Wyszoruj robaczki.', en: 'Pompom is brushing teeth! Brush the germs away.' },
+  brush: { nl: 'Poets, poets, poets!', pl: 'Szoruj, szoruj!', en: 'Brush, brush, brush!' },
+  teethDone: { nl: 'Wat een schone tandjes!', pl: 'Jakie czyste ząbki!', en: 'Such clean teeth!' },
+  // hands
+  handsTap: { nl: 'Handen wassen! Eerst de kraan aan.', pl: 'Myjemy rączki! Najpierw odkręć kran.', en: "Let's wash hands! First turn on the tap." },
+  handsSoap: { nl: 'Nu de zeep!', pl: 'Teraz mydło!', en: 'Now the soap!' },
+  handsRub: { nl: 'Wrijven, wrijven, wrijven!', pl: 'Pocieraj, pocieraj!', en: 'Rub, rub, rub!' },
+  handsRinse: { nl: 'Afspoelen! Kraan aan.', pl: 'Spłucz wodą!', en: 'Rinse with water!' },
+  handsDry: { nl: 'Afdrogen met de handdoek!', pl: 'Wytrzyj ręcznikiem!', en: 'Dry with the towel!' },
+  handsDone: { nl: 'Schone handjes!', pl: 'Czyste rączki!', en: 'Clean hands!' },
+  // tidy
+  tidyAll: { nl: 'Opruimen! Doe alles in de kist.', pl: 'Sprzątamy! Wszystko do pudła.', en: 'Tidy up time! Everything in the toy box.' },
+  tidySort: { nl: 'Opruimen! Waar hoort het?', pl: 'Sprzątamy! Gdzie to schować?', en: 'Tidy up time! Where does it go?' },
+  toyGoes: {
+    nl: (t, p) => `${cap(TOYS[t].the.nl)} ${TOYS[t].plural ? 'gaan' : 'gaat'} ${TOY_PLACES[p].to.nl}!`,
+    pl: (t, p) => `${cap(TOYS[t].the.pl)} ${TOY_PLACES[p].to.pl}!`,
+    en: (t, p) => `${cap(TOYS[t].the.en)} ${TOYS[t].plural ? 'go' : 'goes'} ${TOY_PLACES[p].to.en}!`
+  },
+  notThere: { nl: 'Hmm, niet daar.', pl: 'Hmm, nie tutaj.', en: 'Hmm, not there.' },
+  tidyDone: { nl: 'Alles is opgeruimd! Bedankt voor het helpen!', pl: 'Wszystko posprzątane! Dziękuję za pomoc!', en: 'All tidy! Thank you for helping!' },
+  // dress
+  whatWear: { nl: 'Wat trekt Pompom aan?', pl: 'Co założy Pompom?', en: 'What does Pompom put on?' },
+  notNow: { nl: c => `${cap(CLOTHES[c].the.nl)}? Nee, niet vandaag!`, pl: c => `${cap(CLOTHES[c].the.pl)}? Nie, nie dzisiaj!`, en: c => `${cap(CLOTHES[c].the.en)}? No, not today!` },
+  dressDone: { nl: 'Pompom is klaar! Naar buiten!', pl: 'Pompom jest gotowy! Idziemy na dwór!', en: "Pompom is ready! Let's go outside!" },
+  // christmas
+  xmasHi: { nl: 'Versier de kerstboom!', pl: 'Ubierz choinkę!', en: 'Decorate the Christmas tree!' },
+  whereBall: { nl: c => `Waar is de ${COLORS[c].adj.nl} bal?`, pl: c => `Gdzie jest ${COLORS[c].adj.pl[1]} bombka?`, en: c => `Where is the ${COLORS[c].adj.en} ball?` },
+  starTop: { nl: 'Nu de ster bovenin!', pl: 'Teraz gwiazda na czubek!', en: 'Now the star on top!' },
+  xmasDone: { nl: 'Vrolijk kerstfeest!', pl: 'Wesołych Świąt!', en: 'Merry Christmas!' },
+  present: { nl: 'Een cadeautje! Maak open!', pl: 'Prezent! Otwórz!', en: 'A present! Open it!' },
+  // sinterklaas / mikołajki
+  sintHi: { nl: 'Zet je schoen! Doe de wortel erin.', pl: 'Postaw bucik! Włóż marchewkę.', en: 'Put out your shoe! Put the carrot in it.' },
+  cookiesIn: {
+    nl: n => n === 1 ? 'Doe één pepernoot in de schoen!' : `Doe ${N_('nl', n)} pepernoten in de schoen!`,
+    pl: n => `Włóż ${N_('pl', n)} ${n === 1 ? 'pierniczek' : n < 5 ? 'pierniczki' : 'pierniczków'} do bucika!`,
+    en: n => `Put ${N_('en', n)} ${n === 1 ? 'cookie' : 'cookies'} in the shoe!`
+  },
+  night: { nl: 'Slaap lekker…', pl: 'Dobranoc…', en: 'Good night…' },
+  morning: { nl: 'Goedemorgen! Kijk, een cadeautje!', pl: 'Dzień dobry! Patrz, prezent!', en: 'Good morning! Look, a present!' },
+  sintDone: { nl: 'Dank je wel, Sinterklaas!', pl: 'Dziękujemy, Mikołaju!', en: 'Thank you, Saint Nicholas!' },
+  // easter
+  easterHi: { nl: n => `Zoek de paaseieren! Er zijn er ${N_('nl', n)}.`, pl: n => `Szukaj pisanek! Jest ich ${N_('pl', n)}.`, en: n => `Find the Easter eggs! There are ${N_('en', n)}.` },
+  foundEgg: { nl: c => `Een ${COLORS[c].word.nl} ei!`, pl: c => `${cap(COLORS[c].adj.pl[1])} pisanka!`, en: c => `${/^[aeiou]/.test(COLORS[c].adj.en) ? 'An' : 'A'} ${COLORS[c].adj.en} egg!` },
+  findEgg: { nl: c => `Zoek het ${COLORS[c].adj.nl} ei!`, pl: c => `Znajdź ${plAccF(COLORS[c].adj.pl[1])} pisankę!`, en: c => `Find the ${COLORS[c].adj.en} egg!` },
+  notHere: { nl: 'Hier niet!', pl: 'Tu nie ma!', en: 'Not here!' },
+  easterDone: { nl: 'Alle eieren gevonden! Vrolijk Pasen!', pl: 'Wszystkie pisanki znalezione! Wesołych Świąt!', en: 'All the eggs found! Happy Easter!' },
+  // ramadan / eid
+  lanternHi: { nl: 'Het is avond. Maak de lampionnen aan!', pl: 'Jest wieczór. Zapal lampiony!', en: "It's evening. Light the lanterns!" },
+  whereLantern: { nl: c => `Waar is de ${COLORS[c].adj.nl} lampion?`, pl: c => `Gdzie jest ${COLORS[c].adj.pl[0]} lampion?`, en: c => `Where is the ${COLORS[c].adj.en} lantern?` },
+  lanternDone: { nl: 'Alle lampionnen branden! Fijn Suikerfeest!', pl: 'Wszystkie lampiony świecą! Eid Mubarak!', en: 'All the lanterns are shining! Eid Mubarak!' },
+  moon: { nl: 'De maan!', pl: 'Księżyc!', en: 'The moon!' }
+});
+
+Object.assign(GAME_TITLES, {
+  teeth:   { nl: 'Tandenpoetsen', pl: 'Mycie zębów', en: 'Brush teeth' },
+  hands:   { nl: 'Handen wassen', pl: 'Mycie rąk', en: 'Wash hands' },
+  tidy:    { nl: 'Opruimen', pl: 'Sprzątanie', en: 'Tidy up' },
+  dress:   { nl: 'Aankleden', pl: 'Ubieranie', en: 'Get dressed' },
+  xmas:    { nl: 'Kerstboom', pl: 'Choinka', en: 'Christmas tree' },
+  sint:    { nl: 'Sinterklaas', pl: 'Mikołajki', en: 'St. Nicholas' },
+  easter:  { nl: 'Paaseieren', pl: 'Pisanki', en: 'Easter eggs' },
+  lantern: { nl: 'Lampionnen', pl: 'Lampiony', en: 'Lanterns' }
+});
+Object.assign(CATEGORIES, {
+  home:  { nl: 'Thuis', pl: 'Dom', en: 'Home' },
+  party: { nl: 'Feest', pl: 'Święta', en: 'Party' }
+});

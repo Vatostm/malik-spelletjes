@@ -12,7 +12,7 @@ App.register({
     async function round() {
       ctx.stage.innerHTML = '';
       const L = ctx.newRound();
-      const a = pick(ALL_ANIMALS.filter(x => x !== last));
+      const a = pick(Rewards.pool(ALL_ANIMALS, 3).filter(x => x !== last));
       last = a;
       const food = ANIMALS[a].food;
       const opts = shuffle([food, ...sample(Object.keys(FOODS).filter(f => f !== food), N[ctx.level] - 1)]);

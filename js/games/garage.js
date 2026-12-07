@@ -14,7 +14,7 @@ App.register({
       ctx.stage.innerHTML = '';
       const L = ctx.newRound();
       const n = N[ctx.level];
-      const ids = sample(POOL, n);
+      const ids = sample(Rewards.pool(POOL, n + 1), n);
       const target = pick(ids);
       const grid = h('div', 'choices garages');
       ctx.stage.appendChild(grid);
