@@ -2426,6 +2426,21 @@
    "prio": 0
   },
   {
+   "key": "waar is de tomaat van chubi?",
+   "text": "Waar is de tomaat van Chubi?",
+   "prio": 0
+  },
+  {
+   "key": "geef chubi de tomaat",
+   "text": "Geef Chubi de tomaat.",
+   "prio": 0
+  },
+  {
+   "key": "mmm, dank je",
+   "text": "Mmm, dank je!",
+   "prio": 0
+  },
+  {
    "key": "pompom wil een appel",
    "text": "Pompom wil een appel!",
    "prio": 0
@@ -4437,12 +4452,12 @@
   },
   {
    "key": "hallo rayan",
-   "text": "Hallo Rayan!",
+   "text": "Hallo Rajaan!",
    "prio": 0
   },
   {
    "key": "wat knap, rayan",
-   "text": "Wat knap, Rayan!",
+   "text": "Wat knap, Rajaan!",
    "prio": 0
   }
  ],
@@ -6698,6 +6713,21 @@
    "prio": 0
   },
   {
+   "key": "gdzie jest pomidor chubi?",
+   "text": "Gdzie jest pomidor Chubi?",
+   "prio": 0
+  },
+  {
+   "key": "daj chubi pomidora",
+   "text": "Daj Chubi pomidora.",
+   "prio": 0
+  },
+  {
+   "key": "mmm, dziękuję",
+   "text": "Mmm, dziękuję!",
+   "prio": 0
+  },
+  {
    "key": "pompom chce jabłko",
    "text": "Pompom chce jabłko!",
    "prio": 0
@@ -8679,12 +8709,12 @@
   },
   {
    "key": "cześć rayan",
-   "text": "Cześć Rayan!",
+   "text": "Cześć Rajan!",
    "prio": 0
   },
   {
    "key": "wspaniale, rayan",
-   "text": "Wspaniale, Rayan!",
+   "text": "Wspaniale, Rajan!",
    "prio": 0
   }
  ],
@@ -11110,6 +11140,26 @@
    "prio": 0
   },
   {
+   "key": "where is chubi's tomato?",
+   "text": "Where is Chubi's tomato?",
+   "prio": 0
+  },
+  {
+   "key": "you found it",
+   "text": "You found it!",
+   "prio": 0
+  },
+  {
+   "key": "give chubi the tomato",
+   "text": "Give Chubi the tomato.",
+   "prio": 0
+  },
+  {
+   "key": "yum, thank you",
+   "text": "Yum, thank you!",
+   "prio": 0
+  },
+  {
    "key": "pompom wants an apple",
    "text": "Pompom wants an apple!",
    "prio": 0
@@ -13121,12 +13171,12 @@
   },
   {
    "key": "hello rayan",
-   "text": "Hello Rayan!",
+   "text": "Hello Rah-yahn!",
    "prio": 0
   },
   {
    "key": "amazing, rayan",
-   "text": "Amazing, Rayan!",
+   "text": "Amazing, Rah-yahn!",
    "prio": 0
   }
  ]

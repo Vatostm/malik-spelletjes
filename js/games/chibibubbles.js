@@ -6,7 +6,7 @@
     pl: { title: 'Bańki chibi', play: 'Dotknij baniek!', bubble: 'Bańka mydlana', friends: 'Rozśmiesz przyjaciół' },
     en: { title: 'Chibi bubbles', play: 'Tap the bubbles!', bubble: 'Soap bubble', friends: 'Make the friends giggle' }
   };
-  GAME_TITLES.chibibubbles = { nl: words.nl.title, pl: words.pl.title, en: words.en.title };
+  GAME_TITLES.chibibubbles = { nl: 'Picknick met Chubi', pl: 'Piknik z Chubi', en: 'Picnic with Chubi' };
   if (localPhoebe) {
     GAME_TITLES.chibibubbles = { nl: 'Phoebes picknick', pl: 'Piknik Phoebe', en: 'Phoebe’s picnic' };
   }
@@ -19,10 +19,9 @@
     localEntry: localPhoebe ? 'phoebe' : undefined,
     icon: () => `<img class="chibi-tile-art${localPhoebe ? ' chibi-phoebe' : ''}" src="${image}" alt="">`,
     start(ctx) {
-      if (localPhoebe) {
-        startPicnic(ctx);
-        return;
-      }
+      // the picnic runs everywhere: with Phoebe's photos on this PC, with Chubi (art/chibi-bubbles.webp) online
+      startPicnic(ctx);
+      return;
       ctx.stage.innerHTML = `
         <div class="chibi-play">
           <button type="button" class="chibi-friends">
@@ -90,18 +89,23 @@
   });
 
   function startPicnic(ctx) {
-    const searching = 'local-phoebe/phoebe-search.png';
-    const tomatoPhoto = 'local-phoebe/phoebe-tomato.png';
-    const copy = {
+    const searching = localPhoebe ? 'local-phoebe/phoebe-search.png' : image;
+    const tomatoPhoto = localPhoebe ? 'local-phoebe/phoebe-tomato.png' : image;
+    const chubiCopy = {
+      nl: { search: 'Waar is de tomaat van Chubi?', feed: 'Gevonden! Geef Chubi de tomaat.', done: 'Mmm, dank je!', basket: 'Mandje', replay: 'Nog een keer!', phoebe: 'Luister naar Chubi', food: ['Tomaat', 'Aardbei', 'Banaan', 'Druiven', 'Appel'] },
+      pl: { search: 'Gdzie jest pomidor Chubi?', feed: 'Jest! Daj Chubi pomidora.', done: 'Mmm, dziękuję!', basket: 'Koszyk', replay: 'Jeszcze raz!', phoebe: 'Posłuchaj Chubi', food: ['Pomidor', 'Truskawka', 'Banan', 'Winogrona', 'Jabłko'] },
+      en: { search: "Where is Chubi's tomato?", feed: 'You found it! Give Chubi the tomato.', done: 'Yum, thank you!', basket: 'Basket', replay: 'Play again!', phoebe: 'Listen to Chubi', food: ['Tomato', 'Strawberry', 'Banana', 'Grapes', 'Apple'] }
+    };
+    const phoebeCopy = {
       nl: { search: 'Waar is Phoebes tomaat?', feed: 'Gevonden! Geef Phoebe de tomaat.', done: 'Mmm, dank je!', basket: 'Mandje', replay: 'Nog een keer!', phoebe: 'Luister naar Phoebe', food: ['Tomaat', 'Aardbei', 'Banaan', 'Druiven', 'Appel'] },
       pl: { search: 'Gdzie jest pomidor Phoebe?', feed: 'Jest! Daj Phoebe pomidora.', done: 'Mmm, dziękuję!', basket: 'Koszyk', replay: 'Jeszcze raz!', phoebe: 'Posłuchaj Phoebe', food: ['Pomidor', 'Truskawka', 'Banan', 'Winogrona', 'Jabłko'] },
       en: { search: 'Where is Phoebe’s tomato?', feed: 'You found it! Give Phoebe the tomato.', done: 'Yum, thank you!', basket: 'Basket', replay: 'Play again!', phoebe: 'Listen to Phoebe', food: ['Tomato', 'Strawberry', 'Banana', 'Grapes', 'Apple'] }
     };
+    const copy = localPhoebe ? phoebeCopy : chubiCopy;
     const snacks = ['🍅', '🍓', '🍌', '🍇', '🍏'];
-    const voice = new Audio('local-phoebe/phoebe-chubi.mp3');
-    voice.preload = 'auto';
-    voice.volume = 0.3;
-    ctx.cleanup(() => voice.pause());
+    const voice = localPhoebe ? new Audio('local-phoebe/phoebe-chubi.mp3') : null;
+    if (voice) { voice.preload = 'auto'; voice.volume = 0.3; }
+    ctx.cleanup(() => voice && voice.pause());
 
     ctx.stage.innerHTML = `
       <div class="phoebe-picnic" data-step="search">
@@ -140,6 +144,7 @@
     const sayPrompt = () => ctx.speak(copy[ctx.L][step() === 'feeding' ? 'feed' : step()]);
 
     function playVoice() {
+      if (!voice) { Sound.giggle(); return; }
       if (!Sound.enabled || !voice.paused) return;
       Speech.stop();
       voice.currentTime = 0;
@@ -187,6 +192,7 @@
       Store.save();
       ctx.prompt(copy[ctx.L].done);
       Sound.pop(4);
+      if (!voice) ctx.speak(copy[ctx.L].done);
       again.querySelector('b').textContent = copy[ctx.L].replay;
       again.hidden = false;
       again.focus({ preventScroll: true });
@@ -213,7 +219,7 @@
     }));
 
     again.addEventListener('click', () => {
-      voice.pause();
+      if (voice) voice.pause();
       baskets[tomatoAt].classList.remove('phoebe-target');
       ctx.newRound();
       startRound();

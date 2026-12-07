@@ -55,6 +55,9 @@ for (const L of LANGS) {
   add(cap(FOODS.carrot.word[L]) + '!');
   // v4: fruit, body parts, chibi bubbles
   ['foundIt', 'yumThanks', 'pressButton', 'smoothieDone', 'bodyHi', 'chibiPlay'].forEach(k => add(P[k][L]));
+  // picnic with Chubi (online version of the chibi game)
+  ({ nl: ['Waar is de tomaat van Chubi?', 'Gevonden! Geef Chubi de tomaat.', 'Mmm, dank je!'], pl: ['Gdzie jest pomidor Chubi?', 'Jest! Daj Chubi pomidora.', 'Mmm, dziękuję!'],
+     en: ["Where is Chubi's tomato?", 'You found it! Give Chubi the tomato.', 'Yum, thank you!'] })[L].forEach(t => add(t));
   for (const f of Object.keys(FRUITS)) add(P.pompomWants[L](f), P.keepLooking[L](f), P.putBlender[L](f), cap(FRUITS[f].the[L]) + '!', P.thatIs[L](FRUITS[f].the[L]));
   for (const b of Object.keys(BODY)) add(BODY[b].q[L], BODY[b].is[L], cap(BODY[b].the[L]) + '!', BODY[b].fact[L]);
   // unlock names ("De gouden tractor!")
@@ -72,7 +75,9 @@ for (const L of LANGS) {
   put(S, 0); put(LATER, 1);
   const prev = out[L] || [];
   const have = new Set(prev.map(x => x.key));
-  out[L] = prev.concat([...byKey.entries()].filter(([k]) => !have.has(k)).map(([key, v]) => ({ key, text: v.text, prio: v.prio })));
+  const kid = KIDS[kidId];
+  const sayText = t => (kid.sayAs && kid.sayAs[L] ? t.split(kid.call).join(kid.sayAs[L]) : t);
+  out[L] = prev.concat([...byKey.entries()].filter(([k]) => !have.has(k)).map(([key, v]) => ({ key, text: sayText(v.text), prio: v.prio })));
 }
 }
 fs.writeFileSync(path.join(__dirname, 'phrases.json'), JSON.stringify(out, null, 1));
