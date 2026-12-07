@@ -66,6 +66,12 @@ const Rewards = (() => {
   return { BASE, UNLOCKS, unlocked, pool, all, specials, next, newSince, art, name, isOpen: e => e.at === 0 || isOpen(e) };
 })();
 
+/* his own buddy: a photo of his favourite cuddly toy (parent area) — otherwise Pompom */
+function buddyArt(opts = {}) {
+  if (Store.d.buddy) return `<div class="buddy-photo${opts.cls ? ' ' + opts.cls : ''}"><img src="${Store.d.buddy}" alt=""></div>`;
+  return Art2.pompom(opts);
+}
+
 /* ---------------- App ---------------- */
 const App = (() => {
   const games = [];
@@ -338,7 +344,7 @@ const App = (() => {
     const ov = h('div', 'celebrate unlock', `
       <div class="new-badge">${({ nl: 'NIEUW!', pl: 'NOWE!', en: 'NEW!' })[L]}</div>
       <div class="new-item">${Rewards.art(e, 'anim')}</div>
-      <div class="new-pom">${Art2.pompom({ mood: 'wow', cls: 'cheer' })}</div>`);
+      <div class="new-pom">${buddyArt({ mood: 'wow', cls: 'cheer' })}</div>`);
     document.body.appendChild(ov);
     ctx.cleanup(() => ov.remove());
     Sound.fanfare();
@@ -406,7 +412,7 @@ const App = (() => {
       </header>
       <div class="cats">${Object.keys(CATEGORIES).map(c => `<button class="cat cat-${c}${(Store.d.tab || 'vehicles') === c ? ' on' : ''}" data-cat="${c}"><span class="cat-art">${CAT_ICON[c]()}</span><span class="cat-name">${CATEGORIES[c][L]}</span></button>`).join('')}</div>
       <div class="tiles"></div>
-      <button class="home-pom" aria-label="Pompom">${Art2.pompom({ wear: season === 'xmas' ? ['santa'] : [] })}</button>
+      <button class="home-pom" aria-label="Buddy">${buddyArt({ wear: season === 'xmas' ? ['santa'] : [] })}</button>
       <div class="home-road"><div class="road-line"></div><div class="road-car">${Art.svg(({ farm: 'tractor', learn: 'bus' })[Store.d.tab] || 'car', null, { cls: 'anim' })}</div></div>`;
     const tiles = homeEl.querySelector('.tiles');
     const tab = Store.d.tab || 'vehicles';
@@ -551,6 +557,13 @@ const App = (() => {
         </div>
         <h3>Sound effects</h3>
         <div class="seg sfx-seg"><button data-sfx="1" class="${d.sfx ? 'on' : ''}">On</button><button data-sfx="0" class="${!d.sfx ? 'on' : ''}">Off</button></div>
+        <h3>Buddy photo</h3>
+        <div class="buddy-row">
+          <div class="buddy-prev">${buddyArt()}</div>
+          <label class="btn small">Choose photo<input type="file" accept="image/*" class="buddy-file" hidden></label>
+          ${Store.d.buddy ? '<button class="btn small buddy-del">Use Pompom</button>' : ''}
+        </div>
+        <p class="note">A photo of his own cuddly toy becomes his buddy on the home screen and cheers along with every NEW! sticker.</p>
         <h3>Background music</h3>
         <div class="seg music-seg"><button data-music="1" class="${Music.enabled ? 'on' : ''}">On</button><button data-music="0" class="${!Music.enabled ? 'on' : ''}">Off</button></div>
         <h3>Natural voices (recorded)</h3>
@@ -584,6 +597,27 @@ const App = (() => {
       ov.querySelectorAll('[data-rate]').forEach(x => x.classList.toggle('on', x === b));
       Speech.say(P.hello[curLang], curLang);
     });
+    ov.querySelector('.buddy-file').onchange = e => {
+      const f = e.target.files && e.target.files[0];
+      if (!f) return;
+      const rd = new FileReader();
+      rd.onload = () => {
+        const img = new Image();
+        img.onload = () => {
+          const S = 320, c = document.createElement('canvas');
+          c.width = c.height = S;
+          const k = Math.min(img.width, img.height);
+          c.getContext('2d').drawImage(img, (img.width - k) / 2, (img.height - k) / 2, k, k, 0, 0, S, S);
+          d.buddy = c.toDataURL('image/jpeg', 0.85);
+          Store.save();
+          ov.remove(); openParent();
+        };
+        img.src = rd.result;
+      };
+      rd.readAsDataURL(f);
+    };
+    const del = ov.querySelector('.buddy-del');
+    if (del) del.onclick = () => { delete d.buddy; Store.save(); ov.remove(); openParent(); };
     ov.querySelectorAll('[data-music]').forEach(b => b.onclick = () => {
       Music.enabled = b.dataset.music === '1';
       ov.querySelectorAll('[data-music]').forEach(x => x.classList.toggle('on', x === b));

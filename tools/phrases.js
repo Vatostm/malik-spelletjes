@@ -46,12 +46,12 @@ for (const L of LANGS) {
   // v3: rewards, Pompom, home routines, holidays
   ['newItem', 'pompomHi', 'moreStars', 'teethHi', 'brush', 'teethDone', 'handsTap', 'handsSoap', 'handsRub', 'handsRinse', 'handsDry', 'handsDone',
    'tidyAll', 'tidySort', 'notThere', 'tidyDone', 'whatWear', 'dressDone', 'xmasHi', 'starTop', 'xmasDone', 'present', 'sintHi', 'night', 'morning',
-   'sintDone', 'notHere', 'easterDone', 'lanternHi', 'lanternDone', 'moon'].forEach(k => add(P[k][L]));
+   'sintDone', 'notHere', 'easterDone', 'moon', 'rmSunset', 'rmMoon', 'rmLanterns', 'rmWater', 'ramadanMubarak', 'eidMubarak'].forEach(k => add(P[k][L]));
   for (const t of Object.keys(TOYS)) { add(cap(TOYS[t].the[L]) + '!'); for (const p of Object.keys(TOY_PLACES)) add(P.toyGoes[L](t, p)); }
   for (const c of Object.keys(CLOTHES)) add(cap(CLOTHES[c].the[L]) + '!', P.notNow[L](c));
   for (const w of Object.keys(WEATHERS)) add(WEATHERS[w].say[L]);
   for (const c of Object.keys(COLORS)) add(P.whereBall[L](c), P.foundEgg[L](c), P.findEgg[L](c), P.whereLantern[L](c), cap(COLORS[c].word[L]) + '.');
-  for (let n = 1; n <= 10; n++) { add(P.cookiesIn[L](n), P.easterHi[L](n)); }
+  for (let n = 1; n <= 10; n++) { add(P.cookiesIn[L](n), P.easterHi[L](n), P.rmDates[L](n)); }
   add(cap(FOODS.carrot.word[L]) + '!');
   // unlock names ("De gouden tractor!")
   for (const [id, sp] of [['tractor', 'gold'], ['plane', 'gold']]) add(cap(W.adj(id, L, { nl: 'gouden', pl: ['złoty', 'złota'], en: 'golden' })) + '!');

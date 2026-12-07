@@ -28,5 +28,10 @@ const Season = (() => {
     if (s === 'sint') return `<div class="egg-deco">${['#e63946', '#1e6fe5', '#ffb703'].map(c => `<span>${Art2.item('present', c)}</span>`).join('')}</div>`;
     return '';
   }
-  return { current, game: s => GAME[s] || null, decor };
+  // Eid al-Fitr: the last days of the Ramadan window above
+  function isEid(now = new Date()) {
+    const r = RAMADAN[now.getFullYear()];
+    return !!r && now >= new Date(+new Date(r[1]) - 3 * DAY) && now <= new Date(r[1]);
+  }
+  return { current, game: s => GAME[s] || null, decor, isEid };
 })();

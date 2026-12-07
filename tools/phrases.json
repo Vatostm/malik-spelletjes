@@ -1791,28 +1791,53 @@
    "prio": 0
   },
   {
-   "key": "het is avond",
-   "text": "Het is avond.",
+   "key": "de maan",
+   "text": "De maan!",
    "prio": 0
   },
   {
-   "key": "maak de lampionnen aan",
-   "text": "Maak de lampionnen aan!",
+   "key": "het is ramadan",
+   "text": "Het is Ramadan.",
    "prio": 0
   },
   {
-   "key": "alle lampionnen branden",
-   "text": "Alle lampionnen branden!",
+   "key": "de zon gaat onder",
+   "text": "De zon gaat onder.",
+   "prio": 0
+  },
+  {
+   "key": "tik op de zon",
+   "text": "Tik op de zon!",
+   "prio": 0
+  },
+  {
+   "key": "kijk, de maan en de sterren",
+   "text": "Kijk, de maan en de sterren!",
+   "prio": 0
+  },
+  {
+   "key": "steek de ramadan-lantaarns aan",
+   "text": "Steek de Ramadan-lantaarns aan!",
+   "prio": 0
+  },
+  {
+   "key": "en een glas water",
+   "text": "En een glas water!",
+   "prio": 0
+  },
+  {
+   "key": "ramadan mubarak",
+   "text": "Ramadan Mubarak!",
+   "prio": 0
+  },
+  {
+   "key": "eid mubarak",
+   "text": "Eid Mubarak!",
    "prio": 0
   },
   {
    "key": "fijn suikerfeest",
    "text": "Fijn Suikerfeest!",
-   "prio": 0
-  },
-  {
-   "key": "de maan",
-   "text": "De maan!",
    "prio": 0
   },
   {
@@ -2201,6 +2226,16 @@
    "prio": 0
   },
   {
+   "key": "tijd voor iftar",
+   "text": "Tijd voor iftar!",
+   "prio": 0
+  },
+  {
+   "key": "leg één dadel op het bord",
+   "text": "Leg één dadel op het bord.",
+   "prio": 0
+  },
+  {
    "key": "doe twee pepernoten in de schoen",
    "text": "Doe twee pepernoten in de schoen!",
    "prio": 0
@@ -2208,6 +2243,11 @@
   {
    "key": "er zijn er twee",
    "text": "Er zijn er twee.",
+   "prio": 0
+  },
+  {
+   "key": "leg twee dadels op het bord",
+   "text": "Leg twee dadels op het bord.",
    "prio": 0
   },
   {
@@ -2221,6 +2261,11 @@
    "prio": 0
   },
   {
+   "key": "leg drie dadels op het bord",
+   "text": "Leg drie dadels op het bord.",
+   "prio": 0
+  },
+  {
    "key": "doe vier pepernoten in de schoen",
    "text": "Doe vier pepernoten in de schoen!",
    "prio": 0
@@ -2228,6 +2273,11 @@
   {
    "key": "er zijn er vier",
    "text": "Er zijn er vier.",
+   "prio": 0
+  },
+  {
+   "key": "leg vier dadels op het bord",
+   "text": "Leg vier dadels op het bord.",
    "prio": 0
   },
   {
@@ -2241,6 +2291,11 @@
    "prio": 0
   },
   {
+   "key": "leg vijf dadels op het bord",
+   "text": "Leg vijf dadels op het bord.",
+   "prio": 0
+  },
+  {
    "key": "doe zes pepernoten in de schoen",
    "text": "Doe zes pepernoten in de schoen!",
    "prio": 0
@@ -2248,6 +2303,11 @@
   {
    "key": "er zijn er zes",
    "text": "Er zijn er zes.",
+   "prio": 0
+  },
+  {
+   "key": "leg zes dadels op het bord",
+   "text": "Leg zes dadels op het bord.",
    "prio": 0
   },
   {
@@ -2261,6 +2321,11 @@
    "prio": 0
   },
   {
+   "key": "leg zeven dadels op het bord",
+   "text": "Leg zeven dadels op het bord.",
+   "prio": 0
+  },
+  {
    "key": "doe acht pepernoten in de schoen",
    "text": "Doe acht pepernoten in de schoen!",
    "prio": 0
@@ -2268,6 +2333,11 @@
   {
    "key": "er zijn er acht",
    "text": "Er zijn er acht.",
+   "prio": 0
+  },
+  {
+   "key": "leg acht dadels op het bord",
+   "text": "Leg acht dadels op het bord.",
    "prio": 0
   },
   {
@@ -2281,6 +2351,11 @@
    "prio": 0
   },
   {
+   "key": "leg negen dadels op het bord",
+   "text": "Leg negen dadels op het bord.",
+   "prio": 0
+  },
+  {
    "key": "doe tien pepernoten in de schoen",
    "text": "Doe tien pepernoten in de schoen!",
    "prio": 0
@@ -2288,6 +2363,11 @@
   {
    "key": "er zijn er tien",
    "text": "Er zijn er tien.",
+   "prio": 0
+  },
+  {
+   "key": "leg tien dadels op het bord",
+   "text": "Leg tien dadels op het bord.",
    "prio": 0
   },
   {
@@ -5498,28 +5578,48 @@
    "prio": 0
   },
   {
-   "key": "jest wieczór",
-   "text": "Jest wieczór.",
+   "key": "księżyc",
+   "text": "Księżyc!",
    "prio": 0
   },
   {
-   "key": "zapal lampiony",
-   "text": "Zapal lampiony!",
+   "key": "jest ramadan",
+   "text": "Jest Ramadan.",
    "prio": 0
   },
   {
-   "key": "wszystkie lampiony świecą",
-   "text": "Wszystkie lampiony świecą!",
+   "key": "słońce zachodzi",
+   "text": "Słońce zachodzi.",
+   "prio": 0
+  },
+  {
+   "key": "dotknij słońca",
+   "text": "Dotknij słońca!",
+   "prio": 0
+  },
+  {
+   "key": "patrz, księżyc i gwiazdy",
+   "text": "Patrz, księżyc i gwiazdy!",
+   "prio": 0
+  },
+  {
+   "key": "zapal ramadanowe lampiony",
+   "text": "Zapal ramadanowe lampiony!",
+   "prio": 0
+  },
+  {
+   "key": "i szklanka wody",
+   "text": "I szklanka wody!",
+   "prio": 0
+  },
+  {
+   "key": "ramadan mubarak",
+   "text": "Ramadan Mubarak!",
    "prio": 0
   },
   {
    "key": "eid mubarak",
    "text": "Eid Mubarak!",
-   "prio": 0
-  },
-  {
-   "key": "księżyc",
-   "text": "Księżyc!",
    "prio": 0
   },
   {
@@ -5913,6 +6013,16 @@
    "prio": 0
   },
   {
+   "key": "czas na iftar",
+   "text": "Czas na iftar!",
+   "prio": 0
+  },
+  {
+   "key": "połóż jeden daktyl na talerzu",
+   "text": "Połóż jeden daktyl na talerzu.",
+   "prio": 0
+  },
+  {
    "key": "włóż dwa pierniczki do bucika",
    "text": "Włóż dwa pierniczki do bucika!",
    "prio": 0
@@ -5920,6 +6030,11 @@
   {
    "key": "jest ich dwa",
    "text": "Jest ich dwa.",
+   "prio": 0
+  },
+  {
+   "key": "połóż dwa daktyle na talerzu",
+   "text": "Połóż dwa daktyle na talerzu.",
    "prio": 0
   },
   {
@@ -5933,6 +6048,11 @@
    "prio": 0
   },
   {
+   "key": "połóż trzy daktyle na talerzu",
+   "text": "Połóż trzy daktyle na talerzu.",
+   "prio": 0
+  },
+  {
    "key": "włóż cztery pierniczki do bucika",
    "text": "Włóż cztery pierniczki do bucika!",
    "prio": 0
@@ -5940,6 +6060,11 @@
   {
    "key": "jest ich cztery",
    "text": "Jest ich cztery.",
+   "prio": 0
+  },
+  {
+   "key": "połóż cztery daktyle na talerzu",
+   "text": "Połóż cztery daktyle na talerzu.",
    "prio": 0
   },
   {
@@ -5953,6 +6078,11 @@
    "prio": 0
   },
   {
+   "key": "połóż pięć daktyli na talerzu",
+   "text": "Połóż pięć daktyli na talerzu.",
+   "prio": 0
+  },
+  {
    "key": "włóż sześć pierniczków do bucika",
    "text": "Włóż sześć pierniczków do bucika!",
    "prio": 0
@@ -5960,6 +6090,11 @@
   {
    "key": "jest ich sześć",
    "text": "Jest ich sześć.",
+   "prio": 0
+  },
+  {
+   "key": "połóż sześć daktyli na talerzu",
+   "text": "Połóż sześć daktyli na talerzu.",
    "prio": 0
   },
   {
@@ -5973,6 +6108,11 @@
    "prio": 0
   },
   {
+   "key": "połóż siedem daktyli na talerzu",
+   "text": "Połóż siedem daktyli na talerzu.",
+   "prio": 0
+  },
+  {
    "key": "włóż osiem pierniczków do bucika",
    "text": "Włóż osiem pierniczków do bucika!",
    "prio": 0
@@ -5980,6 +6120,11 @@
   {
    "key": "jest ich osiem",
    "text": "Jest ich osiem.",
+   "prio": 0
+  },
+  {
+   "key": "połóż osiem daktyli na talerzu",
+   "text": "Połóż osiem daktyli na talerzu.",
    "prio": 0
   },
   {
@@ -5993,6 +6138,11 @@
    "prio": 0
   },
   {
+   "key": "połóż dziewięć daktyli na talerzu",
+   "text": "Połóż dziewięć daktyli na talerzu.",
+   "prio": 0
+  },
+  {
    "key": "włóż dziesięć pierniczków do bucika",
    "text": "Włóż dziesięć pierniczków do bucika!",
    "prio": 0
@@ -6000,6 +6150,11 @@
   {
    "key": "jest ich dziesięć",
    "text": "Jest ich dziesięć.",
+   "prio": 0
+  },
+  {
+   "key": "połóż dziesięć daktyli na talerzu",
+   "text": "Połóż dziesięć daktyli na talerzu.",
    "prio": 0
   },
   {
@@ -9385,28 +9540,48 @@
    "prio": 0
   },
   {
-   "key": "it's evening",
-   "text": "It's evening.",
+   "key": "the moon",
+   "text": "The moon!",
    "prio": 0
   },
   {
-   "key": "light the lanterns",
-   "text": "Light the lanterns!",
+   "key": "it's ramadan",
+   "text": "It's Ramadan.",
    "prio": 0
   },
   {
-   "key": "all the lanterns are shining",
-   "text": "All the lanterns are shining!",
+   "key": "the sun is setting",
+   "text": "The sun is setting.",
+   "prio": 0
+  },
+  {
+   "key": "tap the sun",
+   "text": "Tap the sun!",
+   "prio": 0
+  },
+  {
+   "key": "look, the moon and the stars",
+   "text": "Look, the moon and the stars!",
+   "prio": 0
+  },
+  {
+   "key": "light the ramadan lanterns",
+   "text": "Light the Ramadan lanterns!",
+   "prio": 0
+  },
+  {
+   "key": "and a glass of water",
+   "text": "And a glass of water!",
+   "prio": 0
+  },
+  {
+   "key": "ramadan mubarak",
+   "text": "Ramadan Mubarak!",
    "prio": 0
   },
   {
    "key": "eid mubarak",
    "text": "Eid Mubarak!",
-   "prio": 0
-  },
-  {
-   "key": "the moon",
-   "text": "The moon!",
    "prio": 0
   },
   {
@@ -9795,6 +9970,16 @@
    "prio": 0
   },
   {
+   "key": "time for iftar",
+   "text": "Time for iftar!",
+   "prio": 0
+  },
+  {
+   "key": "put one date on the plate",
+   "text": "Put one date on the plate.",
+   "prio": 0
+  },
+  {
    "key": "put two cookies in the shoe",
    "text": "Put two cookies in the shoe!",
    "prio": 0
@@ -9802,6 +9987,11 @@
   {
    "key": "there are two",
    "text": "There are two.",
+   "prio": 0
+  },
+  {
+   "key": "put two dates on the plate",
+   "text": "Put two dates on the plate.",
    "prio": 0
   },
   {
@@ -9815,6 +10005,11 @@
    "prio": 0
   },
   {
+   "key": "put three dates on the plate",
+   "text": "Put three dates on the plate.",
+   "prio": 0
+  },
+  {
    "key": "put four cookies in the shoe",
    "text": "Put four cookies in the shoe!",
    "prio": 0
@@ -9822,6 +10017,11 @@
   {
    "key": "there are four",
    "text": "There are four.",
+   "prio": 0
+  },
+  {
+   "key": "put four dates on the plate",
+   "text": "Put four dates on the plate.",
    "prio": 0
   },
   {
@@ -9835,6 +10035,11 @@
    "prio": 0
   },
   {
+   "key": "put five dates on the plate",
+   "text": "Put five dates on the plate.",
+   "prio": 0
+  },
+  {
    "key": "put six cookies in the shoe",
    "text": "Put six cookies in the shoe!",
    "prio": 0
@@ -9842,6 +10047,11 @@
   {
    "key": "there are six",
    "text": "There are six.",
+   "prio": 0
+  },
+  {
+   "key": "put six dates on the plate",
+   "text": "Put six dates on the plate.",
    "prio": 0
   },
   {
@@ -9855,6 +10065,11 @@
    "prio": 0
   },
   {
+   "key": "put seven dates on the plate",
+   "text": "Put seven dates on the plate.",
+   "prio": 0
+  },
+  {
    "key": "put eight cookies in the shoe",
    "text": "Put eight cookies in the shoe!",
    "prio": 0
@@ -9862,6 +10077,11 @@
   {
    "key": "there are eight",
    "text": "There are eight.",
+   "prio": 0
+  },
+  {
+   "key": "put eight dates on the plate",
+   "text": "Put eight dates on the plate.",
    "prio": 0
   },
   {
@@ -9875,6 +10095,11 @@
    "prio": 0
   },
   {
+   "key": "put nine dates on the plate",
+   "text": "Put nine dates on the plate.",
+   "prio": 0
+  },
+  {
    "key": "put ten cookies in the shoe",
    "text": "Put ten cookies in the shoe!",
    "prio": 0
@@ -9882,6 +10107,11 @@
   {
    "key": "there are ten",
    "text": "There are ten.",
+   "prio": 0
+  },
+  {
+   "key": "put ten dates on the plate",
+   "text": "Put ten dates on the plate.",
    "prio": 0
   },
   {

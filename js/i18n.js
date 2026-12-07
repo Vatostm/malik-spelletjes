@@ -380,7 +380,18 @@ Object.assign(P, {
   lanternHi: { nl: 'Het is avond. Maak de lampionnen aan!', pl: 'Jest wieczór. Zapal lampiony!', en: "It's evening. Light the lanterns!" },
   whereLantern: { nl: c => `Waar is de ${COLORS[c].adj.nl} lampion?`, pl: c => `Gdzie jest ${COLORS[c].adj.pl[0]} lampion?`, en: c => `Where is the ${COLORS[c].adj.en} lantern?` },
   lanternDone: { nl: 'Alle lampionnen branden! Fijn Suikerfeest!', pl: 'Wszystkie lampiony świecą! Eid Mubarak!', en: 'All the lanterns are shining! Eid Mubarak!' },
-  moon: { nl: 'De maan!', pl: 'Księżyc!', en: 'The moon!' }
+  moon: { nl: 'De maan!', pl: 'Księżyc!', en: 'The moon!' },
+  rmSunset: { nl: 'Het is Ramadan. De zon gaat onder. Tik op de zon!', pl: 'Jest Ramadan. Słońce zachodzi. Dotknij słońca!', en: "It's Ramadan. The sun is setting. Tap the sun!" },
+  rmMoon: { nl: 'Kijk, de maan en de sterren!', pl: 'Patrz, księżyc i gwiazdy!', en: 'Look, the moon and the stars!' },
+  rmLanterns: { nl: 'Steek de Ramadan-lantaarns aan!', pl: 'Zapal ramadanowe lampiony!', en: 'Light the Ramadan lanterns!' },
+  rmDates: {
+    nl: n => n === 1 ? 'Tijd voor iftar! Leg één dadel op het bord.' : `Tijd voor iftar! Leg ${N_('nl', n)} dadels op het bord.`,
+    pl: n => `Czas na iftar! Połóż ${N_('pl', n)} ${n === 1 ? 'daktyl' : n < 5 ? 'daktyle' : 'daktyli'} na talerzu.`,
+    en: n => `Time for iftar! Put ${N_('en', n)} ${n === 1 ? 'date' : 'dates'} on the plate.`
+  },
+  rmWater: { nl: 'En een glas water!', pl: 'I szklanka wody!', en: 'And a glass of water!' },
+  ramadanMubarak: { nl: 'Ramadan Mubarak!', pl: 'Ramadan Mubarak!', en: 'Ramadan Mubarak!' },
+  eidMubarak: { nl: 'Eid Mubarak! Fijn Suikerfeest!', pl: 'Eid Mubarak!', en: 'Eid Mubarak!' }
 });
 
 Object.assign(GAME_TITLES, {
@@ -391,7 +402,7 @@ Object.assign(GAME_TITLES, {
   xmas:    { nl: 'Kerstboom', pl: 'Choinka', en: 'Christmas tree' },
   sint:    { nl: 'Sinterklaas', pl: 'Mikołajki', en: 'St. Nicholas' },
   easter:  { nl: 'Paaseieren', pl: 'Pisanki', en: 'Easter eggs' },
-  lantern: { nl: 'Lampionnen', pl: 'Lampiony', en: 'Lanterns' }
+  lantern: { nl: 'Ramadan', pl: 'Ramadan', en: 'Ramadan' }
 });
 Object.assign(CATEGORIES, {
   home:  { nl: 'Thuis', pl: 'Dom', en: 'Home' },

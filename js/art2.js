@@ -113,3 +113,17 @@ const Art2 = (() => {
 
   return { pompom, toy, cloth, weather, item, fluff };
 })();
+
+/* Ramadan scene pieces */
+const RamadanArt = {
+  // mosque silhouette: big dome, two small domes, two minarets with crescents
+  mosque(fill, x, y, w, h) {
+    const sx = w / 400, sy = h / 120;
+    const p = `M0 120 V92 H40 V40 l6 -10 6 10 V92 H90 V78 Q110 52 130 78 V92 H140 V70 Q200 4 260 70 V92 H270 V78 Q290 52 310 78 V92 H348 V40 l6 -10 6 10 V92 H400 V120 Z`;
+    return `<g transform="translate(${x} ${y}) scale(${sx} ${sy})"><path d="${p}" fill="${fill}"/>
+      <path d="M200 6 a6 6 0 1 0 6 8 a5 5 0 1 1 -6 -8 Z M46 22 a4 4 0 1 0 4 6 a3 3 0 1 1 -4 -6 Z M354 22 a4 4 0 1 0 4 6 a3 3 0 1 1 -4 -6 Z" fill="#ffe680"/>
+      ${[160, 190, 220, 250].map(wx => `<rect x="${wx - 6}" y="78" width="12" height="14" rx="6" fill="#ffd166" opacity=".85"/>`).join('')}</g>`;
+  },
+  date: () => `<svg viewBox="0 0 60 40"><g stroke="#22303f" stroke-width="2.5"><ellipse cx="30" cy="20" rx="26" ry="14" fill="#7b3f1d"/><path d="M14 16 Q28 10 44 14" fill="none" stroke="#a0582c" stroke-width="3"/></g></svg>`,
+  glass: full => `<svg viewBox="0 0 60 80"><g stroke="#22303f" stroke-width="3" stroke-linejoin="round"><path d="M8 6 H52 L46 74 H14 Z" fill="rgba(220,240,255,.6)"/>${full ? '<path d="M11 26 H49 L46 74 H14 Z" fill="#7cc8ff" stroke="none"/><path d="M11 26 H49" stroke="#fff" stroke-width="3"/>' : ''}</g></svg>`
+};

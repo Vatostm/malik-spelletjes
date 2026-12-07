@@ -734,3 +734,48 @@ svg.cheer { animation: ahop .7s ease-in-out infinite; transform-origin: 50% 100%
 .la-lamp { width: clamp(76px, 22vmin, 140px); margin: 0 -10px; }
 .la-row { flex-wrap: wrap; row-gap: 10px; }
 @media (orientation: portrait) { .la-string { top: 22%; } .la-row { top: 22%; } }
+
+/* ---------- Ramadan ---------- */
+.icon-ramadan { position: relative; width: 100%; height: 100%; border-radius: 12px; overflow: hidden; }
+.icon-ramadan > svg { width: 100%; height: 100%; }
+.icon-ramadan span { position: absolute; left: 6%; top: 4%; width: 34%; }
+.icon-ramadan span svg { width: 100%; height: auto; }
+.rm-scene { flex: 1; min-height: 0; position: relative; overflow: hidden; background: linear-gradient(#ff9a5a, #ffcf7a 55%, #ffe3a3); transition: background 1.4s; }
+.rm-scene.night { background: linear-gradient(#141a46, #2b2d6e 70%, #3d348b); }
+.rm-scene.glow { background: linear-gradient(#2b2d6e, #5a4fcf 70%, #9d8cff); }
+.rm-scene .la-stars, .rm-moon { opacity: 0; transition: opacity 1.4s; }
+.rm-scene.night .la-stars, .rm-scene.night .rm-moon { opacity: 1; }
+.rm-sun { position: absolute; left: 50%; bottom: 22%; width: clamp(80px, 24vmin, 140px); aspect-ratio: 1; margin-left: calc(clamp(80px, 24vmin, 140px) / -2); border-radius: 50%; background: radial-gradient(#fff6c2, #ffb347); box-shadow: 0 0 40px 10px rgba(255, 190, 90, .7); transition: transform 1.3s ease-in, opacity 1.3s; z-index: 1; }
+.rm-scene.night .rm-sun { transform: translateY(160%); opacity: 0; pointer-events: none; }
+.rm-moon { position: absolute; right: 5%; top: 4%; width: clamp(60px, 18vmin, 110px); }
+.rm-moon svg { width: 100%; height: auto; filter: drop-shadow(0 0 12px #ffe680); }
+.rm-mosque { position: absolute; left: 0; right: 0; bottom: 0; height: 30%; z-index: 2; pointer-events: none; }
+.rm-mosque svg { width: 100%; height: 100%; }
+.rm-scene .la-string, .rm-scene .la-row { opacity: 0; transition: opacity .6s; }
+.rm-scene.lamps .la-string, .rm-scene.lamps .la-row { opacity: 1; }
+.rm-scene .la-string, .rm-scene .la-row { top: 18%; }
+.rm-table { position: absolute; left: 0; right: 0; bottom: 4%; z-index: 3; display: none; align-items: flex-end; justify-content: center; gap: 4%; padding: 0 4%; flex-wrap: wrap; }
+.rm-scene.iftar .rm-table { display: flex; }
+.rm-scene.iftar .rm-mosque { opacity: .35; }
+.rm-plate { position: relative; width: clamp(160px, 46vmin, 280px); }
+.rm-plate > svg { width: 100%; height: auto; }
+.rm-on-plate { position: absolute; left: 14%; right: 14%; top: 4%; display: flex; flex-wrap: wrap; justify-content: center; }
+.rm-pdate { width: 22%; animation: starpop .4s; } .rm-pdate svg { width: 100%; height: auto; }
+.rm-glass { width: clamp(46px, 12vmin, 70px); }
+.rm-glass svg { width: 100%; height: auto; }
+.rm-glass.hint { animation: breathe .9s ease-in-out infinite; filter: drop-shadow(0 0 10px #7cc8ff); }
+.rm-bowl { width: 100%; display: flex; flex-wrap: wrap; justify-content: center; gap: 8px; margin-top: 8px; }
+.rm-date { width: clamp(56px, 15vmin, 90px); }
+.rm-date svg { width: 100%; height: auto; }
+.rm-date.used { visibility: hidden; }
+.rm-sun.hint { animation: breathe 1s ease-in-out infinite; }
+/* buddy photo */
+.buddy-photo { width: 100%; aspect-ratio: 1; border-radius: 50%; overflow: hidden; border: 5px solid #fff; box-shadow: 0 5px 0 rgba(0,0,0,.18), 0 0 0 3px #ffb703; background: #fff; }
+.buddy-photo img { width: 100%; height: 100%; object-fit: cover; display: block; }
+.buddy-photo.cheer { animation: ahop .7s ease-in-out infinite; }
+.home-pom .buddy-photo { width: 100%; }
+.buddy-row { display: flex; align-items: center; gap: 12px; flex-wrap: wrap; }
+.buddy-prev { width: 64px; }
+.buddy-prev svg { width: 100%; height: auto; }
+label.btn { display: inline-block; cursor: pointer; }
+.rm-mosque { background: linear-gradient(transparent 77%, #1b1f4a 77%); }
