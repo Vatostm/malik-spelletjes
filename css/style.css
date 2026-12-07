@@ -45,6 +45,7 @@ svg { display: block; }
 .tile-art > svg { width: 100%; height: 100%; }
 .chibi-tile-art { width: 100%; height: 100%; object-fit: cover; border-radius: 12px; }
 .chibi-tile-art.chibi-phoebe { object-fit: contain; }
+.tile:has(.chibi-tile-art.chibi-phoebe) .tile-name { white-space: normal; }
 .tile-name { font-weight: 900; color: #fff; font-size: clamp(13px, 3.7vw, 18px); margin-top: 5px; text-shadow: 0 2px 0 rgba(0, 0, 0, .22); text-align: center; line-height: 1.1; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 .tile-lvl { display: flex; justify-content: center; gap: 1px; margin-top: 3px; }
 .tile-lvl svg { width: 15px; height: 15px; }
@@ -810,12 +811,6 @@ label.btn { display: inline-block; cursor: pointer; }
   box-shadow: 0 7px 0 #6b549321, 0 12px 30px #6b549322;
 }
 .chibi-friends img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: contain; }
-.chibi-friends.chibi-phoebe {
-  width: min(74vw, calc(53dvh * 415 / 739), 290px);
-  height: auto;
-  aspect-ratio: 415 / 739;
-  background: #e9ddf8;
-}
 .chibi-bubbles { display: grid; flex: none; width: 100%; grid-template-columns: repeat(3, 1fr); justify-items: center; gap: 8px; }
 .chibi-bubble {
   position: relative;
@@ -857,7 +852,6 @@ label.btn { display: inline-block; cursor: pointer; }
 @media (orientation: landscape) and (max-height: 520px) {
   .chibi-play { flex-direction: row; }
   .chibi-friends { width: auto; height: 100%; }
-  .chibi-friends.chibi-phoebe { width: auto; height: 100%; }
   .chibi-bubbles { width: auto; }
   .chibi-bubble { width: clamp(54px, 19vmin, 96px); }
 }
@@ -867,6 +861,148 @@ label.btn { display: inline-block; cursor: pointer; }
   .chibi-popped .chibi-spark, .chibi-happy .chibi-cheer { animation-name: chibi-fade; }
 }
 @keyframes chibi-fade { 15% { opacity: 1; } 100% { opacity: 0; } }
+
+/* Phoebe's picnic */
+.game-chibibubbles:has(.phoebe-picnic) {
+  background: radial-gradient(ellipse at 50% 25%, #fff8df 12%, transparent 58%), linear-gradient(#f7e6ff, #dceaff);
+}
+.phoebe-picnic {
+  --picnic-gap: clamp(8px, 2.5dvh, 22px);
+  display: grid;
+  grid-template-rows: minmax(0, 1fr) auto;
+  gap: var(--picnic-gap);
+  flex: 1;
+  min-height: 0;
+  width: min(100%, 700px);
+  margin: 0 auto;
+  padding: clamp(8px, 2dvh, 18px) clamp(10px, 4vw, 26px) clamp(14px, 3dvh, 26px);
+}
+.phoebe-scene { position: relative; display: grid; place-items: center; min-height: 0; }
+.phoebe-photo {
+  height: 100%;
+  max-height: 465px;
+  max-width: 100%;
+  aspect-ratio: 415 / 739;
+  position: relative;
+  overflow: hidden;
+  background: #f5dfc5;
+  border: 5px solid white;
+  border-radius: clamp(18px, 5vmin, 32px);
+  box-shadow: 0 7px 0 #7557a52b, 0 12px 30px #7557a52d;
+}
+.phoebe-photo img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: center; }
+.phoebe-wish {
+  position: absolute;
+  top: 10%;
+  left: calc(50% + clamp(38px, 15vmin, 100px));
+  display: grid;
+  place-items: center;
+  width: clamp(43px, 14vmin, 76px);
+  aspect-ratio: 1;
+  background: white;
+  border-radius: 50% 50% 50% 20%;
+  box-shadow: 0 4px 0 #7655bf28;
+  font-size: clamp(24px, 8vmin, 48px);
+  transform: rotate(9deg);
+  pointer-events: none;
+}
+.phoebe-picnic:not([data-step="search"]) .phoebe-wish { opacity: 0; }
+.phoebe-sparkle { position: absolute; top: 10%; right: 12%; opacity: 0; font-size: clamp(46px, 11vmin, 78px); color: #ffcd53; text-shadow: 0 3px 0 #fff; pointer-events: none; }
+.phoebe-picnic[data-step="done"] .phoebe-sparkle { animation: chibi-spark .85s ease-out; }
+.phoebe-picnic[data-step="done"] .phoebe-photo img { animation: chibi-hop .6s ease-out; }
+.phoebe-tray {
+  display: grid;
+  border-radius: clamp(16px, 4vw, 28px);
+  padding: clamp(6px, 2vmin, 15px);
+  background-color: #fff2eb;
+  background-image: repeating-linear-gradient(90deg, #ed789832 0 19px, transparent 19px 38px),
+    repeating-linear-gradient(#ed789832 0 19px, transparent 19px 38px);
+  box-shadow: inset 0 0 0 3px #ffffffbb, 0 5px 0 #aa6d8135;
+}
+.phoebe-baskets, .phoebe-again { grid-area: 1 / 1; }
+.phoebe-baskets { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); place-items: center; gap: clamp(4px, 2vmin, 12px); }
+.phoebe-basket {
+  --basket-light: #ffd2ad;
+  --basket-dark: #db815b;
+  position: relative;
+  display: grid;
+  place-items: center;
+  width: min(100%, clamp(66px, 25vmin, 128px));
+  aspect-ratio: 1;
+  border-radius: 18px;
+}
+.phoebe-lilac { --basket-light: #dfc3ff; --basket-dark: #9c76d1; }
+.phoebe-mint { --basket-light: #b6ecd5; --basket-dark: #639c84; }
+.phoebe-lid, .phoebe-wicker { position: absolute; inset-inline: 5%; pointer-events: none; }
+.phoebe-lid {
+  z-index: 1;
+  top: 27%;
+  height: 17%;
+  background: var(--basket-light);
+  border: 2px solid var(--basket-dark);
+  border-radius: 14px;
+  transform-origin: 12% 100%;
+  transition: transform .24s ease-out;
+}
+.phoebe-lid::before {
+  content: "";
+  position: absolute;
+  bottom: 100%;
+  inset-inline: 32%;
+  height: 75%;
+  border: 4px solid var(--basket-dark);
+  border-bottom: 0;
+  border-radius: 100% 100% 0 0;
+}
+.phoebe-wicker {
+  bottom: 11%;
+  height: 48%;
+  border: 2px solid var(--basket-dark);
+  border-radius: 4px 4px 22px 22px;
+  background: repeating-linear-gradient(45deg, #fff4 0 5px, transparent 5px 12px), var(--basket-light);
+  box-shadow: 0 4px 0 #613b5330;
+}
+.phoebe-snack {
+  position: relative;
+  z-index: 2;
+  opacity: 0;
+  transform: translateY(14%);
+  font-size: clamp(26px, 10vmin, 62px);
+  line-height: 1;
+  pointer-events: none;
+}
+.phoebe-basket[data-open] .phoebe-lid { transform: translateY(-38%) rotate(-24deg); }
+.phoebe-basket[data-open] .phoebe-snack { opacity: 1; animation: phoebe-peek .28s ease-out; }
+.phoebe-target { box-shadow: inset 0 0 0 3px #fff, 0 0 20px #ffc44d; background: #fff7c0; }
+.phoebe-target .phoebe-snack { z-index: 3; }
+.phoebe-picnic[data-step="done"] .phoebe-baskets { visibility: hidden; }
+.phoebe-again {
+  place-self: center;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  min-height: 54px;
+  padding: 6px 22px;
+  border-radius: 999px;
+  background: #7753ae;
+  color: #fff;
+  box-shadow: 0 5px 0 #56348d;
+  font-size: clamp(18px, 5vmin, 26px);
+}
+.phoebe-again[hidden] { display: none; }
+.phoebe-again span { font-size: 1.5em; }
+.phoebe-basket:focus-visible, .phoebe-photo:focus-visible, .phoebe-again:focus-visible { outline: 3px solid #56348d; outline-offset: 3px; }
+@keyframes phoebe-peek { from { opacity: 0; transform: translateY(40%) scale(.6); } }
+@media (orientation: landscape) and (max-height: 520px) {
+  .phoebe-picnic { grid-template: minmax(0, 1fr) / minmax(0, 1fr) minmax(0, 1.2fr); align-items: center; }
+  .phoebe-scene { height: 100%; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .phoebe-lid { transition: none; }
+  .phoebe-basket[data-open] .phoebe-snack, .phoebe-picnic[data-step="done"] .phoebe-photo img { animation: none; }
+  .phoebe-picnic[data-step="done"] .phoebe-sparkle { animation-name: chibi-fade; }
+}
 /* fixes: toothbrush follows the finger; Christmas star stays inside the scene */
 .th-brush { margin: 0; }
 .xm-tree { margin-top: clamp(30px, 7vh, 56px); }

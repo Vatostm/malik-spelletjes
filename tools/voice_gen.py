@@ -25,6 +25,8 @@ for L, items in phrases.items():
             if it['key'] in redo.get(L, []): jobs.append((L, it, fn))
         elif not os.path.exists(fn):
             jobs.append((L, it, fn))
+only = [x for x in os.environ.get('LANGS', '').split(',') if x]
+if only: jobs = [j for j in jobs if j[0] in only]
 jobs.sort(key=lambda j: (j[1].get('prio', 0), ['nl', 'pl', 'en'].index(j[0])))
 jobs = jobs[wi::nw]
 print(f"worker {wi}: {len(jobs)} clips", flush=True)

@@ -1,6 +1,6 @@
 /* Offline support: everything is cached so the games work without internet.
    Bump VERSION after changing files so phones pick up the update. */
-const VERSION = 'malik-v8';
+const VERSION = 'malik-v9';
 const ASSETS = [
   './', 'index.html', 'manifest.webmanifest', 'css/style.css',
   'js/kid.js', 'js/i18n.js', 'js/voicekey.js', 'js/art2.js', 'js/season.js', 'voice/manifest.json', 'js/vehicles.js', 'js/audio.js', 'js/app.js', 'js/music.js',

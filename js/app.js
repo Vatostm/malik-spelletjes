@@ -644,7 +644,7 @@ const App = (() => {
   }
 
   /* ---------------- start screen (unlocks audio on iOS/Android) ---------------- */
-  function showStart() {
+  function showStart(directGame) {
     const d = Store.d;
     const ov = h('div', 'start', `
       <div class="start-art">${Art.svg('bus', null, { cls: 'anim' })}</div>
@@ -670,12 +670,14 @@ const App = (() => {
       Speech.unlock();
       Sound.vehicle('bus');
       Music.play(Music.home());
+      if (directGame) d.tab = directGame.cat;
       d.setup = true; Store.save();
       beginRound();
       Speech.say(P.hello[curLang], curLang);
       renderHome();
       ov.classList.add('out');
       setTimeout(() => ov.remove(), 400);
+      if (directGame) openGame(directGame);
     });
   }
 
@@ -684,7 +686,8 @@ const App = (() => {
     homeEl = h('div', 'screen home');
     root.appendChild(homeEl);
     renderHome();
-    showStart();
+    const entry = new URLSearchParams(location.search).get('spel');
+    showStart(entry ? games.find(g => g.localEntry === entry) : null);
     window.addEventListener('popstate', () => { if (current) closeGame(true); });
     // keep audio alive when the app comes back to the foreground
     document.addEventListener('visibilitychange', () => {
