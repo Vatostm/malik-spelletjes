@@ -406,7 +406,8 @@ Object.assign(GAME_TITLES, {
 });
 Object.assign(CATEGORIES, {
   home:  { nl: 'Thuis', pl: 'Dom', en: 'Home' },
-  party: { nl: 'Feest', pl: 'Święta', en: 'Party' }
+  party: { nl: 'Feest', pl: 'Święta', en: 'Party' },
+  phoebe: { nl: 'Phoebe', pl: 'Phoebe', en: 'Phoebe' }
 });
 
 /* =========================================================

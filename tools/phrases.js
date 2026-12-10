@@ -9,6 +9,24 @@ function load(kidId) {
   return ctx;
 }
 const KIDS = load('malik').KIDS;
+// Phoebe world: each Phoebe game keeps all its words in Phoebe.text('<id>', {nl,pl,en}) — load those files with stubs to collect them
+function phoebeText() {
+  const ctx = load('malik');
+  const noop = new Proxy(function () {}, { get: () => noop, apply: () => noop });
+  Object.assign(ctx, { GAME_TITLES: {}, App: { register() {} }, Store: { d: {}, save() {}, game: () => ({}) }, Sound: noop, Speech: noop, Music: noop, Art: noop, Art2: noop,
+    document: noop, location: { hostname: '', protocol: 'https:' }, matchMedia: () => ({ matches: false }), Image: function () {} });
+  vm.runInContext(fs.readFileSync(path.join(__dirname, '../js/phoebe.js'), 'utf8') + ';globalThis.Phoebe = Phoebe;', ctx);
+  const dir = path.join(__dirname, '../js/games');
+  for (const f of fs.readdirSync(dir).filter(f => f.startsWith('phoebe') || f === 'chibibubbles.js')) {
+    try { vm.runInContext(fs.readFileSync(path.join(dir, f), 'utf8'), ctx, { filename: f }); }
+    catch (e) { console.error('phoebe text: could not load', f, e.message); process.exitCode = 1; }
+  }
+  return ctx.Phoebe.TEXT;
+}
+const PHOEBE_TEXT = phoebeText();
+// how the voice recorder should say Phoebe (spelling only used for the recordings; the key stays "phoebe")
+const PHOEBE_SAY = { nl: 'Fiebie', pl: 'Fibi', en: 'Feebee' };
+const flat = v => (Array.isArray(v) ? v.flatMap(flat) : v && typeof v === 'object' ? Object.values(v).flatMap(flat) : typeof v === 'string' && v.trim() ? [v] : []);
 const out = {};
 for (const kidId of Object.keys(KIDS)) {
 const { LANGS, VEHICLES, ALL_VEHICLES, ANIMALS, ALL_ANIMALS, NOUNS, COLORS, SIZES, NUMBERS, PARTS, PLACES, FOODS, SHAPES, P, W, cap, TOYS, TOY_PLACES, CLOTHES, WEATHERS, FRUITS, BODY } = load(kidId);
@@ -60,6 +78,8 @@ for (const L of LANGS) {
      en: ['Where is the tomato?', 'You found it! Give the tomato!', 'Yum, thank you!'] })[L].forEach(t => add(t));
   for (const f of Object.keys(FRUITS)) add(P.pompomWants[L](f), P.keepLooking[L](f), P.putBlender[L](f), cap(FRUITS[f].the[L]) + '!', P.thatIs[L](FRUITS[f].the[L]));
   for (const b of Object.keys(BODY)) add(BODY[b].q[L], BODY[b].is[L], cap(BODY[b].the[L]) + '!', BODY[b].fact[L]);
+  // Phoebe world (all spoken + shown lines of the Phoebe games)
+  for (const T of Object.values(PHOEBE_TEXT)) if (T[L]) add(...flat(T[L]));
   // unlock names ("De gouden tractor!")
   for (const [id, sp] of [['tractor', 'gold'], ['plane', 'gold']]) add(cap(W.adj(id, L, { nl: 'gouden', pl: ['złoty', 'złota'], en: 'golden' })) + '!');
   for (const [id, sp] of [['bus', 'pink'], ['car', 'purple'], ['truck', 'black'], ['cow', 'pink'], ['helicopter', 'green'], ['excavator', 'red']]) add(cap(W.adj(id, L, COLORS[sp].adj)) + '!');
@@ -76,7 +96,7 @@ for (const L of LANGS) {
   const prev = out[L] || [];
   const have = new Set(prev.map(x => x.key));
   const kid = KIDS[kidId];
-  const sayText = t => (kid.sayAs && kid.sayAs[L] ? t.split(kid.call).join(kid.sayAs[L]) : t);
+  const sayText = t => (kid.sayAs && kid.sayAs[L] ? t.split(kid.call).join(kid.sayAs[L]) : t).split('Phoebe').join(PHOEBE_SAY[L]);
   out[L] = prev.concat([...byKey.entries()].filter(([k]) => !have.has(k)).map(([key, v]) => ({ key, text: sayText(v.text), prio: v.prio })));
 }
 }

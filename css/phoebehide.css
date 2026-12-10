@@ -1,0 +1,74 @@
+/* =========================================================
+   Peekaboo Phoebe (phoebehide) — hide-and-seek
+   ========================================================= */
+.game-phoebehide .prompt { color: #3d2a66; }
+
+/* tile icon: Phoebe peeking over a bush */
+.phoebehide-icon { position: relative; width: 100%; height: 100%; align-self: stretch; overflow: hidden; border-radius: 14px; }
+.phoebehide-icon .phoebe-icon { position: absolute; inset: 0; transform: translateY(24%) scale(1.1); border-radius: 0; }
+.phoebehide-icon svg { position: absolute; left: -6%; width: 112%; bottom: -14%; height: 78%; }
+
+/* scene: soft sky (from phoebe.css), a grass hill and a sun */
+.game-phoebehide .phoebehide-scene { position: absolute; inset: 0; overflow: hidden; transition: opacity .35s ease; }
+.game-phoebehide .phoebehide-scene.phoebehide-hidden { opacity: 0; }
+.game-phoebehide .phoebehide-scene::before {
+  content: ''; position: absolute; left: -15%; right: -15%; bottom: 0; height: 32%;
+  background: linear-gradient(#9fe0a5, #74c97d); border-radius: 50% 50% 0 0 / 28% 28% 0 0;
+}
+.game-phoebehide .phoebehide-scene::after {
+  content: ''; position: absolute; top: 3vmin; right: 4vmin; width: 12vmin; height: 12vmin; border-radius: 50%;
+  background: radial-gradient(circle at 40% 40%, #fff6b0, #ffd84d 70%); box-shadow: 0 0 0 2vmin rgba(255, 216, 77, .25);
+}
+.game-phoebehide .phoebehide-wrap { position: absolute; inset: 2vmin 3vmin 3vmin; display: flex; align-items: center; justify-content: center; z-index: 1; }
+.game-phoebehide .phoebehide-spots { display: flex; flex-wrap: wrap; justify-content: center; align-content: center; gap: var(--g, 12px); width: 100%; }
+
+/* one hiding spot: a square button; Phoebe / the little animal live in .phoebehide-back, behind the cover */
+.game-phoebehide .phoebehide-spot {
+  position: relative; flex: none; width: var(--s, 40vmin); height: var(--s, 40vmin); padding: 0;
+  isolation: isolate; touch-action: none; -webkit-tap-highlight-color: transparent; user-select: none;
+  transition: opacity .4s;
+}
+.game-phoebehide .phoebehide-spot::after {
+  content: ''; position: absolute; left: 4%; right: 4%; bottom: -3%; height: 9%; z-index: 0; border-radius: 50%;
+  background: radial-gradient(closest-side, rgba(30, 90, 40, .35), rgba(30, 90, 40, 0));
+}
+.game-phoebehide .phoebehide-back { position: absolute; left: 0; right: 0; bottom: 0; height: 220%; overflow: hidden; pointer-events: none; z-index: 1; }
+
+.game-phoebehide .phoebehide-who {
+  position: absolute; left: 15%; width: 70%; aspect-ratio: 1; bottom: 0;
+  transform: translateY(var(--hide, 40%)); transform-origin: 50% 97%;
+  transition: transform .5s cubic-bezier(.34, 1.56, .64, 1);
+}
+.game-phoebehide .phoebehide-pic { display: block; width: 100%; height: 100%; object-fit: contain; pointer-events: none; -webkit-user-drag: none; transform-origin: 50% 97%; }
+.game-phoebehide .phoebehide-found .phoebehide-who { transform: translateY(0) scale(1.55); }
+
+.game-phoebehide .phoebehide-pet {
+  position: absolute; left: 25%; width: 50%; aspect-ratio: 1; bottom: 0;
+  transform: translateY(var(--hide, 60%)); transition: transform .35s cubic-bezier(.34, 1.56, .64, 1);
+}
+.game-phoebehide .phoebehide-pet svg { display: block; width: 100%; height: 100%; overflow: visible; }
+.game-phoebehide .phoebehide-pop .phoebehide-pet { transform: translateY(var(--show, 0%)); }
+
+.game-phoebehide .phoebehide-cover { position: absolute; inset: 0; z-index: 2; transform-origin: 50% 100%; transition: transform .5s ease-in, opacity .45s ease-in; pointer-events: none; }
+.game-phoebehide .phoebehide-cover svg { display: block; width: 100%; height: 100%; }
+.game-phoebehide .phoebehide-wobble .phoebehide-cover { animation: phoebehide-wobble .5s ease-in-out; }
+.game-phoebehide .phoebehide-hint .phoebehide-cover { animation: phoebehide-breathe 1s ease-in-out infinite; filter: drop-shadow(0 0 1.6vmin #ffd60a) drop-shadow(0 0 .6vmin #ffd60a); }
+.game-phoebehide .phoebehide-found .phoebehide-cover {
+  animation: none; filter: none; opacity: 0;
+  transform: translateX(calc(var(--dir, 1) * 80%)) rotate(calc(var(--dir, 1) * 24deg));
+}
+.game-phoebehide .phoebehide-rest { opacity: .55; }
+
+/* Phoebe's little moves */
+.game-phoebehide .phoebehide-bob { animation: phoebehide-bob 1.8s ease-in-out infinite; }
+.game-phoebehide .phoebehide-hop { animation: phoebe-hop .55s ease-in-out 2; }
+.game-phoebehide .phoebehide-squish { animation: phoebe-squish .45s ease-in-out; }
+
+@keyframes phoebehide-wobble { 0%, 100% { transform: rotate(0); } 20% { transform: rotate(-5deg); } 40% { transform: rotate(4deg); } 60% { transform: rotate(-3deg); } 80% { transform: rotate(2deg); } }
+@keyframes phoebehide-breathe { 0%, 100% { transform: scale(1); } 50% { transform: scale(1.06); } }
+@keyframes phoebehide-bob { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-4%); } }
+
+@media (prefers-reduced-motion: reduce) {
+  .game-phoebehide .phoebehide-bob, .game-phoebehide .phoebehide-hint .phoebehide-cover, .game-phoebehide .phoebehide-wobble .phoebehide-cover { animation: none; }
+  .game-phoebehide .phoebehide-who, .game-phoebehide .phoebehide-pet, .game-phoebehide .phoebehide-cover, .game-phoebehide .phoebehide-scene { transition-duration: .15s; }
+}

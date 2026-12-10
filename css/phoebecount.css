@@ -1,0 +1,86 @@
+/* =========================================================
+   Phoebe — Counting tomatoes (phoebecount)
+   Everything is scoped to .game-phoebecount, or uses the phoebecount- prefix
+   for things that live outside the game screen (tile icon, drag ghost, flying tomatoes, hearts).
+   ========================================================= */
+
+/* ---- outside the game screen ---- */
+svg.phoebecount-tom { display: block; width: 100%; height: 100%; overflow: visible; }
+.phoebecount-icon { position: relative; width: 100%; height: 100%; }
+.phoebecount-icon svg.phoebecount-tom { position: absolute; right: 2%; bottom: 2%; width: 46%; height: 46%; filter: drop-shadow(0 3px 0 rgba(0, 0, 0, .15)); }
+/* the drag ghost copies the button's inside into a white .card: make it just a floating tomato */
+.drag-ghost.card:has(> svg.phoebecount-tom) { background: transparent; box-shadow: none; padding: 4%; border-radius: 0; }
+.drag-ghost.card:has(> svg.phoebecount-tom) svg { filter: drop-shadow(0 12px 10px rgba(0, 0, 0, .25)); }
+.phoebecount-fly { position: fixed; z-index: 55; pointer-events: none; margin: 0; }
+.phoebecount-heart { position: fixed; z-index: 56; pointer-events: none; width: 9vmin; height: 9vmin; min-width: 34px; min-height: 34px;
+  animation: phoebe-float-up 1.6s ease-out both; }
+.phoebecount-heart svg { width: 100%; height: 100%; display: block; }
+
+/* ---- game screen ---- */
+.game-phoebecount .prompt { color: #9c2f2a; }
+.game-phoebecount .pc-scene { flex: 1; min-height: 0; display: flex; flex-direction: column; position: relative;
+  touch-action: none; user-select: none; -webkit-user-select: none; -webkit-touch-callout: none; }
+
+/* Phoebe + her plate */
+.game-phoebecount .pc-table { --pw: min(76vw, 36vh, 360px); flex: none; display: flex; flex-direction: column; align-items: center;
+  padding-top: calc(var(--pw) * .07); }
+.game-phoebecount .pc-phoebe { position: relative; width: var(--pw); aspect-ratio: 10 / 7; padding: 0; margin: 0; border: 0; background: none;
+  cursor: pointer; -webkit-tap-highlight-color: transparent; z-index: 1; }
+/* the 500x500 picture: she sits in its lower part, so the top 30% sticks out above the (cropped) box */
+.game-phoebecount .pc-phoebe img { position: absolute; left: 0; bottom: 0; width: 100%; height: auto; aspect-ratio: 1; object-fit: contain;
+  pointer-events: none; -webkit-user-drag: none; transform-origin: 50% 96%; }
+.game-phoebecount .pc-phoebe.pc-squish img { animation: phoebe-squish .5s ease-in-out; }
+.game-phoebecount .pc-phoebe.pc-hop img { animation: phoebe-hop .55s ease-in-out 2; }
+.game-phoebecount .pc-phoebe.pc-chew img { animation: phoebe-squish .42s ease-in-out infinite; }
+
+/* "how many" bubble next to her head: big digit + little tomato */
+.game-phoebecount .pc-bubble { position: absolute; right: -3%; top: 2%; display: flex; align-items: center; gap: 4%;
+  width: calc(var(--pw) * .34); height: calc(var(--pw) * .2); padding: 0 3%; border-radius: calc(var(--pw) * .1);
+  background: #fff; box-shadow: 0 4px 0 rgba(0, 0, 0, .08), 0 0 0 3px #ffd3e4; pointer-events: none; justify-content: center; }
+.game-phoebecount .pc-bubble::after { content: ''; position: absolute; left: 14%; bottom: -12%; width: 16%; aspect-ratio: 1; background: #fff;
+  transform: rotate(45deg); box-shadow: 3px 3px 0 0 #ffd3e4; z-index: -1; }
+.game-phoebecount .pc-bubble b { font-weight: 900; font-size: calc(var(--pw) * .15); line-height: 1; color: #e8432f; }
+.game-phoebecount .pc-bubble svg.phoebecount-tom { width: calc(var(--pw) * .13); height: calc(var(--pw) * .13); flex: none; }
+
+/* the plate in front of her, with one dashed outline per tomato she wants */
+.game-phoebecount .pc-plate { --slot: min(14vmin, 17vw, 84px); position: relative; z-index: 2; display: flex; justify-content: center; align-items: center;
+  gap: calc(var(--slot) * .12); margin-top: calc(var(--pw) * -.17); min-width: calc(var(--pw) * .85);
+  padding: calc(var(--slot) * .24) calc(var(--slot) * .45); border-radius: 50%; background: #fff;
+  box-shadow: inset 0 0 0 calc(var(--slot) * .12) #ffd6e6, inset 0 0 0 calc(var(--slot) * .16) #fff4f8, 0 6px 0 rgba(0, 0, 0, .07), 0 10px 18px rgba(140, 40, 80, .14);
+  transition: box-shadow .2s, transform .2s; }
+.game-phoebecount .pc-plate[data-n="1"], .game-phoebecount .pc-plate[data-n="2"], .game-phoebecount .pc-plate[data-n="3"] { --slot: min(19vmin, 22vw, 104px); }
+.game-phoebecount .pc-plate.over { transform: scale(1.05);
+  box-shadow: inset 0 0 0 calc(var(--slot) * .12) #ffd60a, inset 0 0 0 calc(var(--slot) * .16) #fff8d0, 0 0 0 6px rgba(255, 214, 10, .45), 0 10px 18px rgba(140, 40, 80, .14); }
+.game-phoebecount .pc-slot { position: relative; width: var(--slot); aspect-ratio: 1; flex: none; }
+.game-phoebecount .pc-slot svg { display: block; width: 100%; height: 100%; }
+.game-phoebecount .pc-slot.pc-next svg.phoebecount-slotsvg { animation: pc-glow 1.3s ease-in-out infinite; }
+.game-phoebecount .pc-slot.pc-plop { animation: bounce .45s; }
+.game-phoebecount .pc-num { position: absolute; right: -8%; bottom: -6%; width: 44%; height: 44%; border-radius: 50%; display: grid; place-items: center;
+  background: #fff; color: #e8432f; font-weight: 900; font-size: calc(var(--slot) * .3); line-height: 1; box-shadow: 0 0 0 2px #ffb3a8; }
+@keyframes pc-glow { 0%, 100% { filter: none; transform: scale(1); } 50% { filter: drop-shadow(0 0 6px #ffcc00) drop-shadow(0 0 3px #ffcc00); transform: scale(1.06); } }
+
+/* the picnic blanket with the tomatoes */
+.game-phoebecount .pc-tray { flex: 1; min-height: 0; display: grid; gap: 10px; place-items: center; margin: 8px 12px 14px; padding: 12px;
+  border-radius: 26px; background-color: #fffaf3;
+  background-image: linear-gradient(90deg, rgba(255, 96, 120, .28) 50%, transparent 50%), linear-gradient(rgba(255, 96, 120, .28) 50%, transparent 50%);
+  background-size: 44px 44px; box-shadow: inset 0 0 0 5px rgba(255, 255, 255, .75), 0 6px 0 rgba(0, 0, 0, .06); }
+.game-phoebecount .pc-tom { width: 100%; height: 100%; max-width: 30vmin; max-height: 30vmin; min-width: 0; min-height: 0; padding: 4%; margin: 0;
+  border: 0; background: none; display: flex; align-items: center; justify-content: center; cursor: grab;
+  -webkit-tap-highlight-color: transparent; touch-action: none; transition: transform .12s, opacity .2s; }
+.game-phoebecount .pc-tom svg { pointer-events: none; filter: drop-shadow(0 6px 0 rgba(0, 0, 0, .12)); }
+.game-phoebecount .pc-tom:active { transform: scale(.94); }
+.game-phoebecount .pc-tom.ghosted { opacity: .25; }
+.game-phoebecount .pc-tom.pc-used { visibility: hidden; pointer-events: none; }
+.game-phoebecount .pc-tom.pc-wobble { animation: wiggle .45s; }
+.game-phoebecount .pc-tom.pc-hint svg { animation: breathe .9s ease-in-out infinite; filter: drop-shadow(0 0 10px #ffd60a) drop-shadow(0 0 4px #ffd60a); }
+
+/* landscape (phone sideways, desktop): Phoebe + plate on the left, tomatoes on the right */
+@media (min-aspect-ratio: 5/4) {
+  .game-phoebecount .pc-scene { flex-direction: row; align-items: stretch; }
+  .game-phoebecount .pc-table { --pw: min(40vw, 62vh, 460px); justify-content: center; padding: calc(var(--pw) * .06) 2vw 0; }
+  .game-phoebecount .pc-tray { margin: 8px 14px 14px 4px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .game-phoebecount .pc-phoebe img, .game-phoebecount .pc-slot svg, .game-phoebecount .pc-slot, .game-phoebecount .pc-tom.pc-hint svg { animation: none !important; }
+}

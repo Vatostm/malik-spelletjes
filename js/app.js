@@ -29,7 +29,7 @@ Speech.rate = Store.d.rate;
 Sound.enabled = Store.d.sfx;
 
 const PTS_PER_LEVEL = 5;
-const APP_VERSION = 'v16';
+const APP_VERSION = 'v17';
 
 /* ---------------- rewards: new things unlock as he earns stars ---------------- */
 const Rewards = (() => {
@@ -385,19 +385,24 @@ const App = (() => {
     farm: 'farm', moo: 'farm', feed: 'farm', apuzzle: 'farm', ashadows: 'farm',
     fruit: 'learn', body: 'learn', colors: 'learn', count: 'learn', size: 'learn', shapes: 'learn', music: 'learn',
     teeth: 'home', hands: 'home', tidy: 'home', dress: 'home',
-    xmas: 'party', sint: 'party', easter: 'party', lantern: 'party'
+    xmas: 'party', sint: 'party', easter: 'party', lantern: 'party',
+    chibibubbles: 'phoebe', phoebetap: 'phoebe', phoebedress: 'phoebe', phoebehide: 'phoebe', phoebecount: 'phoebe',
+    phoebepuzzle: 'phoebe', phoebememory: 'phoebe', phoebecatch: 'phoebe', phoebephone: 'phoebe', phoebebath: 'phoebe', phoebeparty: 'phoebe', phoebehome: 'phoebe'
   };
   const CAT_ICON = {
     vehicles: () => Art.svg('car'),
     farm: () => Art.svg('cow'),
     learn: () => Art.shape('star'),
     home: () => Art2.pompom(),
-    party: () => Art2.item('present', '#ff4d6d')
+    party: () => Art2.item('present', '#ff4d6d'),
+    phoebe: () => Phoebe.icon('plain', 'phoebe-cat-icon')
   };
   const ORDER = ['explore', 'find', 'sounds', 'garage', 'traffic', 'drive', 'puzzle', 'shadows', 'places', 'wash',
-    'farm', 'moo', 'feed', 'apuzzle', 'ashadows', 'fruit', 'body', 'colors', 'count', 'size', 'shapes', 'music', 'chibibubbles',
+    'farm', 'moo', 'feed', 'apuzzle', 'ashadows', 'fruit', 'body', 'colors', 'count', 'size', 'shapes', 'music',
+    'phoebetap', 'phoebehome', 'chibibubbles', 'phoebehide', 'phoebedress', 'phoebecount', 'phoebepuzzle', 'phoebememory',
+    'phoebecatch', 'phoebephone', 'phoebebath', 'phoebeparty',
     'teeth', 'hands', 'tidy', 'dress', 'xmas', 'sint', 'easter', 'lantern'];
-  function register(g) { g.cat = g.cat || CAT_OF[g.id] || 'learn'; games.push(g); }
+  function register(g) { g.cat = CAT_OF[g.id] || g.cat || 'learn'; games.push(g); }
 
   function renderHome() {
     const L = uiLang();
@@ -418,6 +423,7 @@ const App = (() => {
     const tiles = homeEl.querySelector('.tiles');
     const tab = Store.d.tab || 'vehicles';
     homeEl.dataset.tab = tab;
+    if (tab === 'phoebe') Phoebe.preload();
     homeEl.querySelectorAll('.cat').forEach(b => b.addEventListener('click', () => {
       Sound.init(); Sound.pop(2);
       Store.d.tab = b.dataset.cat; Store.save();

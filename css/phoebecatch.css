@@ -1,0 +1,142 @@
+/* Catch tomatoes (phoebecatch) — Phoebe with a basket on her head, tomatoes falling from the sky.
+   Everything moving is placed with transforms by js/games/phoebecatch.js (sizes come in as CSS variables:
+   --pcat-gw Phoebe width, --pcat-s falling thing size, --pcat-bw basket width, --pcat-grass grass height). */
+.game-phoebecatch .prompt { color: #17716a; }
+
+.game-phoebecatch .pcat-wrap {
+  --pcat-gw: 120px; --pcat-s: 56px; --pcat-bw: 100px; --pcat-grass: 40px;
+  flex: 1; min-height: 0; position: relative; overflow: hidden; margin: 2px 8px 10px; border-radius: 24px;
+  background: linear-gradient(#a9e2ff, #d8f2ff 55%, #f2fbff);
+  box-shadow: inset 0 0 0 4px rgba(255, 255, 255, .75), 0 6px 0 rgba(46, 196, 182, .25);
+  touch-action: none; user-select: none; -webkit-user-select: none; -webkit-tap-highlight-color: transparent; cursor: pointer;
+}
+
+/* sky: sun + two drifting clouds */
+.game-phoebecatch .pcat-sky { position: absolute; inset: 0; pointer-events: none; }
+.game-phoebecatch .pcat-sun {
+  position: absolute; right: 5%; top: 7%; width: clamp(44px, 13vmin, 110px); aspect-ratio: 1; border-radius: 50%;
+  background: radial-gradient(circle, #fff7b0 0 35%, #ffd23f 60%, #ffb703 100%);
+  box-shadow: 0 0 0 10px rgba(255, 214, 10, .22), 0 0 0 22px rgba(255, 214, 10, .1);
+  animation: pcat-sun 3.2s ease-in-out infinite;
+}
+@keyframes pcat-sun { 0%, 100% { transform: scale(1); } 50% { transform: scale(1.07); } }
+.game-phoebecatch .pcat-cloud {
+  position: absolute; width: clamp(70px, 20vmin, 160px); height: clamp(24px, 6.5vmin, 52px); border-radius: 999px; background: #fff; opacity: .9;
+  animation: pcat-drift 26s linear infinite;
+}
+.game-phoebecatch .pcat-cloud::before, .game-phoebecatch .pcat-cloud::after { content: ''; position: absolute; background: #fff; border-radius: 50%; }
+.game-phoebecatch .pcat-cloud::before { width: 46%; aspect-ratio: 1; left: 14%; bottom: 30%; }
+.game-phoebecatch .pcat-cloud::after { width: 34%; aspect-ratio: 1; left: 50%; bottom: 25%; }
+.game-phoebecatch .pcat-c1 { top: 16%; left: -25%; }
+.game-phoebecatch .pcat-c2 { top: 34%; left: -25%; animation-duration: 38s; animation-delay: -19s; transform: scale(.75); opacity: .75; }
+@keyframes pcat-drift { from { translate: 0 0; } to { translate: 160vw 0; } }
+
+/* grass with a few flowers */
+.game-phoebecatch .pcat-grass {
+  position: absolute; left: 0; right: 0; bottom: 0; height: var(--pcat-grass); pointer-events: none;
+  background: linear-gradient(#8be06a, #55c24a);
+  border-top: 4px solid #a6ef85;
+  display: flex; justify-content: space-around; align-items: flex-end;
+  font-size: calc(var(--pcat-grass) * .5); line-height: 1; padding-bottom: 6%;
+}
+.game-phoebecatch .pcat-grass span:nth-child(2n) { margin-bottom: 18%; }
+
+/* shadows under the falling things show where they will land */
+.game-phoebecatch .pcat-shadows { position: absolute; inset: 0; pointer-events: none; z-index: 1; }
+.game-phoebecatch .pcat-shadow {
+  position: absolute; left: 0; bottom: calc(var(--pcat-grass) * .22); width: var(--pcat-s); height: calc(var(--pcat-s) * .24);
+  border-radius: 50%; background: rgba(26, 90, 30, .3); will-change: transform; transform: translate3d(-200px, 0, 0);
+}
+
+/* Phoebe: the box only covers the part of the 500x500 picture where she is (x 14–86 %, y 20–100 %) */
+.game-phoebecatch .pcat-girl {
+  position: absolute; left: 0; bottom: calc(var(--pcat-grass) * .3); z-index: 2;
+  width: var(--pcat-gw); aspect-ratio: 72 / 80; transform-origin: 50% 100%; will-change: transform; pointer-events: none;
+}
+.game-phoebecatch .pcat-body { position: absolute; inset: 0; transform-origin: 50% 100%; transition: translate .3s ease, scale .3s ease; }
+.game-phoebecatch .pcat-img {
+  position: absolute; left: -19.44%; top: -25%; width: 138.89%; height: auto; aspect-ratio: 1;
+  object-fit: contain; pointer-events: none; -webkit-user-drag: none;
+  filter: drop-shadow(0 6px 6px rgba(40, 90, 60, .22));
+}
+/* the picnic basket balanced on her head (--pcat-head = top of her head / hat in the box) */
+.game-phoebecatch .pcat-basket {
+  position: absolute; left: 8%; width: 84%; aspect-ratio: 100 / 80;
+  bottom: calc(100% - var(--pcat-head, 21%) - 4%);
+}
+.game-phoebecatch .pcat-bk { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; }
+.game-phoebecatch .pcat-pile { position: absolute; inset: 0; }
+.game-phoebecatch .pcat-piece {
+  position: absolute; width: 24%; aspect-ratio: 1; margin-left: -12%;
+  display: flex; align-items: center; justify-content: center;
+  font-size: calc(var(--pcat-bw) * .22); line-height: 1;
+}
+.game-phoebecatch .pcat-wait { opacity: 0; }
+.game-phoebecatch .pcat-plop { animation: pcat-plop .35s cubic-bezier(.3, 1.6, .5, 1); }
+@keyframes pcat-plop { from { transform: translateY(-40%) scale(.5); } to { transform: none; } }
+
+.game-phoebecatch .pcat-squish { animation: phoebe-squish .32s ease-out; }
+.game-phoebecatch .pcat-hop { animation: phoebe-hop .45s ease-in-out 2; }
+.game-phoebecatch .pcat-chew { animation: pcat-chew .22s ease-in-out; }
+@keyframes pcat-chew { 0%, 100% { transform: scale(1, 1); } 50% { transform: scale(1.05, .95); } }
+.game-phoebecatch .pcat-sit .pcat-body { translate: 0 5%; scale: 1.05 .93; }
+
+/* "move me with your finger" hand under Phoebe */
+.game-phoebecatch .pcat-hand {
+  position: absolute; left: 50%; bottom: -8%; z-index: 4; font-size: calc(var(--pcat-gw) * .34); line-height: 1;
+  opacity: 0; transform: translateX(-50%); transition: opacity .3s; filter: drop-shadow(0 3px 2px rgba(0, 0, 0, .25));
+}
+.game-phoebecatch .pcat-hand.on { opacity: 1; animation: pcat-swipe 1.2s ease-in-out infinite; }
+@keyframes pcat-swipe { 0%, 100% { transform: translateX(-120%) rotate(-12deg); } 50% { transform: translateX(20%) rotate(12deg); } }
+
+/* falling tomatoes / strawberries */
+.game-phoebecatch .pcat-items { position: absolute; inset: 0; z-index: 3; pointer-events: none; }
+.game-phoebecatch .pcat-item {
+  position: absolute; left: 0; top: 0; width: var(--pcat-s); height: var(--pcat-s);
+  display: flex; align-items: center; justify-content: center;
+  font-size: calc(var(--pcat-s) * .86); line-height: 1; will-change: transform; transform: translate3d(-200px, -200px, 0);
+  filter: drop-shadow(0 4px 3px rgba(0, 0, 0, .18));
+}
+.game-phoebecatch .pcat-gold { filter: sepia(1) saturate(5) hue-rotate(-8deg) brightness(1.18) drop-shadow(0 0 8px #ffd60a); }
+.game-phoebecatch .pcat-glint {
+  position: absolute; right: -12%; top: -14%; font-size: .5em; font-style: normal;
+  animation: pcat-glint .8s ease-in-out infinite alternate;
+}
+@keyframes pcat-glint { from { transform: scale(.6) rotate(0deg); opacity: .6; } to { transform: scale(1.15) rotate(30deg); opacity: 1; } }
+
+/* tomatoes flying to her mouth, little hearts and sparkles */
+.game-phoebecatch .pcat-fly {
+  position: absolute; left: 0; top: 0; z-index: 5; pointer-events: none;
+  display: flex; align-items: center; justify-content: center; line-height: 1;
+}
+.game-phoebecatch .pcat-float {
+  position: absolute; z-index: 6; pointer-events: none; line-height: 1;
+  font-size: clamp(24px, 7vmin, 48px); transform: translate(-50%, -50%);
+  animation: phoebe-float-up 1.2s ease-out both;
+}
+
+/* tomato counter 🍅 x/N */
+.game-phoebecatch .pcat-count {
+  position: absolute; left: 50%; top: 8px; z-index: 7; transform: translateX(-50%);
+  display: flex; align-items: center; gap: .15em; padding: .1em .55em; border-radius: 999px;
+  background: rgba(255, 255, 255, .9); box-shadow: 0 4px 0 rgba(46, 196, 182, .35);
+  font-size: clamp(24px, 7vmin, 48px); font-weight: 900; line-height: 1.1; color: #c2185b;
+  font-variant-numeric: tabular-nums; pointer-events: none; white-space: nowrap;
+}
+.game-phoebecatch .pcat-count i { font-style: normal; opacity: .45; }
+.game-phoebecatch .pcat-bump { animation: pcat-bump .3s ease-out; }
+@keyframes pcat-bump { 0%, 100% { transform: translateX(-50%) scale(1); } 40% { transform: translateX(-50%) scale(1.2); } }
+
+/* menu tile: Phoebe with a tomato falling towards her */
+.phoebecatch-icon { position: relative; width: 100%; height: 100%; container-type: size; }
+.phoebecatch-icon-tom {
+  position: absolute; left: 6%; top: 2%; font-size: 32px; font-size: 34cqmin; line-height: 1;
+  filter: drop-shadow(0 3px 0 rgba(0, 0, 0, .15)); animation: phoebecatch-drop 2.4s ease-in-out infinite;
+}
+@keyframes phoebecatch-drop { 0%, 100% { transform: translateY(0) rotate(-10deg); } 50% { transform: translateY(14%) rotate(10deg); } }
+
+@media (prefers-reduced-motion: reduce) {
+  .game-phoebecatch .pcat-sun, .game-phoebecatch .pcat-cloud, .game-phoebecatch .pcat-glint,
+  .game-phoebecatch .pcat-plop, .game-phoebecatch .pcat-chew, .game-phoebecatch .pcat-bump, .phoebecatch-icon-tom { animation: none !important; }
+  .game-phoebecatch .pcat-body { transition: none; }
+}

@@ -33,6 +33,7 @@ const Music = (() => {
     const season = Season.current();
     const SPECIAL = { music: null, chibibubbles: null, garage: 'sneaky', easter: 'sneaky', teeth: 'polka', hands: 'polka', drive: 'carefree', xmas: 'jinglebells', sint: 'jinglebells', lantern: 'wallpaper' };
     if (g.id in SPECIAL) return SPECIAL[g.id];
+    if (g.cat === 'phoebe') return null; // Phoebe's own voice is the music here
     return ({ vehicles: 'monkeys', farm: 'duck', learn: 'merrygo', home: 'wallpaper', party: season === 'xmas' ? 'jinglebells' : 'riley' })[g.cat] || 'carefree';
   }
   const home = () => (Season.current() === 'xmas' ? 'jinglebells' : 'carefree');

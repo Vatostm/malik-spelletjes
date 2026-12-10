@@ -1,0 +1,81 @@
+/* =========================================================
+   Phoebe aankleden (phoebedress) — big Phoebe + wardrobe of 8 huge buttons
+   ========================================================= */
+.phoebedress-wrap { flex: 1; min-height: 0; display: flex; flex-direction: column; gap: 2vmin; padding: 0 3vmin 3vmin; }
+@media (orientation: landscape) { .phoebedress-wrap { flex-direction: row; padding-top: 1vmin; } }
+
+/* Phoebe: one square box (500x500 picture) with the overlays in % of it, so everything tracks the picture */
+.phoebedress-stagebox { flex: 1 1 0; min-width: 0; min-height: 0; container-type: size; display: flex; justify-content: center; align-items: flex-end; }
+/* the top ~15% of the picture is empty sky, so she may grow a bit taller than her box (that part overlaps nothing tappable) */
+.phoebedress-doll { position: relative; flex: none; width: min(100cqw, 117cqh); aspect-ratio: 1; container-type: inline-size; pointer-events: none; }
+.phoebedress-body { position: absolute; inset: 0; transform-origin: 50% 100%; }
+.phoebedress-body.squish { animation: phoebe-squish .45s ease-out; }
+.phoebedress-body.hop { animation: phoebe-hop .5s ease-in-out 2; }
+.phoebedress-img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: contain; opacity: 0; transition: opacity .12s; user-select: none; -webkit-user-drag: none; pointer-events: none; }
+.phoebedress-img.on { opacity: 1; }
+
+/* overlays: --x/--y centre in %, --s size in % of the picture width, --r rotation (set from JS) */
+.phoebedress-acc {
+  position: absolute; left: var(--x, 50%); top: var(--y, 50%); font-size: calc(var(--s, 15) * 1cqw); line-height: 1;
+  font-family: "Apple Color Emoji", "Segoe UI Emoji", "Noto Color Emoji", sans-serif;
+  transform: translate(-50%, -50%) rotate(var(--r, 0deg)) scale(.2); opacity: 0; pointer-events: none;
+  transition: transform .4s cubic-bezier(.3, 1.7, .5, 1), opacity .2s, left .3s, top .3s, font-size .3s;
+  filter: drop-shadow(0 .4cqw .3cqw rgba(60, 20, 90, .25));
+}
+.phoebedress-acc.on { opacity: 1; transform: translate(-50%, -50%) rotate(var(--r, 0deg)) scale(1); }
+.phoebedress-in { display: block; }
+.phoebedress-acc-glasses .phoebedress-in { width: calc(var(--s, 34) * 1cqw); }
+.phoebedress-acc-glasses svg { display: block; width: 100%; height: auto; }
+.phoebedress-acc-balloon .phoebedress-in { transform-origin: 50% 100%; animation: phoebedress-sway 3s ease-in-out infinite; }
+@keyframes phoebedress-sway { 0%, 100% { transform: rotate(-6deg); } 50% { transform: rotate(6deg); } }
+/* burst anchor for the hats (top of her head) */
+.phoebedress-head { position: absolute; left: 50%; top: 40%; width: 1px; height: 1px; }
+/* tap Phoebe herself */
+.phoebedress-hit { position: absolute; left: 22%; top: 36%; width: 56%; height: 63%; border-radius: 40%; pointer-events: auto; touch-action: manipulation; -webkit-tap-highlight-color: transparent; }
+
+/* wardrobe: as many columns as gives the biggest square buttons (4x2, 3x3 or 2x4) */
+.phoebedress-wardrobe { flex: 1.1 1 0; min-width: 0; min-height: 0; container-type: size; display: flex; align-items: center; justify-content: center; }
+.phoebedress-grid {
+  --g: 2.2vmin;
+  --c: min(calc((100cqw - 2 * var(--g)) / 3 - 1px), calc((100cqh - 2 * var(--g)) / 3 - 1px), 30vmin);
+  width: 100%; height: 100%; display: flex; flex-wrap: wrap; justify-content: center; align-content: center; gap: var(--g);
+}
+@container (min-aspect-ratio: 4/3) {
+  .phoebedress-grid { --c: min(calc((100cqw - 3 * var(--g)) / 4 - 1px), calc((100cqh - var(--g)) / 2 - 1px), 30vmin); }
+}
+@container (max-aspect-ratio: 3/4) {
+  .phoebedress-grid { --c: min(calc((100cqw - var(--g)) / 2 - 1px), calc((100cqh - 3 * var(--g)) / 4 - 1px), 30vmin); }
+}
+.phoebedress-item {
+  position: relative; flex: none; width: var(--c); height: var(--c); border-radius: 24%;
+  background: #fff; box-shadow: 0 .7vmin 0 rgba(90, 50, 150, .18); display: grid; place-items: center;
+  font-size: calc(var(--c) * .52); line-height: 1; touch-action: manipulation; -webkit-tap-highlight-color: transparent;
+  font-family: "Apple Color Emoji", "Segoe UI Emoji", "Noto Color Emoji", sans-serif;
+  transition: transform .12s, background .2s, box-shadow .2s;
+}
+.phoebedress-item:active { transform: scale(.93); }
+.phoebedress-item.press { animation: phoebedress-press .35s; }
+@keyframes phoebedress-press { 0% { transform: scale(.88); } 60% { transform: scale(1.08); } 100% { transform: scale(1); } }
+.phoebedress-item.on { background: #f1e6ff; box-shadow: 0 0 0 max(4px, .9vmin) #9b6bff, 0 .7vmin 0 rgba(90, 50, 150, .18); }
+.phoebedress-item.on::after {
+  content: '✓'; position: absolute; right: -4%; top: -4%; width: 30%; height: 30%; border-radius: 50%;
+  background: #9b6bff; color: #fff; font: 900 calc(var(--c) * .18) / 1 system-ui, sans-serif; display: grid; place-items: center;
+  box-shadow: 0 2px 0 rgba(0, 0, 0, .15);
+}
+.phoebedress-art { display: grid; place-items: center; width: 100%; height: 100%; pointer-events: none; }
+.phoebedress-item-glasses .phoebedress-art svg { width: 82%; height: auto; }
+.phoebedress-crop { width: 86%; height: 86%; border-radius: 20%; background-repeat: no-repeat; pointer-events: none; }
+
+/* home tile */
+.phoebedress-icon { position: relative; width: 100%; height: 100%; }
+.phoebedress-icon-bow { position: absolute; right: 4%; bottom: 4%; font-size: clamp(18px, 28%, 40px); line-height: 1; font-family: "Apple Color Emoji", "Segoe UI Emoji", "Noto Color Emoji", sans-serif; filter: drop-shadow(0 1px 1px rgba(0, 0, 0, .2)); }
+
+/* old browsers without container units: fixed sizes */
+@supports not (container-type: size) {
+  .phoebedress-doll { width: min(88vw, 50vh); }
+  .phoebedress-acc { font-size: calc(var(--s, 15) * min(.88vw, .5vh)); }
+  .phoebedress-acc-glasses .phoebedress-in { width: calc(var(--s, 34) * min(.88vw, .5vh)); }
+  .phoebedress-item { --c: 22vmin; width: 22vmin; height: 22vmin; }
+}
+@media (orientation: landscape) { @supports not (container-type: size) { .phoebedress-doll { width: min(45vw, 70vh); } .phoebedress-acc { font-size: calc(var(--s, 15) * min(.45vw, .7vh)); } .phoebedress-acc-glasses .phoebedress-in { width: calc(var(--s, 34) * min(.45vw, .7vh)); } } }
+@media (prefers-reduced-motion: reduce) { .phoebedress-item.press { animation: none; } }

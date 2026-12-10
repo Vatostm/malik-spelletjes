@@ -1,0 +1,251 @@
+/* =========================================================
+   Phoebe — Phoebe's party (phoebeparty)
+   Everything is scoped to .game-phoebeparty, or uses the phoebeparty- prefix
+   for things that live outside the game screen (tile icon, candles in the drag ghost, flying bits, confetti).
+   ========================================================= */
+
+/* ---- outside the game screen ---- */
+.phoebeparty-icon { position: relative; width: 100%; height: 100%; }
+.phoebeparty-icon-cake { position: absolute; right: 0; bottom: 0; width: 50%; height: 50%; filter: drop-shadow(0 3px 0 rgba(0, 0, 0, .15)); pointer-events: none; }
+svg.phoebeparty-tom { display: block; width: 100%; height: 100%; overflow: visible; }
+
+/* a striped birthday candle (2:5), with wick and a (hidden) flame */
+.phoebeparty-candle {
+  position: relative; display: block; height: 100%; aspect-ratio: 2 / 5; margin: 0 auto; box-sizing: border-box;
+  border: 2px solid rgba(34, 48, 63, .85); border-radius: 26% 26% 14% 14% / 10% 10% 6% 6%;
+  background: repeating-linear-gradient(-55deg, var(--c, #ff5d8f) 0 8px, rgba(255, 255, 255, .92) 8px 13px);
+  box-shadow: inset -3px 0 0 rgba(0, 0, 0, .12), 0 2px 0 rgba(0, 0, 0, .12);
+}
+.phoebeparty-wick { position: absolute; left: 50%; bottom: 100%; width: 14%; height: 13%; margin-left: -7%; border-radius: 3px 3px 0 0; background: #3a2a1a; }
+.phoebeparty-flame {
+  position: absolute; left: 50%; bottom: 109%; width: 150%; height: 64%; pointer-events: none;
+  border-radius: 50% 50% 50% 50% / 64% 64% 36% 36%;
+  background: radial-gradient(ellipse 50% 60% at 50% 72%, #fff 0 22%, #fff2a0 38%, #ffc93c 58%, #ff7b1c 82%, #ff5a1c 100%);
+  transform: translateX(-50%) scale(0); transform-origin: 50% 100%; opacity: 0; transition: transform .25s cubic-bezier(.2, 1.6, .4, 1), opacity .2s;
+}
+/* the drag ghost copies the button's inside into a white .card: make it just a floating candle */
+.drag-ghost.card:has(> .phoebeparty-candle) { display: flex; align-items: center; justify-content: center; background: transparent; box-shadow: none; padding: 0; border-radius: 0; }
+.drag-ghost.card > .phoebeparty-candle { height: 74%; filter: drop-shadow(0 12px 10px rgba(0, 0, 0, .25)); }
+.phoebeparty-fly { position: fixed; z-index: 55; pointer-events: none; margin: 0; display: flex; justify-content: center; }
+.phoebeparty-float {
+  position: fixed; z-index: 60; pointer-events: none; line-height: 1; font-weight: 900;
+  font-size: clamp(26px, 7vmin, 54px); transform: translate(-50%, -50%); text-shadow: 0 2px 0 #fff;
+  animation: phoebe-float-up 1.5s ease-out both;
+}
+.phoebeparty-confetti { position: fixed; top: 0; z-index: 80; pointer-events: none; line-height: 1; font-size: clamp(22px, 5vmin, 40px); }
+
+/* ---- game screen ---- */
+.game-phoebeparty .prompt { color: #b0123f; position: relative; z-index: 2; }
+.game-phoebeparty .pp-scene {
+  flex: 1; min-height: 0; position: relative; overflow: hidden; display: flex; flex-direction: column;
+  touch-action: none; user-select: none; -webkit-user-select: none; -webkit-touch-callout: none;
+}
+
+/* decorations: bunting garland + balloons */
+.game-phoebeparty .pp-deco { position: absolute; inset: 0; z-index: 0; pointer-events: none; }
+.game-phoebeparty .pp-bunting { --sag: clamp(14px, 5vmin, 40px); --fh: clamp(20px, 6vmin, 46px); position: absolute; left: 0; right: 0; top: 0; height: calc(var(--sag) + var(--fh) + 4px); }
+.game-phoebeparty .pp-string { position: absolute; left: 0; top: 2px; width: 100%; height: var(--sag); overflow: visible; }
+.game-phoebeparty .pp-flag {
+  position: absolute; top: calc(2px + var(--k) * var(--sag)); width: calc(var(--fh) * .8); height: var(--fh); margin-left: calc(var(--fh) * -.4);
+  background: var(--f); clip-path: polygon(0 0, 100% 0, 50% 100%);
+}
+.game-phoebeparty .pp-balloon {
+  position: absolute; width: clamp(40px, 12vmin, 100px); aspect-ratio: 5 / 6; pointer-events: auto; cursor: pointer;
+  border-radius: 50% 50% 48% 48% / 56% 56% 44% 44%;
+  background: radial-gradient(circle at 32% 28%, rgba(255, 255, 255, .8) 0 9%, rgba(255, 255, 255, 0) 10%), var(--b);
+  box-shadow: inset -5px -7px 0 rgba(0, 0, 0, .1);
+  animation: pp-bob 3.2s ease-in-out infinite; -webkit-tap-highlight-color: transparent;
+}
+.game-phoebeparty .pp-balloon::before { content: ''; position: absolute; left: 50%; bottom: -7%; width: 16%; aspect-ratio: 1; margin-left: -8%; background: var(--b); clip-path: polygon(50% 0, 100% 100%, 0 100%); }
+.game-phoebeparty .pp-balloon::after { content: ''; position: absolute; left: 50%; top: 100%; width: 2px; height: 110%; background: rgba(120, 60, 90, .45); }
+.game-phoebeparty .pp-b1 { left: 2%; top: 14%; }
+.game-phoebeparty .pp-b2 { left: 9%; top: 40%; animation-delay: -1.1s; animation-duration: 3.7s; }
+.game-phoebeparty .pp-b3 { right: 3%; top: 11%; animation-delay: -.6s; animation-duration: 3.4s; }
+.game-phoebeparty .pp-b4 { right: 10%; top: 37%; animation-delay: -2s; }
+.game-phoebeparty .pp-balloon.pp-away { animation: pp-away 1.6s ease-in forwards; pointer-events: none; }
+.game-phoebeparty .pp-balloon.pp-back { animation: pp-back .7s cubic-bezier(.2, 1.4, .4, 1), pp-bob 3.2s ease-in-out .7s infinite; }
+@keyframes pp-bob { 0%, 100% { transform: translateY(0) rotate(-3deg); } 50% { transform: translateY(-9%) rotate(3deg); } }
+@keyframes pp-away { 0% { transform: translateY(0) scale(1.08); } 100% { transform: translateY(-120vh) rotate(14deg); } }
+@keyframes pp-back { from { transform: translateY(50vh) scale(.5); } to { transform: translateY(0) scale(1); } }
+
+/* layout: party (Phoebe + cake) on top, candle box / present below (beside it when the screen is wide) */
+.game-phoebeparty .pp-main {
+  position: relative; z-index: 1; flex: 1; min-height: 0; display: flex; flex-direction: column;
+  padding-top: clamp(10px, 4vmin, 30px); pointer-events: none;
+}
+.game-phoebeparty .pp-partywrap { flex: 1; min-height: 0; display: flex; align-items: center; justify-content: center; container-type: size; }
+.game-phoebeparty .pp-party {
+  position: relative; aspect-ratio: 1; width: min(94vw, 44vh); width: min(98cqw, 100cqh);
+  pointer-events: auto; cursor: pointer; touch-action: none; -webkit-tap-highlight-color: transparent;
+}
+.game-phoebeparty .pp-side { flex: 0 0 30%; min-height: 0; display: flex; align-items: center; justify-content: center; padding: 6px 12px 12px; container-type: size; }
+.game-phoebeparty .pp-noside .pp-side { display: none; }
+
+/* Phoebe behind the cake (she sits in the lower part of her 500x500 picture) */
+.game-phoebeparty .pp-girl {
+  position: absolute; left: 4%; top: -18%; width: 92%; aspect-ratio: 1; pointer-events: none;
+  transform: rotate(var(--tilt, 0deg)); transform-origin: 50% 92%; transition: transform .35s ease-out;
+}
+.game-phoebeparty .pp-girl-in { position: absolute; inset: 0; transform-origin: 50% 96%; }
+.game-phoebeparty .pp-girl-in img {
+  position: absolute; inset: 0; width: 100%; height: 100%; object-fit: contain; pointer-events: none; -webkit-user-drag: none;
+  filter: drop-shadow(0 8px 10px rgba(122, 46, 92, .18));
+}
+.game-phoebeparty .pp-girl-in.pp-squish { animation: phoebe-squish .45s ease-out; }
+.game-phoebeparty .pp-girl-in.pp-hop { animation: phoebe-hop .5s ease-in-out 2; }
+.game-phoebeparty .pp-girl.pp-sing .pp-girl-in { animation: pp-sway .84s ease-in-out infinite; }
+@keyframes pp-sway { 0%, 100% { transform: rotate(-4deg); } 25% { transform: translateY(-5%) rotate(0deg); } 50% { transform: rotate(4deg); } 75% { transform: translateY(-5%) rotate(0deg); } }
+/* her party hat (only with the plain picture): striped cone + pompom on top of her head */
+.game-phoebeparty .pp-phat { position: absolute; left: 43%; top: 20%; width: 15%; height: 20%; transform: rotate(14deg); transform-origin: 50% 100%; }
+.game-phoebeparty .pp-phat::before {
+  content: ''; position: absolute; inset: 0; clip-path: polygon(50% 0, 100% 100%, 0 100%);
+  background: repeating-linear-gradient(-35deg, #ff4d6d 0 9%, #ffd60a 9% 18%, #4cc9f0 18% 27%);
+}
+.game-phoebeparty .pp-phat::after { content: ''; position: absolute; left: 50%; top: 0; width: 34%; aspect-ratio: 1; border-radius: 50%; transform: translate(-50%, -45%); background: #fff; box-shadow: inset -2px -2px 0 #ffd3e4; }
+
+/* the cake: plate, two layers with frosting drips and sprinkles, a tomato on top */
+.game-phoebeparty .pp-cake { position: absolute; left: 7%; width: 86%; bottom: 1%; height: 34%; pointer-events: none; }
+.game-phoebeparty .pp-plate { position: absolute; left: -3%; right: -3%; bottom: 0; height: 13%; border-radius: 50%; background: linear-gradient(#fff, #e9ddf3); box-shadow: 0 4px 0 rgba(0, 0, 0, .08), 0 8px 14px rgba(122, 46, 92, .16); }
+.game-phoebeparty .pp-tier { position: absolute; overflow: hidden; border: 3px solid rgba(34, 48, 63, .85); border-radius: 8% / 18%; box-sizing: border-box; }
+.game-phoebeparty .pp-tier::before { content: ''; position: absolute; left: 0; right: 0; top: 0; height: 44%; }
+.game-phoebeparty .pp-tier1 {
+  left: 4%; width: 92%; bottom: 6%; height: 52%;
+  background:
+    radial-gradient(circle at 30% 64%, #ffd60a 0 2.5px, transparent 3.5px),
+    radial-gradient(circle at 72% 82%, #4cc9f0 0 2.5px, transparent 3.5px),
+    radial-gradient(circle at 52% 46%, #fff 0 2.5px, transparent 3.5px),
+    radial-gradient(circle at 12% 88%, #b46cff 0 2.5px, transparent 3.5px),
+    #ff8fb8;
+  background-size: 34px 34px;
+  box-shadow: inset 0 -8px 0 rgba(0, 0, 0, .08);
+}
+.game-phoebeparty .pp-tier1::before {
+  background:
+    radial-gradient(ellipse 50% 100% at 50% 0, #fff7fb 0 96%, transparent 100%) 0 0 / 12.5% 100% repeat-x,
+    linear-gradient(#fff7fb, #fff7fb) 0 0 / 100% 38% no-repeat;
+}
+.game-phoebeparty .pp-tier2 {
+  left: 17%; width: 66%; bottom: 55%; height: 38%;
+  background:
+    radial-gradient(circle at 50% 70%, #ff5d8f 0 3px, transparent 4px) 0 0 / 26px 26px,
+    #fff3e0;
+  box-shadow: inset 0 -7px 0 rgba(0, 0, 0, .07);
+}
+.game-phoebeparty .pp-tier2::before {
+  background:
+    radial-gradient(ellipse 50% 100% at 50% 0, #ff5d8f 0 96%, transparent 100%) 0 0 / 16.6% 100% repeat-x,
+    linear-gradient(#ff5d8f, #ff5d8f) 0 0 / 100% 36% no-repeat;
+}
+.game-phoebeparty .pp-cake.pp-over .pp-tier2 { box-shadow: 0 0 0 5px #ffd60a, 0 0 18px #ffd60a; }
+/* top of the cake: candle spots + the tomato (0 high, sits on the top edge of the upper layer) */
+.game-phoebeparty .pp-top { position: absolute; left: 17%; width: 66%; bottom: 93%; height: 0; }
+.game-phoebeparty .pp-tomato { position: absolute; left: 40%; width: 20%; bottom: 0; aspect-ratio: 1; margin-bottom: -4%; }
+.game-phoebeparty .pp-tomato svg { animation: breathe 2.4s ease-in-out infinite; filter: drop-shadow(0 3px 0 rgba(0, 0, 0, .12)); }
+.game-phoebeparty .pp-slot {
+  position: absolute; bottom: 0; width: 8%; aspect-ratio: 2 / 5; margin-left: -4%; margin-bottom: -3.5%; box-sizing: border-box;
+  border: 3px dashed rgba(194, 24, 91, .6); border-radius: 30% / 12%; background: rgba(255, 255, 255, .6);
+  transform-origin: 50% 100%;
+}
+.game-phoebeparty .pp-slot.pp-full { border: 0; background: none; }
+.game-phoebeparty .pp-slot.pp-next { animation: pp-glow 1.3s ease-in-out infinite; }
+.game-phoebeparty .pp-slot.pp-plop { animation: pp-plop .45s cubic-bezier(.2, 1.5, .4, 1); }
+.game-phoebeparty .pp-slot.pp-hint { animation: pp-hint .8s ease-in-out 3; }
+.game-phoebeparty .pp-slot.pp-lit .phoebeparty-flame {
+  opacity: 1; transform: translateX(-50%) scale(1);
+  filter: drop-shadow(0 0 5px #ffb703) drop-shadow(0 0 14px rgba(255, 190, 60, .85));
+  animation: pp-flicker .45s ease-in-out infinite alternate;
+}
+.game-phoebeparty .pp-slot.pp-lit .phoebeparty-candle { box-shadow: inset -3px 0 0 rgba(0, 0, 0, .12), 0 -6px 16px rgba(255, 200, 80, .55); }
+.game-phoebeparty .pp-smoke {
+  position: absolute; left: 50%; bottom: 110%; width: 170%; aspect-ratio: 1; border-radius: 50%; pointer-events: none;
+  background: radial-gradient(circle, rgba(190, 190, 205, .95) 0 30%, rgba(190, 190, 205, 0) 70%);
+  animation: pp-smoke 1.4s ease-out forwards;
+}
+@keyframes pp-glow { 0%, 100% { box-shadow: 0 0 0 0 rgba(255, 214, 10, 0); transform: scale(1); } 50% { box-shadow: 0 0 10px 4px rgba(255, 214, 10, .9); transform: scale(1.08); } }
+@keyframes pp-plop { 0% { transform: scale(1.35, .7); } 60% { transform: scale(.9, 1.12); } 100% { transform: scale(1); } }
+@keyframes pp-hint { 0%, 100% { transform: scale(1); filter: none; } 50% { transform: scale(1.18); filter: drop-shadow(0 0 8px #ffd60a) drop-shadow(0 0 4px #ffd60a); } }
+@keyframes pp-flicker { 0% { transform: translateX(-50%) scale(1, 1) rotate(-3deg); } 50% { transform: translateX(-50%) scale(.92, 1.08) rotate(2deg); } 100% { transform: translateX(-50%) scale(1.05, .95) rotate(-1deg); } }
+@keyframes pp-smoke { 0% { transform: translate(-50%, 0) scale(.4); opacity: .95; } 100% { transform: translate(-50%, -260%) scale(2.3); opacity: 0; } }
+
+/* the room gets dark while the candles burn (a circle of candle light stays around the cake) */
+.game-phoebeparty .pp-night {
+  position: absolute; inset: 0; z-index: 6; pointer-events: none; opacity: 0; transition: opacity .7s ease;
+  background: radial-gradient(circle at var(--nx, 50%) var(--ny, 60%), rgba(255, 200, 90, .22) 0, rgba(255, 190, 90, 0) var(--nr, 120px), rgba(28, 12, 70, .62) calc(var(--nr, 120px) * 2.3));
+}
+
+/* the candle box */
+.game-phoebeparty .pp-tray {
+  flex: 1; align-self: stretch; min-height: 0; display: grid; gap: 8px; place-items: center; padding: 10px; pointer-events: auto;
+  border-radius: 24px; background-color: #fffaf6;
+  background-image: radial-gradient(circle, rgba(255, 77, 109, .22) 0 18%, transparent 20%);
+  background-size: 30px 30px; box-shadow: inset 0 0 0 5px rgba(255, 255, 255, .8), 0 6px 0 rgba(0, 0, 0, .06);
+}
+.game-phoebeparty .pp-cbtn {
+  width: 100%; height: 100%; max-width: 30vmin; min-width: 0; min-height: 0; padding: 8% 0; margin: 0; border: 0;
+  border-radius: 20px; background: rgba(255, 255, 255, .75); box-shadow: 0 4px 0 rgba(255, 77, 109, .2);
+  display: flex; align-items: center; justify-content: center; cursor: grab;
+  -webkit-tap-highlight-color: transparent; touch-action: none; transition: transform .12s, opacity .2s;
+}
+.game-phoebeparty .pp-cbtn .phoebeparty-candle { height: 74%; pointer-events: none; }
+.game-phoebeparty .pp-cbtn:active { transform: scale(.94); }
+.game-phoebeparty .pp-cbtn.ghosted { opacity: .25; }
+.game-phoebeparty .pp-cbtn.pp-used { visibility: hidden; pointer-events: none; }
+.game-phoebeparty .pp-cbtn.pp-wobble { animation: wiggle .45s; }
+.game-phoebeparty .pp-cbtn.pp-hint { animation: pp-hint .8s ease-in-out 3; }
+
+/* the present */
+.game-phoebeparty .pp-gift {
+  position: relative; width: min(34vh, 60vw); width: min(86cqh, 70cqw); aspect-ratio: 1; padding: 0; margin: 0; border: 0; background: none;
+  cursor: pointer; pointer-events: auto; touch-action: manipulation; -webkit-tap-highlight-color: transparent; container-type: inline-size;
+}
+.game-phoebeparty .pp-gift.pp-drop { animation: pp-drop .75s cubic-bezier(.3, 1.4, .5, 1); }
+.game-phoebeparty .pp-gift.pp-hint { animation: pp-hint .8s ease-in-out 3; }
+.game-phoebeparty .pp-gin { position: absolute; inset: 0; transform-origin: 50% 100%; }
+.game-phoebeparty .pp-gin.pp-shake1 { animation: pp-shake1 .45s ease-in-out; }
+.game-phoebeparty .pp-gin.pp-shake2 { animation: pp-shake2 .55s ease-in-out; }
+.game-phoebeparty .pp-gin.pp-shake3 { animation: pp-shake3 .5s ease-in-out; }
+.game-phoebeparty .pp-gbox, .game-phoebeparty .pp-glid {
+  position: absolute; box-sizing: border-box; border: 3px solid rgba(34, 48, 63, .85);
+  background: linear-gradient(90deg, transparent 42%, var(--g2) 42% 58%, transparent 58%), var(--g1);
+}
+.game-phoebeparty .pp-gbox { left: 10%; right: 10%; bottom: 2%; height: 58%; z-index: 1; border-radius: 6%; box-shadow: inset 0 -10px 0 rgba(0, 0, 0, .12), 0 8px 14px rgba(122, 46, 92, .18); }
+.game-phoebeparty .pp-glid { left: 4%; right: 4%; top: 30%; height: 16%; z-index: 2; border-radius: 10% / 30%; box-shadow: inset 0 -6px 0 rgba(0, 0, 0, .1); }
+.game-phoebeparty .pp-gbow { position: absolute; left: 50%; bottom: 90%; width: 40%; height: 140%; transform: translateX(-50%); }
+.game-phoebeparty .pp-gbow::before, .game-phoebeparty .pp-gbow::after {
+  content: ''; position: absolute; bottom: 0; width: 52%; height: 100%; box-sizing: border-box;
+  border: 3px solid rgba(34, 48, 63, .85); border-radius: 50%; background: var(--g2);
+}
+.game-phoebeparty .pp-gbow::before { left: 0; transform: rotate(-28deg); transform-origin: 100% 100%; }
+.game-phoebeparty .pp-gbow::after { right: 0; transform: rotate(28deg); transform-origin: 0 100%; }
+.game-phoebeparty .pp-sur { position: absolute; left: 18%; right: 18%; top: 26%; height: 56%; z-index: 0; display: flex; align-items: center; justify-content: center; opacity: 0; transform: translateY(30%) scale(.3); }
+.game-phoebeparty .pp-open .pp-glid { opacity: 0; transform: translate(45%, -170%) rotate(40deg); animation: pp-lidoff .8s ease-out; }
+.game-phoebeparty .pp-open .pp-sur { opacity: 1; transform: translateY(-60%) scale(1.25); animation: pp-rise .9s cubic-bezier(.2, 1.5, .4, 1); }
+.game-phoebeparty .pp-sur-emo { font-size: 46cqw; line-height: 1; filter: drop-shadow(0 6px 6px rgba(0, 0, 0, .18)); }
+.game-phoebeparty .pp-sur-gold { position: relative; width: 74%; aspect-ratio: 1; }
+.game-phoebeparty .pp-sur-gold svg { filter: sepia(1) saturate(5) hue-rotate(-8deg) brightness(1.12) drop-shadow(0 0 10px #ffd60a); animation: breathe 1.2s ease-in-out infinite; }
+.game-phoebeparty .pp-sur-gold i { position: absolute; font-style: normal; font-size: 18cqw; line-height: 1; animation: pp-twinkle 1s ease-in-out infinite; }
+.game-phoebeparty .pp-sur-gold i:first-of-type { left: -22%; top: -10%; }
+.game-phoebeparty .pp-sur-gold i:last-of-type { right: -22%; bottom: 0; animation-delay: -.5s; }
+.game-phoebeparty .pp-sur-girl { position: relative; width: 100%; aspect-ratio: 1; }
+.game-phoebeparty .pp-sur-girl img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: contain; scale: 1.45; transform-origin: 50% 70%; pointer-events: none; }
+.game-phoebeparty .pp-open .pp-sur-girl img { animation: phoebe-hop .5s ease-in-out .9s 3; }
+@keyframes pp-drop { 0% { transform: translateY(-70vh) rotate(-8deg); } 70% { transform: translateY(4%) scale(1.06, .94); } 100% { transform: translateY(0); } }
+@keyframes pp-shake1 { 0%, 100% { transform: rotate(0); } 25% { transform: rotate(-5deg); } 50% { transform: rotate(5deg); } 75% { transform: rotate(-3deg); } }
+@keyframes pp-shake2 { 0%, 100% { transform: rotate(0); } 20% { transform: translateY(-6%) rotate(-9deg); } 45% { transform: rotate(9deg); } 70% { transform: translateY(-4%) rotate(-6deg); } 85% { transform: rotate(3deg); } }
+@keyframes pp-shake3 { 0%, 100% { transform: rotate(0) scale(1); } 15% { transform: translateY(-12%) rotate(-14deg) scale(1.05); } 35% { transform: rotate(14deg) scale(1.08, .94); } 55% { transform: translateY(-8%) rotate(-10deg); } 75% { transform: rotate(8deg) scale(1.1, .9); } }
+@keyframes pp-lidoff { from { opacity: 1; transform: translate(0, 0) rotate(0); } 60% { opacity: 1; } to { opacity: 0; transform: translate(45%, -170%) rotate(40deg); } }
+@keyframes pp-rise { from { opacity: 0; transform: translateY(30%) scale(.3); } 30% { opacity: 1; } to { opacity: 1; transform: translateY(-60%) scale(1.25); } }
+@keyframes pp-twinkle { 0%, 100% { transform: scale(.6) rotate(0); opacity: .5; } 50% { transform: scale(1.15) rotate(20deg); opacity: 1; } }
+
+/* wide screens (phone sideways, desktop): party on the left, candle box / present on the right */
+@media (min-aspect-ratio: 5/4) {
+  .game-phoebeparty .pp-main { flex-direction: row; }
+  .game-phoebeparty .pp-side { flex: 0 0 38%; padding: 8px 14px 12px 4px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .game-phoebeparty .pp-balloon, .game-phoebeparty .pp-tomato svg, .game-phoebeparty .pp-slot, .game-phoebeparty .pp-slot .phoebeparty-flame,
+  .game-phoebeparty .pp-gift, .game-phoebeparty .pp-gin, .game-phoebeparty .pp-glid, .game-phoebeparty .pp-sur, .game-phoebeparty .pp-sur *,
+  .game-phoebeparty .pp-cbtn, .game-phoebeparty .pp-girl-in, .game-phoebeparty .pp-smoke { animation: none !important; }
+  .game-phoebeparty .pp-girl, .game-phoebeparty .pp-night, .phoebeparty-flame { transition: none; }
+}

@@ -271,8 +271,39 @@ const Sound = (() => {
     }
   });
 
+  // extra recordings that are loaded on demand (e.g. Phoebe's voice clips); played like the other recordings
+  const extraLoading = {};
+  let lastExtra = null;
+  function loadExtra(id, url) {
+    if (sfxBuf[id] || sfxRaw[id] || extraLoading[id]) return;
+    extraLoading[id] = true;
+    if (!SFX_IDS.includes(id)) SFX_IDS.push(id);
+    fetch(url).then(r => r.ok ? r.arrayBuffer() : null)
+      .then(b => { if (b) { sfxRaw[id] = b; decodeSfx(id); } else delete extraLoading[id]; })
+      .catch(() => { delete extraLoading[id]; });
+  }
+  // returns the length in seconds (0 when it could not play); solo: stop the previous extra clip first
+  function playExtra(id, o = {}) {
+    const b = sfxBuf[id];
+    if (!b || !ready()) return 0;
+    whenRunning(() => {
+      if (o.solo && lastExtra) { try { lastExtra.stop(); } catch (e) { /* ignore */ } }
+      const src = ac.createBufferSource(), g = ac.createGain();
+      src.buffer = b;
+      src.playbackRate.value = o.rate || 1;
+      g.gain.value = o.vol ?? 0.9;
+      src.connect(g); g.connect(out);
+      src.start(now());
+      lastExtra = src;
+    });
+    return b.duration / (o.rate || 1);
+  }
+
   return {
     init,
+    loadExtra,
+    playExtra,
+    hasExtra: id => !!sfxBuf[id],
     set enabled(v) { enabled = v; },
     get enabled() { return enabled; },
     vehicle(id) {

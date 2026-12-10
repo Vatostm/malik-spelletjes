@@ -43,6 +43,28 @@ Counting now includes animals too.
 - 5 first-try answers fill the 5 stars and he goes up a level, with confetti. If he struggles a lot, the game quietly goes down a level.
 - The 🔊 button (top right) repeats the question. 🏠 (top left) goes home.
 
+### The Phoebe world (version 17)
+A separate tab **Phoebe** with 12 games starring Phoebe ("Phoebe chubi~"), his favourite character. Every interaction plays one of her real voice clips. There is no background music in these games: her voice is the music.
+
+| Game | What happens | Levels |
+|------|--------------|--------|
+| **Knuffel Phoebe** (Cuddle Phoebe) | Tap her: she squishes, says chubi, and hearts/tomatoes fly up. Every 10 taps there's a party and a new hat. | free play |
+| **Phoebes huisje** (Phoebe's house) | Her room fills up with things he earned (bed, teddy, lamp, train, rocket…). Every thing does something when tapped. | grows with his tomatoes |
+| **Phoebes picknick** | Open the baskets, find her tomato, give it to her. | free play |
+| **Kiekeboe Phoebe** (Peekaboo) | Where is Phoebe hiding? Behind the bush, the cloud, the present… | 2 → 3 → 4 hiding spots, less of her peeking out |
+| **Phoebe aankleden** (Dress up) | Hats, crown, sunglasses, bow, flower, balloon, with the words in 3 languages. | free play |
+| **Tomaatjes tellen** (Counting) | "Give Phoebe three tomatoes!", counted aloud. | 1–2 → 1–3 → 2–5 |
+| **Phoebe-puzzel** | Jigsaw of Phoebe in different scenes; she jumps out when it's done. | 2 → 3 → 4 → 6 pieces |
+| **Phoebe-memory** | Find two the same. | 2 → 3 → 4 pairs (with a peek first) |
+| **Tomaten vangen** (Catch) | Move Phoebe with a finger and catch falling tomatoes in her basket. Golden tomatoes! | 5 → 7 → 9, faster, strawberries |
+| **Phoebe belt!** (Phoebe calls) | Pretend video call: answer, wave, give a kiss, show a tomato, sing, dance. He can also call her. | free play |
+| **Phoebe gaat slapen** (Bedtime) | Bath (scrub the foam), towel, brush teeth, pyjamas, story, lights out with a lullaby, then good morning. | free play |
+| **Phoebes feestje** (Party) | Put candles on her cake (counting), light them, song, blow them out, open the present. | 1–2 → 3 → 4–5 candles |
+
+**Tomatoes 🍅:** every finished round in any Phoebe game gives him a tomato. Tomatoes unlock 15 new things for Phoebe's house, each announced with "Iets nieuws voor Phoebe!".
+
+**Where Phoebe's pictures and voice come from:** they are *not* stored in this repo. The app loads them from the Phoebe Chubby fan site ([github.com/Genius-Society/phoebe_chubby](https://github.com/Genius-Society/phoebe_chubby), CC BY-NC-SA 4.0; the character © Kuro Games) through the jsDelivr CDN, pinned to one commit (`js/phoebe.js`). The service worker saves them on the phone, so they also work offline after the first time.
+
 ## Parent area
 **Hold** the sliders button (top right on the home screen) for about 2 seconds. In there you can:
 - Choose the language: Nederlands / Polski / English / **Mix** (switches language every round)

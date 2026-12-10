@@ -1,0 +1,150 @@
+/* Phoebe puzzle (phoebepuzzle) — square Phoebe picture card, pieces in a tray, Phoebe jumps out at the end */
+.game-phoebepuzzle .prompt { color: #7a2e5c; }
+.phoebepuzzle-wrap {
+  flex: 1; min-height: 0; display: flex; flex-direction: column; align-items: center; gap: 18px;
+  padding: 14px 12px 16px; touch-action: none; user-select: none; -webkit-user-select: none;
+}
+.phoebepuzzle-wrap.land { flex-direction: row; justify-content: center; gap: 26px; padding: 12px 16px; }
+
+/* the picture card */
+.phoebepuzzle-board { position: relative; flex: none; }
+.phoebepuzzle-frame {
+  position: absolute; inset: 0; overflow: hidden; border-radius: 18px; background: #fff;
+  box-shadow: 0 0 0 clamp(4px, 1.4vmin, 9px) #fff, 0 10px 22px 4px rgba(122, 46, 92, .2);
+}
+.phoebepuzzle-ghost { position: absolute; inset: 0; z-index: 0; filter: grayscale(.55); }
+.phoebepuzzle-whole { position: absolute; inset: 0; z-index: 3; transition: opacity .35s, transform .35s; }
+.phoebepuzzle-whole.phoebepuzzle-gone { opacity: 0; transform: scale(1.08); pointer-events: none; }
+.phoebepuzzle-whole.phoebepuzzle-out::after {
+  content: ''; position: absolute; inset: 0; pointer-events: none;
+  background: radial-gradient(circle at 50% 62%, rgba(255, 255, 255, .95), rgba(255, 255, 255, 0) 62%);
+  animation: phoebepuzzle-flash .8s ease-out forwards;
+}
+.phoebepuzzle-out .phoebepuzzle-girl { visibility: hidden; }   /* she jumped out of the picture */
+@keyframes phoebepuzzle-flash { from { opacity: 1; } to { opacity: 0; } }
+
+/* places in the frame */
+.phoebepuzzle-slot { position: absolute; z-index: 1; box-sizing: border-box; border: 3px dashed rgba(122, 46, 92, .35); }
+.phoebepuzzle-slot.over { background: rgba(255, 159, 28, .3); border: 4px solid #ff9f1c; }
+.phoebepuzzle-slot.hint { background: rgba(255, 204, 0, .32); border: 4px solid #ffcc00; animation: phoebepuzzle-glow 1s ease-in-out infinite; }
+.phoebepuzzle-slot.filled, .phoebepuzzle-slot.phoebepuzzle-done { border: 0; background: none; animation: none; }
+.phoebepuzzle-slot .phoebepuzzle-cut { border-radius: 0; }
+.phoebepuzzle-slot.phoebepuzzle-snap { z-index: 2; animation: phoebepuzzle-snap .38s ease-out; }
+@keyframes phoebepuzzle-glow { 0%, 100% { background-color: rgba(255, 204, 0, .18); } 50% { background-color: rgba(255, 204, 0, .5); } }
+@keyframes phoebepuzzle-snap { 0% { transform: scale(1.1); filter: brightness(1.25); } 100% { transform: scale(1); filter: none; } }
+
+/* the scene (same html everywhere; inside a piece it is a bigger copy moved behind a window) */
+.phoebepuzzle-cut { position: absolute; inset: 0; overflow: hidden; border-radius: 12px; pointer-events: none; }
+.phoebepuzzle-pic { position: absolute; }
+.phoebepuzzle-scene { position: absolute; inset: 0; overflow: hidden; container-type: size; pointer-events: none; }
+.phoebepuzzle-sc-sun { background: linear-gradient(#a9defe, #d8f0ff 45%, #fff3d6 70%); }
+.phoebepuzzle-sc-love {
+  background: radial-gradient(circle, rgba(255, 255, 255, .6) 0 18%, rgba(255, 255, 255, 0) 21%) 0 0 / 12.5% 12.5%,
+              linear-gradient(#ffc2e0, #ffe4f1 55%, #fff6fa);
+}
+.phoebepuzzle-sc-dusk { background: linear-gradient(#c3adff, #e6d8ff 50%, #ffe0ee 72%); }
+.phoebepuzzle-sc-garden { background: linear-gradient(#bdf0ff, #e6fbff 55%, #fffbe0); }
+.phoebepuzzle-sc-sea { background: linear-gradient(#9fe3f5, #cdf4fb 50%, #fff2d9 72%); }
+.phoebepuzzle-sc-sea::before {
+  content: ''; position: absolute; left: 0; right: 0; top: 56%; height: 20%;
+  background: linear-gradient(#5cc8e8, #8adcf0); box-shadow: inset 0 1.2cqw 0 rgba(255, 255, 255, .55);
+}
+.phoebepuzzle-sun {
+  position: absolute; left: 3%; top: 3%; width: 23%; aspect-ratio: 1; border-radius: 50%;
+  background: radial-gradient(circle, #ffe066 0 48%, #ffcf3a 49% 55%, rgba(255, 209, 102, 0) 56%),
+              repeating-conic-gradient(rgba(255, 200, 70, .95) 0 11deg, rgba(255, 209, 102, 0) 11deg 30deg);
+}
+.phoebepuzzle-bow {
+  position: absolute; left: 6%; top: 28%; width: 88%; aspect-ratio: 1; border-radius: 50%; opacity: .85;
+  background: radial-gradient(circle closest-side, rgba(255, 255, 255, 0) 0 62%, #c77dff 62% 68%, #4cc9f0 68% 74%,
+              #80ed99 74% 80%, #ffd166 80% 86%, #ff9f1c 86% 92%, #ff6b8b 92% 99%, rgba(255, 255, 255, 0) 100%);
+}
+.phoebepuzzle-hill {
+  position: absolute; left: -25%; width: 150%; top: 72%; height: 70%; border-radius: 50%;
+  background: #9be38f; box-shadow: inset 0 1.6cqw 0 #c6f6b6;
+}
+.phoebepuzzle-sc-dusk .phoebepuzzle-hill { background: #b3e3a6; box-shadow: inset 0 1.6cqw 0 #d4f5c9; }
+.phoebepuzzle-sc-sea .phoebepuzzle-hill { background: #ffe2a8; box-shadow: inset 0 1.6cqw 0 #fff1cf; }
+.phoebepuzzle-prop {
+  position: absolute; transform: translate(-50%, -50%); line-height: 1; pointer-events: none;
+  font-family: "Apple Color Emoji", "Segoe UI Emoji", "Noto Color Emoji", sans-serif;
+  filter: drop-shadow(0 .5cqw 0 rgba(122, 46, 92, .15));
+}
+.phoebepuzzle-girl { position: absolute; left: -2%; top: -1%; width: 104%; height: 104%; transform-origin: 50% 94%; pointer-events: none; }
+.phoebepuzzle-girl img, .phoebepuzzle-pop-body img {
+  display: block; width: 100%; height: 100%; object-fit: contain; pointer-events: none; -webkit-user-drag: none;
+}
+.phoebepuzzle-girl img { filter: drop-shadow(0 1cqw 1.2cqw rgba(122, 46, 92, .22)); }
+.phoebepuzzle-flip img { transform: scaleX(-1); }
+.phoebepuzzle-wig { animation: phoebe-squish .5s ease-out; }
+
+/* pieces in the tray */
+.phoebepuzzle-tray {
+  flex: 1; min-height: 0; min-width: 0; align-self: stretch;
+  display: flex; flex-wrap: wrap; justify-content: center; align-content: center; gap: 14px;
+}
+.phoebepuzzle-wait { pointer-events: none; }
+.phoebepuzzle-wait .phoebepuzzle-piece { opacity: 0; transform: scale(.3); }
+.phoebepuzzle-piece {
+  position: relative; flex: none; padding: 0; margin: 0; border: 0; border-radius: 12px; background: #fff;
+  cursor: grab; touch-action: none; -webkit-tap-highlight-color: transparent;
+  box-shadow: 0 0 0 3px #fff, 0 6px 0 3px rgba(122, 46, 92, .16);
+  transform: rotate(var(--rot, 0deg)); transition: transform .15s, opacity .2s;
+}
+.phoebepuzzle-in .phoebepuzzle-piece { animation: phoebepuzzle-in .5s cubic-bezier(.2, 1.4, .4, 1) var(--d, 0ms) backwards; }
+.phoebepuzzle-piece.sel { z-index: 2; transform: rotate(0deg) scale(1.07); box-shadow: 0 0 0 6px #ffb703, 0 10px 18px rgba(122, 46, 92, .25); }
+.phoebepuzzle-piece.ghosted { opacity: .25; }
+.phoebepuzzle-piece.placed { display: none; }
+.phoebepuzzle-piece.phoebepuzzle-no { animation: phoebepuzzle-no .55s ease-in-out; }
+@keyframes phoebepuzzle-in { from { opacity: 0; transform: scale(.3) rotate(-25deg); } }
+@keyframes phoebepuzzle-no {
+  0%, 100% { transform: rotate(var(--rot, 0deg)); }
+  25% { transform: rotate(calc(var(--rot, 0deg) - 7deg)) scale(.96); }
+  50% { transform: rotate(calc(var(--rot, 0deg) + 6deg)); }
+  75% { transform: rotate(calc(var(--rot, 0deg) - 3deg)); }
+}
+
+/* the end: Phoebe jumps out of the frame */
+.phoebepuzzle-pop {
+  position: absolute; left: -2%; top: -1%; width: 104%; height: 104%; z-index: 5;
+  padding: 0; margin: 0; border: 0; background: none; cursor: pointer; -webkit-tap-highlight-color: transparent;
+  transform-origin: 50% 94%; animation: phoebepuzzle-pop .6s cubic-bezier(.2, 1.5, .4, 1) both;
+}
+.phoebepuzzle-pop-body { position: absolute; inset: 0; display: block; transform-origin: 50% 94%; }
+.phoebepuzzle-pop-body img { filter: drop-shadow(0 10px 14px rgba(122, 46, 92, .3)); }
+.phoebepuzzle-hop { animation: phoebe-hop .5s ease-in-out 3; }
+.phoebepuzzle-squish { animation: phoebe-squish .35s ease-out; }
+@keyframes phoebepuzzle-pop {
+  0% { transform: translateY(0) scale(1); }
+  60% { transform: translateY(-14%) scale(1.22); }
+  100% { transform: translateY(-8%) scale(1.15); }
+}
+
+.phoebepuzzle-confetti { position: fixed; top: 0; z-index: 80; pointer-events: none; line-height: 1; font-size: clamp(22px, 5vmin, 40px); }
+
+/* menu tile: Phoebe with dashed cut lines and one loose piece */
+.phoebepuzzle-icon {
+  position: relative; width: 100%; height: 100%; align-self: stretch; overflow: hidden; border-radius: 14px;
+  background: linear-gradient(#bfe9ff, #ffe6f3);
+}
+.phoebepuzzle-icon .phoebe-icon { position: absolute; inset: 0; border-radius: 0; }
+.phoebepuzzle-icon::before, .phoebepuzzle-icon::after { content: ''; position: absolute; z-index: 1; }
+.phoebepuzzle-icon::before { left: 50%; top: 0; height: 50%; border-left: 2px dashed rgba(255, 255, 255, .95); }
+.phoebepuzzle-icon::after { left: 0; top: 50%; width: 50%; border-top: 2px dashed rgba(255, 255, 255, .95); }
+.phoebepuzzle-icon-hole {
+  position: absolute; left: 50%; top: 50%; width: 50%; height: 50%; box-sizing: border-box;
+  background: rgba(255, 240, 248, .92); border: 2px dashed #ff9f1c;
+}
+.phoebepuzzle-icon-piece {
+  position: absolute; left: 50%; top: 50%; width: 50%; height: 50%; overflow: hidden; z-index: 2; border-radius: 4px;
+  background: linear-gradient(#e3f4ff, #ffe6f3);
+  box-shadow: 0 0 0 2px #fff, 0 3px 6px rgba(0, 0, 0, .25);
+  transform: translate(2%, -4%) rotate(12deg) scale(.88);
+}
+.phoebepuzzle-icon-piece .phoebe-icon { right: auto; bottom: auto; left: -100%; top: -100%; width: 200%; height: 200%; }
+
+@media (prefers-reduced-motion: reduce) {
+  .phoebepuzzle-piece, .phoebepuzzle-in .phoebepuzzle-piece, .phoebepuzzle-piece.phoebepuzzle-no,
+  .phoebepuzzle-wig, .phoebepuzzle-slot.phoebepuzzle-snap, .phoebepuzzle-pop, .phoebepuzzle-hop,
+  .phoebepuzzle-squish, .phoebepuzzle-whole.phoebepuzzle-out::after { animation: none !important; transition: none; }
+}

@@ -1,0 +1,83 @@
+/* Cuddle Phoebe (phoebetap) — big tappable Phoebe, tomato counter, outfit buttons */
+.game-phoebetap .prompt { color: #7a2e5c; }
+.phoebetap-wrap {
+  flex: 1; min-height: 0; position: relative; overflow: hidden;
+  display: flex; flex-direction: column; align-items: stretch;
+  padding: 0 10px 12px; touch-action: none; user-select: none; -webkit-user-select: none;
+}
+
+/* tomato counter */
+.phoebetap-count {
+  flex: none; align-self: center; display: flex; align-items: center; gap: .25em;
+  padding: .12em .6em; margin: 2px 0 4px; border-radius: 999px;
+  background: rgba(255, 255, 255, .85); box-shadow: 0 4px 0 rgba(255, 126, 182, .35);
+  font-size: clamp(28px, 9vmin, 60px); font-weight: 900; line-height: 1.1; color: #c2185b;
+  font-variant-numeric: tabular-nums; z-index: 2;
+}
+.phoebetap-tom { font-size: 1.05em; }
+.phoebetap-count b { min-width: 2.6ch; }
+
+/* big Phoebe: the box only covers the part of the 500x500 picture where she is
+   (x 14–86 %, y 18–100 %); the transparent rest of the picture hangs outside it */
+.phoebetap-mid {
+  flex: 1; min-height: 0; display: flex; align-items: center; justify-content: center;
+  container-type: size;
+}
+.phoebetap-phoebe {
+  position: relative; display: block; padding: 0; margin: 0; border: 0; background: none; cursor: pointer;
+  aspect-ratio: 72 / 82; width: min(90vw, 50vh); width: min(98cqw, 86cqh);
+  -webkit-tap-highlight-color: transparent; touch-action: manipulation; outline-offset: 6px;
+}
+.phoebetap-body { position: absolute; inset: 0; transform-origin: 50% 96%; }
+.phoebetap-img {
+  position: absolute; left: -19.44%; top: -21.95%; width: 138.89%; height: auto; aspect-ratio: 1;
+  object-fit: contain; pointer-events: none; -webkit-user-drag: none;
+  filter: drop-shadow(0 8px 10px rgba(122, 46, 92, .18));
+  animation: phoebetap-breathe 2.6s ease-in-out infinite; transform-origin: 50% 100%;
+}
+@keyframes phoebetap-breathe { 0%, 100% { transform: scale(1, 1); } 50% { transform: scale(1.015, .985); } }
+.phoebetap-squish { animation: phoebe-squish .32s ease-out; }
+.phoebetap-hop { animation: phoebe-hop .45s ease-in-out 2; }
+
+/* floating hearts / tomatoes / stars (live on document.body, position fixed) */
+.phoebetap-float {
+  position: fixed; z-index: 60; pointer-events: none; line-height: 1;
+  font-size: clamp(30px, 8vmin, 60px); transform: translate(-50%, -50%);
+  animation: phoebe-float-up 1.2s ease-out both;
+}
+.phoebetap-confetti {
+  position: fixed; top: 0; z-index: 80; pointer-events: none; line-height: 1;
+  font-size: clamp(22px, 5vmin, 40px);
+}
+
+/* three round outfit buttons */
+.phoebetap-looks {
+  flex: none; display: flex; justify-content: center; align-items: center;
+  gap: clamp(12px, 5vmin, 36px); padding-top: 6px; z-index: 2;
+}
+.phoebetap-look {
+  --s: clamp(70px, 22vmin, 150px);
+  width: var(--s); height: var(--s); flex: none; padding: 0; border-radius: 50%; overflow: hidden; cursor: pointer;
+  background: radial-gradient(circle at 50% 40%, #fff, #ffe3f1); border: 5px solid #fff;
+  box-shadow: 0 5px 0 rgba(255, 126, 182, .35), 0 6px 14px rgba(122, 46, 92, .15);
+  -webkit-tap-highlight-color: transparent; touch-action: manipulation;
+  transition: border-color .2s, transform .2s;
+}
+.phoebetap-look.on { border-color: #ff7eb6; transform: scale(1.06); }
+.phoebetap-look .phoebetap-look-img { object-fit: contain; object-position: 50% 50%; transform: scale(1.45); transform-origin: 50% 70%; }
+.phoebetap-bump { animation: phoebe-squish .3s ease-out; }
+.phoebetap-look.on.phoebetap-bump { animation: phoebetap-bump-on .3s ease-out; }
+@keyframes phoebetap-bump-on { 0%, 100% { transform: scale(1.06); } 40% { transform: scale(1.18, .94); } }
+
+/* landscape: counter in the top-left corner, outfit buttons in a column on the right */
+@media (orientation: landscape) {
+  .phoebetap-wrap { flex-direction: row; padding: 0 12px 10px; }
+  .phoebetap-count { position: absolute; left: 12px; top: 4px; margin: 0; }
+  .phoebetap-looks { flex-direction: column; padding: 0 0 0 8px; gap: clamp(8px, 3vmin, 24px); }
+  .phoebetap-look { --s: clamp(64px, min(22vmin, 24vh), 150px); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .phoebetap-img, .phoebetap-look { animation: none !important; transition: none; }
+  .phoebetap-bump { animation: none !important; }
+}

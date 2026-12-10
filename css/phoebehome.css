@@ -1,0 +1,52 @@
+/* Phoebe's little house (js/games/phoebehome.js) */
+.phoebehome-icon { position: relative; width: 100%; height: 100%; }
+.phoebehome-icon > span { position: absolute; right: 4%; bottom: 4%; font-size: clamp(22px, 6vmin, 38px); }
+.phoebehome-wrap { flex: 1; min-height: 0; display: flex; flex-direction: column; align-items: center; gap: 8px; padding: 4px 10px 12px; container-type: size; }
+.phoebehome-bar { flex: none; display: flex; gap: 12px; align-items: center; justify-content: center; flex-wrap: wrap; }
+.phoebehome-tom, .phoebehome-next { display: flex; align-items: center; gap: 6px; background: #fff; border-radius: 999px; padding: 4px 16px; box-shadow: 0 4px 0 #f15bb533; font-weight: 900; font-size: clamp(18px, 5vmin, 30px); color: #c1121f; }
+.phoebehome-sil { font-style: normal; filter: grayscale(1) brightness(0); opacity: .35; font-size: 1.2em; }
+.phoebehome-need { font-size: .75em; letter-spacing: -2px; opacity: .55; }
+.phoebehome-need b { letter-spacing: 0; margin-left: 4px; }
+.phoebehome-room {
+  position: relative; flex: none; aspect-ratio: 5 / 4;
+  width: min(100cqw - 20px, (100cqh - 70px) * 1.25); container-type: inline-size;
+  border-radius: 24px; overflow: hidden; border: 5px solid #fff; box-shadow: 0 8px 0 #f15bb52e, 0 14px 30px #9b5de533;
+}
+.phoebehome-wall { position: absolute; inset: 0 0 26% 0; background: radial-gradient(circle at 20px 20px, #ffffff66 3px, transparent 4px) 0 0 / 40px 40px, linear-gradient(#ffd6ec, #f8c8e6); }
+.phoebehome-floor { position: absolute; inset: 74% 0 0 0; background: repeating-linear-gradient(90deg, #e0a872 0 18%, #d39660 18% 19%), #e0a872; box-shadow: inset 0 6px 0 #c98b56; }
+.phoebehome-window { position: absolute; left: 38%; top: 6%; width: 24%; height: 30%; border-radius: 14px; border: 6px solid #fff; background: linear-gradient(#8fd3ff, #d4f1ff); box-shadow: 0 4px 0 #0001; overflow: hidden; }
+.phoebehome-window i { position: absolute; right: 12%; top: 14%; width: 26%; aspect-ratio: 1; border-radius: 50%; background: #ffd93d; box-shadow: 0 0 14px #ffd93d; }
+.phoebehome-dark { position: absolute; inset: 0; background: radial-gradient(circle at 88% 12%, #ffeaa766 0 10%, #1b1f4acc 34%); opacity: 0; transition: opacity .5s; pointer-events: none; z-index: 3; }
+.phoebehome-room.night .phoebehome-dark { opacity: 1; }
+.phoebehome-room.night .phoebehome-window { background: linear-gradient(#1b1f4a, #3a3f7a); }
+.phoebehome-room.night .phoebehome-window i { background: #fffbe0; box-shadow: -6px 0 0 0 #3a3f7a inset, 0 0 12px #fffbe0; }
+.phoebehome-thing { position: absolute; z-index: 2; transform: translate(-50%, -50%); width: calc(var(--s) * 1cqw); aspect-ratio: 1; display: grid; place-items: center; padding: 0; background: none; border: 0; touch-action: none; }
+.phoebehome-thing span { display: block; font-size: calc(var(--s) * .85cqw); line-height: 1; filter: drop-shadow(0 3px 0 #0002); }
+.phoebehome-thing[data-id="lamp"] { z-index: 4; }
+.phoebehome-thing.locked span { filter: grayscale(1) brightness(0); opacity: .13; }
+.phoebehome-thing.locked::after { content: "?"; position: absolute; font-weight: 900; font-size: calc(var(--s) * .45cqw); color: #fff; text-shadow: 0 2px 0 #0003; }
+.phoebehome-thing[data-id="crown"]:not(.locked) { display: none; }
+.phoebehome-girl { position: absolute; z-index: 2; left: 50%; bottom: 1%; width: 46cqw; aspect-ratio: 1; transform: translateX(-50%); padding: 0; background: none; border: 0; touch-action: none; }
+.phoebehome-girl img { width: 100%; height: 100%; object-fit: contain; transform-origin: 50% 95%; pointer-events: none; }
+.phoebehome-girl.look-left img { scale: -1 1; }
+.phoebehome-girl::before { content: "👑"; position: absolute; left: 50%; top: 27%; transform: translate(-50%, -50%) scale(0); font-size: 9cqw; transition: transform .3s cubic-bezier(.2,1.6,.4,1); z-index: 1; }
+.phoebehome-girl.crowned::before { transform: translate(-50%, -50%) scale(1); }
+.phoebehome-squish { animation: phoebe-squish .45s ease-out; }
+.phoebehome-pop { position: absolute; font-size: calc(var(--s) * .5cqw); animation: phoebe-float-up 1.2s ease-out forwards; left: 50%; top: 30%; }
+.phoebehome-boing { animation: phoebehome-boing .6s ease-out; }
+.phoebehome-wiggle, .wiggle-no { animation: phoebehome-wiggle .5s ease-in-out; }
+.phoebehome-light, .phoebehome-shine, .phoebehome-grow { animation: phoebehome-shine .7s ease-out; }
+.phoebehome-fly { animation: phoebehome-fly 2.2s ease-in-out; }
+.phoebehome-swim { animation: phoebehome-swim 1.4s ease-in-out; }
+.phoebehome-play { animation: phoebehome-boing .25s ease-out 4; }
+.phoebehome-ride { animation: phoebehome-ride 2s ease-in-out; }
+.phoebehome-launch { animation: phoebehome-launch 2.2s ease-in; }
+.phoebehome-wear { animation: phoebehome-shine .5s ease-out; }
+@keyframes phoebehome-boing { 30% { transform: scale(1.2, .8); } 60% { transform: scale(.9, 1.15) translateY(-12%); } }
+@keyframes phoebehome-wiggle { 25% { transform: rotate(-14deg); } 75% { transform: rotate(14deg); } }
+@keyframes phoebehome-shine { 40% { transform: scale(1.35); filter: drop-shadow(0 0 12px #fff6a8) brightness(1.2); } }
+@keyframes phoebehome-fly { 50% { transform: translateY(-120%) rotate(8deg); } }
+@keyframes phoebehome-swim { 25% { transform: translateX(40%) scaleX(-1); } 75% { transform: translateX(-40%); } }
+@keyframes phoebehome-ride { 45% { transform: translateX(160%); opacity: 1; } 50% { transform: translateX(160%); opacity: 0; } 55% { transform: translateX(-160%); opacity: 0; } 60% { opacity: 1; } }
+@keyframes phoebehome-launch { 15% { transform: translateY(6%); } 70% { transform: translateY(-500%); opacity: 1; } 71% { opacity: 0; transform: translateY(200%); } 100% { opacity: 1; transform: none; } }
+@media (prefers-reduced-motion: reduce) { .phoebehome-thing span, .phoebehome-girl img { animation: none !important; } }
