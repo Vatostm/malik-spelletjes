@@ -29,7 +29,7 @@ Speech.rate = Store.d.rate;
 Sound.enabled = Store.d.sfx;
 
 const PTS_PER_LEVEL = 5;
-const APP_VERSION = 'v17';
+const APP_VERSION = 'v18';
 
 /* ---------------- rewards: new things unlock as he earns stars ---------------- */
 const Rewards = (() => {
@@ -387,7 +387,8 @@ const App = (() => {
     teeth: 'home', hands: 'home', tidy: 'home', dress: 'home',
     xmas: 'party', sint: 'party', easter: 'party', lantern: 'party',
     chibibubbles: 'phoebe', phoebetap: 'phoebe', phoebedress: 'phoebe', phoebehide: 'phoebe', phoebecount: 'phoebe',
-    phoebepuzzle: 'phoebe', phoebememory: 'phoebe', phoebecatch: 'phoebe', phoebephone: 'phoebe', phoebebath: 'phoebe', phoebeparty: 'phoebe', phoebehome: 'phoebe'
+    phoebepuzzle: 'phoebe', phoebememory: 'phoebe', phoebecatch: 'phoebe', phoebephone: 'phoebe', phoebebath: 'phoebe', phoebeparty: 'phoebe', phoebehome: 'phoebe',
+    friendsband: 'phoebe', nuonuochase: 'phoebe', gugufish: 'phoebe', nuonuopop: 'phoebe', friendswho: 'phoebe'
   };
   const CAT_ICON = {
     vehicles: () => Art.svg('car'),
@@ -399,7 +400,7 @@ const App = (() => {
   };
   const ORDER = ['explore', 'find', 'sounds', 'garage', 'traffic', 'drive', 'puzzle', 'shadows', 'places', 'wash',
     'farm', 'moo', 'feed', 'apuzzle', 'ashadows', 'fruit', 'body', 'colors', 'count', 'size', 'shapes', 'music',
-    'phoebetap', 'phoebehome', 'chibibubbles', 'phoebehide', 'phoebedress', 'phoebecount', 'phoebepuzzle', 'phoebememory',
+    'phoebetap', 'phoebehome', 'friendsband', 'nuonuochase', 'gugufish', 'nuonuopop', 'friendswho', 'chibibubbles', 'phoebehide', 'phoebedress', 'phoebecount', 'phoebepuzzle', 'phoebememory',
     'phoebecatch', 'phoebephone', 'phoebebath', 'phoebeparty',
     'teeth', 'hands', 'tidy', 'dress', 'xmas', 'sint', 'easter', 'lantern'];
   function register(g) { g.cat = CAT_OF[g.id] || g.cat || 'learn'; games.push(g); }
@@ -423,7 +424,7 @@ const App = (() => {
     const tiles = homeEl.querySelector('.tiles');
     const tab = Store.d.tab || 'vehicles';
     homeEl.dataset.tab = tab;
-    if (tab === 'phoebe') Phoebe.preload();
+    if (tab === 'phoebe') { Phoebe.preload(); Friends.preload(); }
     homeEl.querySelectorAll('.cat').forEach(b => b.addEventListener('click', () => {
       Sound.init(); Sound.pop(2);
       Store.d.tab = b.dataset.cat; Store.save();

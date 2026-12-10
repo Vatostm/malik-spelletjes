@@ -1,0 +1,157 @@
+/* =========================================================
+   Peekaboo Nuonuo (nuonuopop) — gentle whack-a-mole in a sunny garden
+   ========================================================= */
+.game-nuonuopop { background: linear-gradient(#bfe6ff, #e6f6ff 55%, #f2fbe9); }
+.game-nuonuopop .prompt { color: #2f5a52; }
+
+/* scene: sky + grass hill + sun; stars on top, hiding spots in the middle, big Phoebe at the side */
+.nuonuopop-scene {
+  position: absolute; inset: 0; overflow: hidden; container-type: size;
+  display: grid; grid-template-columns: minmax(0, 1fr); grid-template-rows: auto minmax(0, 1fr) minmax(0, 29%);
+  grid-template-areas: "stars" "field" "side";
+  transition: opacity .35s ease; touch-action: none; user-select: none; -webkit-user-select: none;
+}
+.nuonuopop-scene.nuonuopop-hidden { opacity: 0; }
+.nuonuopop-scene::before {
+  content: ''; position: absolute; left: -15%; right: -15%; bottom: 0; height: 40%; z-index: 0; pointer-events: none;
+  background: linear-gradient(#a6e3a1, #6fc47a); border-radius: 50% 50% 0 0 / 26% 26% 0 0;
+}
+.nuonuopop-sun {
+  position: absolute; top: 1.5vmin; right: 3vmin; width: 11vmin; height: 11vmin; border-radius: 50%; z-index: 0; pointer-events: none;
+  background: radial-gradient(circle at 40% 40%, #fff6b0, #ffd84d 70%); box-shadow: 0 0 0 2vmin rgba(255, 216, 77, .25);
+  animation: nuonuopop-sun 5s ease-in-out infinite;
+}
+@keyframes nuonuopop-sun { 0%, 100% { box-shadow: 0 0 0 1.4vmin rgba(255, 216, 77, .25); } 50% { box-shadow: 0 0 0 3vmin rgba(255, 216, 77, .18); } }
+
+/* star counter */
+.nuonuopop-stars { grid-area: stars; position: relative; z-index: 4; display: flex; justify-content: center; gap: clamp(4px, 2vmin, 16px); padding: 0 14vmin 4px; pointer-events: none; }
+.nuonuopop-star { font-size: clamp(30px, 9vmin, 64px); line-height: 1.1; filter: grayscale(1) opacity(.32); transition: filter .25s; }
+.nuonuopop-star.on { filter: drop-shadow(0 3px 0 #fff) drop-shadow(0 3px 4px rgba(200, 140, 0, .35)); }
+.nuonuopop-bump { animation: nuonuopop-bump .45s cubic-bezier(.3, 1.6, .5, 1); }
+@keyframes nuonuopop-bump { 0% { transform: scale(.4); } 60% { transform: scale(1.35); } 100% { transform: scale(1); } }
+
+/* field with the hiding spots */
+.nuonuopop-field { grid-area: field; position: relative; z-index: 2; min-height: 0; min-width: 0; margin: 0 2vmin 1.5vmin; }
+.nuonuopop-spots { position: absolute; inset: 0; }
+
+.nuonuopop-spot {
+  position: absolute; left: 0; top: 0; width: var(--s, 30vmin); height: var(--s, 30vmin); padding: 0; margin: 0; border: 0; background: none;
+  isolation: isolate; cursor: pointer; touch-action: none; -webkit-tap-highlight-color: transparent; user-select: none;
+}
+.nuonuopop-spot.is-out, .nuonuopop-spot.is-up { z-index: 3; }
+.nuonuopop-spot.is-out { z-index: 5; }
+.nuonuopop-spot::after {
+  content: ''; position: absolute; left: 4%; right: 4%; bottom: -3%; height: 9%; z-index: 0; border-radius: 50%;
+  background: radial-gradient(closest-side, rgba(30, 90, 40, .32), rgba(30, 90, 40, 0));
+}
+/* the friend lives behind the cover; the box above the spot lets her head stick out */
+.nuonuopop-back { position: absolute; left: -10%; right: -10%; bottom: 0; height: 230%; overflow: hidden; pointer-events: none; z-index: 1; }
+.nuonuopop-who {
+  position: absolute; bottom: 0; width: calc(var(--bw, 88%) / 1.2); left: calc((100% - var(--bw, 88%) / 1.2) / 2); aspect-ratio: var(--ar, 1);
+  transform: translateY(var(--hide, 100%)); transform-origin: 50% 100%; opacity: 0;
+  transition: transform .32s cubic-bezier(.34, 1.4, .64, 1), opacity 0s linear .32s;
+}
+.nuonuopop-spot.is-up .nuonuopop-who { transform: translateY(var(--peek, 0%)); pointer-events: auto; opacity: 1; transition: transform .32s cubic-bezier(.34, 1.4, .64, 1), opacity 0s; }
+.nuonuopop-spot.is-out .nuonuopop-who { transform: translateY(var(--out, -40%)) scale(1.1); pointer-events: auto; opacity: 1; transition: transform .42s cubic-bezier(.34, 1.4, .64, 1), opacity 0s; }
+.nuonuopop-inner { position: relative; width: 100%; height: 100%; transform-origin: 50% 100%; }
+.nuonuopop-pic { display: block; width: 100%; height: 100%; object-fit: contain; pointer-events: none; -webkit-user-drag: none; filter: drop-shadow(0 4px 6px rgba(40, 70, 60, .18)); }
+.nuonuopop-zz {
+  position: absolute; top: 0; right: 2%; font-size: calc(var(--s, 200px) * .2); line-height: 1; pointer-events: none;
+  animation: nuonuopop-zz 1.6s ease-in-out infinite;
+}
+.nuonuopop-who[data-who="gugu"] .nuonuopop-zz { display: none; }
+@keyframes nuonuopop-zz { 0%, 100% { transform: translateY(0) rotate(-6deg); } 50% { transform: translateY(-14%) rotate(6deg); } }
+.nuonuopop-zz.nuonuopop-zzpop { animation: nuonuopop-bump .45s cubic-bezier(.3, 1.6, .5, 1); }
+
+/* the hiding places */
+.nuonuopop-cover { position: absolute; inset: 0; z-index: 2; transform-origin: 50% 100%; pointer-events: none; }
+.nuonuopop-cover svg { display: block; width: 100%; height: 100%; }
+.nuonuopop-shake .nuonuopop-cover { animation: nuonuopop-shake .22s ease-in-out infinite; }
+.nuonuopop-wobble .nuonuopop-cover { animation: nuonuopop-wobble .5s ease-in-out; }
+.nuonuopop-hint .nuonuopop-cover { filter: drop-shadow(0 0 1.4vmin #ffd60a) drop-shadow(0 0 .5vmin #ffd60a); }
+.nuonuopop-hint .nuonuopop-pic { filter: drop-shadow(0 0 1.4vmin #ffd60a) drop-shadow(0 0 .5vmin #fff3a0); }
+@keyframes nuonuopop-shake { 0%, 100% { transform: rotate(0) scale(1); } 25% { transform: rotate(-2.5deg) scale(1.02, .98); } 75% { transform: rotate(2.5deg) scale(1.02, .98); } }
+@keyframes nuonuopop-wobble { 0%, 100% { transform: rotate(0); } 20% { transform: rotate(-5deg); } 40% { transform: rotate(4deg); } 60% { transform: rotate(-3deg); } 80% { transform: rotate(2deg); } }
+
+/* her moves */
+.nuonuopop-wiggle .nuonuopop-inner { animation: nuonuopop-wiggle .9s ease-in-out infinite; }
+.nuonuopop-inner.nuonuopop-jump { animation: nuonuopop-jump .6s ease-out; }
+.nuonuopop-inner.nuonuopop-squish { animation: phoebe-squish .4s ease-out; }
+.nuonuopop-flip .nuonuopop-inner { animation: nuonuopop-flip .8s ease-in-out; transform-origin: 50% 55%; }
+@keyframes nuonuopop-wiggle { 0%, 100% { transform: rotate(0); } 25% { transform: rotate(-7deg); } 75% { transform: rotate(7deg); } }
+@keyframes nuonuopop-jump { 0% { transform: scale(1, 1); } 30% { transform: translateY(-16%) scale(.94, 1.08); } 60% { transform: translateY(0) scale(1.1, .9); } 80% { transform: scale(.97, 1.03); } 100% { transform: scale(1, 1); } }
+@keyframes nuonuopop-flip { 0% { transform: translateY(0) rotate(0); } 50% { transform: translateY(-30%) rotate(-180deg); } 100% { transform: translateY(0) rotate(-360deg); } }
+
+/* big Phoebe at the side */
+.nuonuopop-side { grid-area: side; position: relative; z-index: 3; min-height: 0; container-type: size; display: flex; align-items: flex-end; justify-content: center; }
+.nuonuopop-phoebe {
+  position: relative; display: block; flex: none; padding: 0; margin: 0 0 1%; border: 0; background: none; cursor: pointer;
+  aspect-ratio: 72 / 82; width: min(90cqw, 96cqh * 72 / 82);
+  -webkit-tap-highlight-color: transparent; touch-action: manipulation;
+}
+.nuonuopop-pbody { position: absolute; inset: 0; transform-origin: 50% 96%; }
+.nuonuopop-pbody.nuonuopop-hop { animation: phoebe-hop .45s ease-in-out 2; }
+.nuonuopop-pbody.nuonuopop-squish { animation: phoebe-squish .4s ease-out; }
+.nuonuopop-pimg {
+  position: absolute; left: -19.44%; top: -21.95%; width: 138.89%; height: auto; aspect-ratio: 1;
+  object-fit: contain; pointer-events: none; -webkit-user-drag: none; transform-origin: 50% 100%;
+  filter: drop-shadow(0 6px 8px rgba(60, 40, 90, .18));
+  animation: nuonuopop-breathe 2.6s ease-in-out infinite;
+}
+@keyframes nuonuopop-breathe { 0%, 100% { transform: scale(1, 1); } 50% { transform: scale(1.015, .985); } }
+
+/* flying bits (on document.body) */
+.nuonuopop-float {
+  position: fixed; z-index: 60; pointer-events: none; line-height: 1;
+  font-size: clamp(28px, 7vmin, 54px); transform: translate(-50%, -50%);
+  animation: phoebe-float-up 1.2s ease-out both;
+}
+.nuonuopop-fly { position: fixed; z-index: 61; pointer-events: none; line-height: 1; font-size: clamp(34px, 10vmin, 70px); transform: translate(-50%, -50%); }
+
+/* round end: Nuonuo asleep against Phoebe */
+.nuonuopop-lap {
+  position: absolute; inset: 0; z-index: 10; display: flex; align-items: center; justify-content: center;
+  background: radial-gradient(circle at 50% 55%, rgba(255, 255, 255, .75), rgba(214, 200, 255, .82) 70%);
+  opacity: 0; transition: opacity .5s ease; pointer-events: none;
+}
+.nuonuopop-lap.on { opacity: 1; pointer-events: auto; }
+.nuonuopop-lapbox { position: relative; aspect-ratio: 72 / 82; width: min(68cqw, 80cqh * 72 / 82); transform: translateX(-8%); }
+.nuonuopop-lapphoebe {
+  position: absolute; left: -19.44%; top: -21.95%; width: 138.89%; height: auto; aspect-ratio: 1; object-fit: contain;
+  transform: rotate(5deg); transform-origin: 50% 100%; animation: nuonuopop-sway 3s ease-in-out infinite;
+}
+.nuonuopop-lap .nuonuopop-lapnuo {
+  position: absolute; left: 52%; bottom: -6%; width: 56%; height: auto; transform-origin: 30% 100%;
+  animation: nuonuopop-sleep 3s ease-in-out infinite;
+}
+@keyframes nuonuopop-sway { 0%, 100% { transform: rotate(5deg); } 50% { transform: rotate(7deg); } }
+@keyframes nuonuopop-sleep { 0%, 100% { transform: rotate(-8deg) scale(1); } 50% { transform: rotate(-8deg) scale(1.025, .975); } }
+.nuonuopop-z {
+  position: absolute; left: 92%; top: 48%; font-weight: 900; color: #6c5ba7; line-height: 1;
+  font-size: min(9cqw, 10cqh); text-shadow: 0 2px 0 #fff; opacity: 0;
+  animation: nuonuopop-z 2.4s ease-out infinite;
+}
+.nuonuopop-z2 { animation-delay: .8s; font-size: min(7cqw, 8cqh); }
+.nuonuopop-z3 { animation-delay: 1.6s; font-size: min(5.5cqw, 6.5cqh); }
+@keyframes nuonuopop-z { 0% { transform: translate(0, 0) scale(.5); opacity: 0; } 20% { opacity: 1; } 100% { transform: translate(40%, -180%) scale(1.2); opacity: 0; } }
+
+/* landscape: Phoebe on the left, stars + field on the right */
+@media (orientation: landscape) {
+  .nuonuopop-scene {
+    grid-template-columns: minmax(0, 28%) minmax(0, 1fr); grid-template-rows: auto minmax(0, 1fr);
+    grid-template-areas: "side stars" "side field";
+  }
+  .nuonuopop-side { justify-content: center; align-items: flex-end; }
+  .nuonuopop-phoebe { width: min(96cqw, 88cqh * 72 / 82); }
+  .nuonuopop-stars { padding: 0 12vmin 2px 0; }
+  .nuonuopop-star { font-size: clamp(28px, 8vmin, 60px); }
+  .nuonuopop-field { margin: 0 2vmin 2vmin 0; }
+  .nuonuopop-lapbox { width: min(50cqw, 84cqh * 72 / 82); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .nuonuopop-sun, .nuonuopop-zz, .nuonuopop-pimg, .nuonuopop-lapphoebe, .nuonuopop-lap .nuonuopop-lapnuo,
+  .nuonuopop-shake .nuonuopop-cover, .nuonuopop-wiggle .nuonuopop-inner, .nuonuopop-flip .nuonuopop-inner { animation: none !important; }
+  .nuonuopop-z { animation-duration: 4s; }
+  .nuonuopop-who, .nuonuopop-scene, .nuonuopop-lap { transition-duration: .15s; }
+}

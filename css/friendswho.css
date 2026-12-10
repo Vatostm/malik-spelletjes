@@ -1,0 +1,170 @@
+/* =========================================================
+   Who says that? (friendswho) — listening game with Phoebe, Gugu Gaga and Nuonuo
+   ========================================================= */
+.game-screen.game-friendswho { background: linear-gradient(#efe3ff, #ffe6f3 60%, #e5f6ec); }
+.game-friendswho .prompt { color: #4a2380; }
+
+/* menu tile: Phoebe in the middle, Gugu Gaga and Nuonuo on the sides, a big ❓ */
+.friendswho-icon { overflow: hidden; border-radius: 14px; }
+.friendswho-icon .friendswho-icon-g, .friendswho-icon .friendswho-icon-n { position: absolute; bottom: 0; height: 60%; width: auto; pointer-events: none; user-select: none; -webkit-user-drag: none; }
+.friendswho-icon .friendswho-icon-g { left: -3%; aspect-ratio: 322 / 412; }
+.friendswho-icon .friendswho-icon-n { right: -8%; aspect-ratio: 1; }
+.friendswho-icon > b { top: 0; bottom: auto; }
+
+/* ---------- scene: the door + the row of friends ---------- */
+.game-friendswho .friendswho-scene {
+  position: absolute; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center;
+  gap: calc(var(--g, 12px) * 1.5); transition: opacity .35s ease; user-select: none;
+}
+.game-friendswho .friendswho-scene.friendswho-side { flex-direction: row; }
+.game-friendswho .friendswho-scene.friendswho-hidden { opacity: 0; }
+/* door box = 1.3 x 1.48 door widths (keep in sync with DOOR_W / DOOR_H in the js): "?" badge on top, ring + 🔊 below, waves on the sides */
+.game-friendswho .friendswho-doorbox {
+  flex: none; display: flex; align-items: flex-start; justify-content: center; box-sizing: border-box;
+  width: calc(var(--dw, 40vmin) * 1.3); height: calc(var(--dw, 40vmin) * 1.48); padding-top: calc(var(--dw, 40vmin) * .14);
+}
+
+/* ---------- the door ---------- */
+.game-friendswho .friendswho-door {
+  position: relative; flex: none; width: var(--dw, 40vmin); height: calc(var(--dw, 40vmin) * 1.25);
+  padding: 0; border: 0; background: none; touch-action: none; -webkit-tap-highlight-color: transparent; cursor: pointer;
+}
+.game-friendswho .friendswho-frame {
+  position: absolute; inset: 0; border-radius: 50% 50% 0 0 / 30% 30% 0 0; perspective: calc(var(--dw, 40vmin) * 5);
+  box-shadow: 0 0 0 calc(var(--dw, 40vmin) * .045) #6a35b5, 0 0 0 calc(var(--dw, 40vmin) * .07) #ffd23f, 0 calc(var(--dw, 40vmin) * .05) calc(var(--dw, 40vmin) * .06) rgba(74, 35, 128, .3);
+}
+.game-friendswho .friendswho-inside {
+  position: absolute; inset: 0; border-radius: inherit; overflow: hidden;
+  background:
+    radial-gradient(ellipse 42% 7% at 50% 95%, rgba(155, 93, 229, .28), rgba(155, 93, 229, 0)),
+    radial-gradient(circle at 50% 62%, #fffbe6 0 28%, #ffe3f3 58%, #e2ccff);
+}
+/* the girl behind the door: invisible until the door opens (or a shadow on level 3) */
+.game-friendswho .friendswho-who {
+  position: absolute; left: 8%; width: 84%; aspect-ratio: 1; bottom: 3%; z-index: 1; opacity: 0;
+  transform-origin: 50% 100%; transition: transform .55s cubic-bezier(.34, 1.56, .64, 1), opacity .2s;
+}
+.game-friendswho .friendswho-who .friendswho-pic { width: 100%; height: 100%; }
+.game-friendswho .friendswho-shadow .friendswho-who { opacity: 1; }
+.game-friendswho .friendswho-out .friendswho-who { opacity: 1; z-index: 3; transform: translateY(-6%) scale(1.3); }
+.game-friendswho .friendswho-who .friendswho-img { transition: filter .7s ease; }
+.game-friendswho .friendswho-shadow .friendswho-who .friendswho-img { filter: brightness(0) drop-shadow(0 0 calc(var(--dw, 40vmin) * .02) #fff); }
+.game-friendswho .friendswho-shadow.friendswho-out .friendswho-who .friendswho-img { filter: brightness(1) drop-shadow(0 0 0 rgba(255, 255, 255, 0)); }
+.game-friendswho .friendswho-shadow:not(.friendswho-out) .friendswho-who .friendswho-pic { animation: friendswho-bob 1.8s ease-in-out infinite; }
+.game-friendswho .friendswho-out .friendswho-who .friendswho-pic { animation: friendswho-jump .6s ease-in-out .35s 2 both; }
+
+/* two door leaves that swing open towards you */
+.game-friendswho .friendswho-leaf {
+  position: absolute; top: 0; bottom: 0; width: 50%; z-index: 2; box-sizing: border-box;
+  background: linear-gradient(160deg, #c08cff, #8a4fd8 70%, #7a42c8);
+  border: calc(var(--dw, 40vmin) * .012) solid #6a35b5;
+  transition: transform .65s cubic-bezier(.45, 1.45, .55, 1);
+}
+.game-friendswho .friendswho-leaf::before {
+  content: ''; position: absolute; inset: 22% 16% 10%; border-radius: 14%;
+  border: calc(var(--dw, 40vmin) * .012) solid rgba(255, 255, 255, .35);
+}
+.game-friendswho .friendswho-leaf-l { left: 0; transform-origin: 0 50%; border-radius: 100% 0 0 0 / 30% 0 0 0; }
+.game-friendswho .friendswho-leaf-r { right: 0; transform-origin: 100% 50%; border-radius: 0 100% 0 0 / 0 30% 0 0; }
+.game-friendswho .friendswho-open .friendswho-leaf-l { transform: rotateY(-100deg); }
+.game-friendswho .friendswho-open .friendswho-leaf-r { transform: rotateY(100deg); }
+.game-friendswho .friendswho-knob { position: absolute; top: 58%; width: 14%; aspect-ratio: 1; border-radius: 50%; background: radial-gradient(circle at 35% 35%, #fff6b0, #ffc300 60%, #d99a00); box-shadow: 0 2px 2px rgba(0, 0, 0, .25); }
+.game-friendswho .friendswho-leaf-l .friendswho-knob { right: 9%; }
+.game-friendswho .friendswho-leaf-r .friendswho-knob { left: 9%; }
+.game-friendswho .friendswho-deco { position: absolute; top: 36%; left: 50%; transform: translateX(-50%); font-style: normal; line-height: 1; font-size: calc(var(--dw, 40vmin) * .13); filter: drop-shadow(0 2px 0 rgba(0, 0, 0, .15)); }
+
+/* big "?" above the door, gone when it opens */
+.game-friendswho .friendswho-q {
+  position: absolute; top: -9%; left: 50%; z-index: 4; width: calc(var(--dw, 40vmin) * .26); aspect-ratio: 1; margin-left: calc(var(--dw, 40vmin) * -.13);
+  border-radius: 50%; background: #ffd23f; color: #6a35b5; display: grid; place-items: center;
+  font: 900 calc(var(--dw, 40vmin) * .19) / 1 system-ui, sans-serif; box-shadow: 0 calc(var(--dw, 40vmin) * .015) 0 #d99a00, 0 0 0 calc(var(--dw, 40vmin) * .015) #fff;
+  animation: friendswho-qbob 1.6s ease-in-out infinite; transition: opacity .3s, scale .3s;
+}
+.game-friendswho .friendswho-open .friendswho-q { opacity: 0; scale: .3; }
+
+/* sound waves on both sides + speaker badge */
+.game-friendswho .friendswho-waves { position: absolute; top: 50%; width: calc(var(--dw, 40vmin) * .09); height: calc(var(--dw, 40vmin) * .3); margin-top: calc(var(--dw, 40vmin) * -.15); pointer-events: none; }
+.game-friendswho .friendswho-waves-r { left: calc(100% + var(--dw, 40vmin) * .065); }
+.game-friendswho .friendswho-waves-l { right: calc(100% + var(--dw, 40vmin) * .065); transform: scaleX(-1); }
+.game-friendswho .friendswho-waves svg { display: block; width: 100%; height: 100%; overflow: visible; }
+.game-friendswho .friendswho-waves path { fill: none; stroke: #9b5de5; stroke-width: 7; stroke-linecap: round; opacity: .15; }
+.game-friendswho .friendswho-sounding .friendswho-waves path { animation: friendswho-wave .9s ease-in-out infinite; }
+.game-friendswho .friendswho-sounding .friendswho-waves path:nth-child(2) { animation-delay: .15s; }
+.game-friendswho .friendswho-sounding .friendswho-waves path:nth-child(3) { animation-delay: .3s; }
+.game-friendswho .friendswho-spk {
+  position: absolute; right: -8%; bottom: -3%; z-index: 5; width: calc(var(--dw, 40vmin) * .22); aspect-ratio: 1; border-radius: 50%;
+  background: #fff; display: grid; place-items: center; font-size: calc(var(--dw, 40vmin) * .13); line-height: 1;
+  box-shadow: 0 calc(var(--dw, 40vmin) * .015) 0 rgba(74, 35, 128, .25);
+}
+.game-friendswho .friendswho-sounding .friendswho-spk { animation: friendswho-pulse .45s ease-in-out infinite alternate; }
+
+/* door moves: knock knock, rattle while someone talks inside, push when tapped */
+.game-friendswho .friendswho-knock .friendswho-frame { animation: friendswho-knock .55s ease-in-out; }
+.game-friendswho .friendswho-rattle:not(.friendswho-open) .friendswho-frame { animation: friendswho-rattle .6s ease-in-out; }
+.game-friendswho .friendswho-door.friendswho-push { animation: friendswho-push .3s ease-out; }
+
+/* ---------- the friends to choose from ---------- */
+.game-friendswho .friendswho-row { flex: none; display: flex; flex-wrap: wrap; justify-content: center; gap: var(--g, 12px); width: var(--rw, 90vw); }
+.game-friendswho .friendswho-btn {
+  position: relative; flex: none; width: var(--b, 28vmin); height: var(--b, 28vmin); padding: 4%; box-sizing: border-box; border: 0;
+  border-radius: calc(var(--b, 28vmin) * .2); background: radial-gradient(circle at 50% 62%, #fff 0 55%, #f3e8ff);
+  box-shadow: 0 calc(var(--b, 28vmin) * .045) 0 rgba(74, 35, 128, .18); touch-action: none; -webkit-tap-highlight-color: transparent; cursor: pointer;
+  transition: transform .12s;
+}
+.game-friendswho .friendswho-btn:active { transform: scale(.95); }
+.game-friendswho .friendswho-btn .friendswho-pic { width: 100%; height: 100%; }
+.game-friendswho .friendswho-btn.friendswho-hint { animation: friendswho-hint 1s ease-in-out infinite; }
+.game-friendswho .friendswho-btn.friendswho-yes { box-shadow: 0 0 0 calc(var(--b, 28vmin) * .05) #4ade80, 0 calc(var(--b, 28vmin) * .045) 0 rgba(74, 35, 128, .18); animation: friendswho-bounce .6s ease-out; }
+
+/* one picture box (button or door): square, the picture inside keeps its own shape */
+.game-friendswho .friendswho-pic { position: relative; display: block; transform-origin: 50% 95%; }
+.game-friendswho .friendswho-pic.friendswho-flip { transform: scaleX(-1); }
+.game-friendswho .friendswho-img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: contain; pointer-events: none; user-select: none; -webkit-user-drag: none; }
+.game-friendswho .friendswho-img-phoebe { scale: 1.4; transform-origin: 50% 96%; }
+.game-friendswho .friendswho-img-nuonuo { scale: 1.06; transform-origin: 50% 92%; }
+
+/* reactions */
+.game-friendswho .friendswho-no { animation: friendswho-no .9s ease-in-out; }
+.game-friendswho .friendswho-squish { animation: friendswho-squish .45s ease-in-out; }
+.game-friendswho .friendswho-note, .game-friendswho .friendswho-clap {
+  position: absolute; z-index: 2; line-height: 1; opacity: 0; pointer-events: none; font-size: calc(var(--b, 28vmin) * .26);
+  filter: drop-shadow(0 2px 0 #fff) drop-shadow(0 2px 2px rgba(0, 0, 0, .2));
+}
+.game-friendswho .friendswho-note { top: -10%; right: -6%; }
+.game-friendswho .friendswho-clap { top: -14%; left: 50%; margin-left: calc(var(--b, 28vmin) * -.13); }
+.game-friendswho .friendswho-talk .friendswho-note { animation: friendswho-note 1.3s ease-out; }
+.game-friendswho .friendswho-clapping .friendswho-clap { animation: friendswho-clap .32s ease-in-out 6 alternate both; }
+.game-friendswho .friendswho-clapping .friendswho-pic { animation: friendswho-hop .48s ease-in-out 3; }
+/* tickle after the round (must win over the jump / hop above) */
+.game-friendswho .friendswho-who .friendswho-pic.friendswho-squish, .game-friendswho .friendswho-btn .friendswho-pic.friendswho-squish { animation: friendswho-squish .45s ease-in-out; }
+
+.friendswho-confetti { position: fixed; top: 0; z-index: 70; font-size: clamp(22px, 6vmin, 40px); line-height: 1; pointer-events: none; }
+
+@keyframes friendswho-wave { 0%, 100% { opacity: .15; } 40% { opacity: 1; } }
+@keyframes friendswho-pulse { from { scale: 1; } to { scale: 1.18; } }
+@keyframes friendswho-qbob { 0%, 100% { translate: 0 0; rotate: -6deg; } 50% { translate: 0 -12%; rotate: 6deg; } }
+@keyframes friendswho-knock { 0%, 100% { translate: 0 0; } 15%, 55% { translate: 1.5% 0; } 30%, 70% { translate: -1% 0; } }
+@keyframes friendswho-rattle { 0%, 100% { rotate: 0deg; } 20% { rotate: -1.6deg; } 40% { rotate: 1.4deg; } 60% { rotate: -1deg; } 80% { rotate: .6deg; } }
+@keyframes friendswho-push { 0%, 100% { scale: 1; } 35% { scale: .95; } }
+@keyframes friendswho-bob { 0%, 100% { translate: 0 0; } 50% { translate: 0 -4%; } }
+@keyframes friendswho-jump { 0%, 100% { translate: 0 0; } 40% { translate: 0 -12%; } }
+@keyframes friendswho-hop { 0%, 100% { translate: 0 0; } 45% { translate: 0 -9%; } }
+@keyframes friendswho-no { 0%, 100% { rotate: 0deg; } 15% { rotate: -10deg; } 35% { rotate: 10deg; } 55% { rotate: -8deg; } 75% { rotate: 6deg; } }
+@keyframes friendswho-squish { 0%, 100% { scale: 1 1; } 30% { scale: 1.12 .86; } 60% { scale: .94 1.08; } }
+@keyframes friendswho-bounce { 0% { scale: 1; } 30% { scale: 1.1; } 60% { scale: .96; } 100% { scale: 1; } }
+@keyframes friendswho-hint {
+  0%, 100% { box-shadow: 0 0 0 calc(var(--b, 28vmin) * .03) #ffcc00, 0 calc(var(--b, 28vmin) * .045) 0 rgba(74, 35, 128, .18); }
+  50% { box-shadow: 0 0 0 calc(var(--b, 28vmin) * .09) rgba(255, 204, 0, .4), 0 calc(var(--b, 28vmin) * .045) 0 rgba(74, 35, 128, .18); }
+}
+@keyframes friendswho-note { 0% { opacity: 0; translate: 0 20%; scale: .5; } 20% { opacity: 1; scale: 1.1; } 80% { opacity: 1; } 100% { opacity: 0; translate: 0 -40%; scale: 1; } }
+@keyframes friendswho-clap { from { opacity: 1; scale: 1; rotate: -12deg; } to { opacity: 1; scale: 1.3; rotate: 12deg; } }
+
+@media (prefers-reduced-motion: reduce) {
+  .game-friendswho .friendswho-q, .game-friendswho .friendswho-pic, .game-friendswho .friendswho-frame, .game-friendswho .friendswho-door,
+  .game-friendswho .friendswho-btn, .game-friendswho .friendswho-spk, .game-friendswho .friendswho-waves path,
+  .game-friendswho .friendswho-who .friendswho-pic { animation: none !important; }
+  .game-friendswho .friendswho-sounding .friendswho-waves path { opacity: .8; }
+  .game-friendswho .friendswho-talk .friendswho-note, .game-friendswho .friendswho-clapping .friendswho-clap { animation: none; opacity: 1; }
+  .game-friendswho .friendswho-btn.friendswho-hint { box-shadow: 0 0 0 calc(var(--b, 28vmin) * .06) #ffcc00; }
+  .game-friendswho .friendswho-leaf, .game-friendswho .friendswho-who, .game-friendswho .friendswho-scene { transition-duration: .15s; }
+}

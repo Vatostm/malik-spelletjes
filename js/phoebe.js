@@ -13,9 +13,13 @@ const Phoebe = (() => {
   const CLIPS = ['phoebe_chubby_0', 'phoebe_chubby_1', 'phoebe_chubby_2', 'phoebe_chubby_3', 'phoebe_chubby_4', 'phoebe_chubby_5',
     'phoebe_chubby_6', 'phoebe_chubby_7', 'phoeba_chubby_0', 'phoeba_chubby_1', 'phoeba_chubby_2', 'phoeba_chubby_3',
     'chubby_0', 'chubby_1', 'chubby_2', 'phoebe_0', 'phoebe_1', 'phoebe_2'];
+  // 6 extra "wuu~ Phoebe chubi~" clips by 虾饺shrimp (github.com/bujue53/phoebe-vs-nuonuo), recorded a bit quieter
+  const EXTRA_BASE = 'https://cdn.jsdelivr.net/gh/bujue53/phoebe-vs-nuonuo@545ccc72a08cb34cb6058be2e22f9604e17379e5/dist/assets/audio/';
+  const EXTRA = ['fire', 'frost', 'moon', 'nova', 'prism', 'shield'].map(c => 'wu_' + c);
+  CLIPS.push(...EXTRA);
   const SHORT = ['phoebe_0', 'phoebe_chubby_6', 'phoeba_chubby_3', 'chubby_0', 'chubby_1', 'phoebe_1', 'phoebe_2'];
-  const LONG = ['phoebe_chubby_0', 'phoebe_chubby_1', 'phoebe_chubby_2', 'phoebe_chubby_3', 'phoebe_chubby_5', 'phoeba_chubby_0', 'phoeba_chubby_1', 'phoeba_chubby_2'];
-  const clipUrl = c => `${BASE}audio/${c}.mp3`;
+  const LONG = ['phoebe_chubby_0', 'phoebe_chubby_1', 'phoebe_chubby_2', 'phoebe_chubby_3', 'phoebe_chubby_5', 'phoeba_chubby_0', 'phoeba_chubby_1', 'phoeba_chubby_2', ...EXTRA];
+  const clipUrl = c => c.startsWith('wu_') ? `${EXTRA_BASE}${c.slice(3)}.mp3` : `${BASE}audio/${c}.mp3`;
   const sid = c => 'phoebe:' + c;
   let loaded = false, last = null;
 
@@ -36,7 +40,7 @@ const Phoebe = (() => {
     const c = pool[Math.floor(Math.random() * pool.length)];
     last = c;
     if (typeof Speech !== 'undefined' && opts.stopSpeech) Speech.stop();
-    return Sound.playExtra(sid(c), { vol: opts.vol ?? 0.95, rate: opts.rate || 1, solo: opts.solo !== false });
+    return Sound.playExtra(sid(c), { vol: (opts.vol ?? 0.95) * (c.startsWith('wu_') ? 1.5 : 1), rate: opts.rate || 1, solo: opts.solo !== false });
   }
 
   // every Phoebe game keeps its words in one object: Phoebe.text('<gameId>', { nl: {...}, pl: {...}, en: {...} })
@@ -47,15 +51,15 @@ const Phoebe = (() => {
   /* ---------- progress shared by ALL Phoebe games ----------
      Every finished round gives tomatoes 🍅. Tomatoes unlock new things for Phoebe's little house (game "phoebehome"). */
   const ROOM = [
-    { id: 'bed', at: 3, e: '🛏️' }, { id: 'teddy', at: 6, e: '🧸' }, { id: 'lamp', at: 10, e: '💡' }, { id: 'plant', at: 14, e: '🪴' },
-    { id: 'balloon', at: 18, e: '🎈' }, { id: 'cake', at: 23, e: '🎂' }, { id: 'train', at: 28, e: '🚂' }, { id: 'rainbow', at: 34, e: '🌈' },
+    { id: 'bed', at: 3, e: '🛏️' }, { id: 'teddy', at: 6, e: '🧸' }, { id: 'gugu', at: 8, e: '🐧', friend: 'gugu' }, { id: 'lamp', at: 10, e: '💡' }, { id: 'plant', at: 14, e: '🪴' },
+    { id: 'nuonuo', at: 16, e: '💤', friend: 'nuonuo' }, { id: 'balloon', at: 18, e: '🎈' }, { id: 'cake', at: 23, e: '🎂' }, { id: 'train', at: 28, e: '🚂' }, { id: 'rainbow', at: 34, e: '🌈' },
     { id: 'fish', at: 40, e: '🐠' }, { id: 'piano', at: 47, e: '🎹' }, { id: 'car', at: 54, e: '🚗' }, { id: 'unicorn', at: 62, e: '🦄' },
     { id: 'castle', at: 71, e: '🏰' }, { id: 'rocket', at: 80, e: '🚀' }, { id: 'crown', at: 90, e: '👑' }
   ];
   const W = text('phoebe', {
-    nl: { newThing: 'Iets nieuws voor Phoebe!', room: { bed: 'Een bed!', teddy: 'Een teddybeer!', lamp: 'Een lampje!', plant: 'Een tomatenplant!', balloon: 'Een ballon!', cake: 'Een taart!', train: 'Een trein!', rainbow: 'Een regenboog!', fish: 'Een visje!', piano: 'Een piano!', car: 'Een auto!', unicorn: 'Een eenhoorn!', castle: 'Een kasteel!', rocket: 'Een raket!', crown: 'Een kroon!' } },
-    pl: { newThing: 'Coś nowego dla Phoebe!', room: { bed: 'Łóżko!', teddy: 'Miś!', lamp: 'Lampka!', plant: 'Krzaczek pomidorów!', balloon: 'Balonik!', cake: 'Tort!', train: 'Pociąg!', rainbow: 'Tęcza!', fish: 'Rybka!', piano: 'Pianino!', car: 'Samochód!', unicorn: 'Jednorożec!', castle: 'Zamek!', rocket: 'Rakieta!', crown: 'Korona!' } },
-    en: { newThing: 'Something new for Phoebe!', room: { bed: 'A bed!', teddy: 'A teddy bear!', lamp: 'A little lamp!', plant: 'A tomato plant!', balloon: 'A balloon!', cake: 'A cake!', train: 'A train!', rainbow: 'A rainbow!', fish: 'A little fish!', piano: 'A piano!', car: 'A car!', unicorn: 'A unicorn!', castle: 'A castle!', rocket: 'A rocket!', crown: 'A crown!' } }
+    nl: { newThing: 'Iets nieuws voor Phoebe!', room: { gugu: 'Gugu Gaga komt logeren!', nuonuo: 'Nuonuo komt logeren!', bed: 'Een bed!', teddy: 'Een teddybeer!', lamp: 'Een lampje!', plant: 'Een tomatenplant!', balloon: 'Een ballon!', cake: 'Een taart!', train: 'Een trein!', rainbow: 'Een regenboog!', fish: 'Een visje!', piano: 'Een piano!', car: 'Een auto!', unicorn: 'Een eenhoorn!', castle: 'Een kasteel!', rocket: 'Een raket!', crown: 'Een kroon!' } },
+    pl: { newThing: 'Coś nowego dla Phoebe!', room: { gugu: 'Gugu Gaga przyjechała w odwiedziny!', nuonuo: 'Nuonuo przyjechała w odwiedziny!', bed: 'Łóżko!', teddy: 'Miś!', lamp: 'Lampka!', plant: 'Krzaczek pomidorów!', balloon: 'Balonik!', cake: 'Tort!', train: 'Pociąg!', rainbow: 'Tęcza!', fish: 'Rybka!', piano: 'Pianino!', car: 'Samochód!', unicorn: 'Jednorożec!', castle: 'Zamek!', rocket: 'Rakieta!', crown: 'Korona!' } },
+    en: { newThing: 'Something new for Phoebe!', room: { gugu: 'Gugu Gaga comes to stay!', nuonuo: 'Nuonuo comes to stay!', bed: 'A bed!', teddy: 'A teddy bear!', lamp: 'A little lamp!', plant: 'A tomato plant!', balloon: 'A balloon!', cake: 'A cake!', train: 'A train!', rainbow: 'A rainbow!', fish: 'A little fish!', piano: 'A piano!', car: 'A car!', unicorn: 'A unicorn!', castle: 'A castle!', rocket: 'A rocket!', crown: 'A crown!' } }
   });
   const prog = () => {
     const d = Store.d;
@@ -96,13 +100,14 @@ const Phoebe = (() => {
     const L = ctx.L;
     const ov = document.createElement('div');
     ov.className = 'celebrate unlock phoebe-new';
-    ov.innerHTML = `<div class="new-badge">${W[L].newThing}</div><div class="phoebe-new-item">${r.e}</div>
+    const fr = r.friend && typeof Friends !== 'undefined' ? r.friend : null;
+    ov.innerHTML = `<div class="new-badge">${W[L].newThing}</div><div class="phoebe-new-item">${fr ? Friends.pic(fr, 'happy', 'phoebe-new-friend') : r.e}</div>
       <div class="phoebe-new-girl"><img src="${BASE + LOOKS.plain}" alt=""></div>`;
     document.body.appendChild(ov);
     ctx.cleanup(() => ov.remove());
     Sound.fanfare();
     await ctx.wait(700);
-    await ctx.speak(W[L].room[r.id], 200, () => say({ long: true }));
+    await ctx.speak(W[L].room[r.id], 200, fr ? () => Friends.say(fr, { long: true }) : () => say({ long: true }));
     await ctx.wait(500);
     ov.classList.add('out');
     await ctx.wait(350);

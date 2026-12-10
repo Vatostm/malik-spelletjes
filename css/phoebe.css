@@ -34,3 +34,9 @@
 .phoebe-tile .phoebe-icon { object-position: 50% 72%; }
 .phoebe-tile > b { position: absolute; right: 0; bottom: 0; font-size: clamp(26px, 9vmin, 54px); line-height: 1; filter: drop-shadow(0 2px 0 #fff) drop-shadow(0 3px 2px #0003); }
 .phoebe-tile.flip .phoebe-icon { scale: -1 1; }
+
+/* Phoebe's friends (js/friends.js): Gugu Gaga 🐧 and Nuonuo */
+.friend-pic { display: block; object-fit: contain; pointer-events: none; user-select: none; -webkit-user-drag: none; }
+.friend-tile .phoebe-icon { object-fit: cover; object-position: 50% 18%; }
+.friend-tile .phoebe-icon.friend-nuonuo { object-position: 50% 35%; }
+.phoebe-new-item .phoebe-new-friend { width: min(44vw, 34vh); height: auto; margin: 0 auto; }

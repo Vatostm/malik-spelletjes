@@ -16,8 +16,9 @@ function phoebeText() {
   Object.assign(ctx, { GAME_TITLES: {}, App: { register() {} }, Store: { d: {}, save() {}, game: () => ({}) }, Sound: noop, Speech: noop, Music: noop, Art: noop, Art2: noop,
     document: noop, location: { hostname: '', protocol: 'https:' }, matchMedia: () => ({ matches: false }), Image: function () {} });
   vm.runInContext(fs.readFileSync(path.join(__dirname, '../js/phoebe.js'), 'utf8') + ';globalThis.Phoebe = Phoebe;', ctx);
+  vm.runInContext(fs.readFileSync(path.join(__dirname, '../js/friends.js'), 'utf8') + ';globalThis.Friends = Friends;', ctx);
   const dir = path.join(__dirname, '../js/games');
-  for (const f of fs.readdirSync(dir).filter(f => f.startsWith('phoebe') || f === 'chibibubbles.js')) {
+  for (const f of fs.readdirSync(dir).filter(f => /^(phoebe|friends|nuonuo|gugu)/.test(f) || f === 'chibibubbles.js')) {
     try { vm.runInContext(fs.readFileSync(path.join(dir, f), 'utf8'), ctx, { filename: f }); }
     catch (e) { console.error('phoebe text: could not load', f, e.message); process.exitCode = 1; }
   }
@@ -26,6 +27,9 @@ function phoebeText() {
 const PHOEBE_TEXT = phoebeText();
 // how the voice recorder should say Phoebe (spelling only used for the recordings; the key stays "phoebe")
 const PHOEBE_SAY = { nl: 'Fiebie', pl: 'Fibi', en: 'Feebee' };
+// and her friends (Nuonuo = 糯糯, the toddler says "noenoe")
+const FRIEND_SAY = { 'Gugu Gaga': { nl: 'Goegoe Gaga', pl: 'Gugu Gaga', en: 'Goo-goo Gaga' }, Nuonuo: { nl: 'Noenoe', pl: 'Nuonuo', en: 'Noo-noo' } };
+const sayFriends = (t, L) => Object.entries(FRIEND_SAY).reduce((s, [k, v]) => s.split(k).join(v[L]), t);
 const flat = v => (Array.isArray(v) ? v.flatMap(flat) : v && typeof v === 'object' ? Object.values(v).flatMap(flat) : typeof v === 'string' && v.trim() ? [v] : []);
 const out = {};
 for (const kidId of Object.keys(KIDS)) {
@@ -97,7 +101,8 @@ for (const L of LANGS) {
   const have = new Set(prev.map(x => x.key));
   const kid = KIDS[kidId];
   const sayText = t => (kid.sayAs && kid.sayAs[L] ? t.split(kid.call).join(kid.sayAs[L]) : t).split('Phoebe').join(PHOEBE_SAY[L]);
-  out[L] = prev.concat([...byKey.entries()].filter(([k]) => !have.has(k)).map(([key, v]) => ({ key, text: sayText(v.text), prio: v.prio })));
+  const sayAll = t => sayFriends(sayText(t), L);
+  out[L] = prev.concat([...byKey.entries()].filter(([k]) => !have.has(k)).map(([key, v]) => ({ key, text: sayAll(v.text), prio: v.prio })));
 }
 }
 fs.writeFileSync(path.join(__dirname, 'phrases.json'), JSON.stringify(out, null, 1));

@@ -65,6 +65,23 @@ A separate tab **Phoebe** with 12 games starring Phoebe ("Phoebe chubi~"), his f
 
 **Where Phoebe's pictures and voice come from:** they are *not* stored in this repo. The app loads them from the Phoebe Chubby fan site ([github.com/Genius-Society/phoebe_chubby](https://github.com/Genius-Society/phoebe_chubby), CC BY-NC-SA 4.0; the character © Kuro Games) through the jsDelivr CDN, pinned to one commit (`js/phoebe.js`). The service worker saves them on the phone, so they also work offline after the first time.
 
+### Phoebe's friends (version 18)
+Two friends from the same memes joined the Phoebe tab, each with her own real sounds:
+- **Gugu Gaga** 🐧, the chibi girl in a penguin onesie, who says "gugu gaga!".
+- **Nuonuo** (糯糯, he says "noenoe"), the sleepy chibi with grey-green hair, who says "wuu~ nuonuo!" and "nunu".
+
+Both also move into Phoebe's house: Gugu Gaga at 8 🍅 and Nuonuo at 16 🍅.
+
+| Game | What happens | Levels |
+|------|--------------|--------|
+| **Zingen met vriendjes** (Sing with friends) | Phoebe, Gugu Gaga and Nuonuo sing on a stage. Copy the song by tapping the singers in the same order, then everyone dances under the disco ball. | 1 → 2 → 3 singers |
+| **Phoebe vangt Nuonuo** (Phoebe catches Nuonuo) | Tap tap tap: Phoebe runs after Nuonuo, hug, then Nuonuo rides home on Phoebe. | 8 → 14 → 20 taps, puddles, Gugu sliding by, Nuonuo hiding behind a tree |
+| **Visjes voor Gugu Gaga** (Fish for Gugu Gaga) | Feed the hungry penguin girl fish from the ice hole, then she and Phoebe slide over the ice. | 3 fish → "give 1–4 fish" (counting) → "the red fish" (colours) |
+| **Kiekeboe Nuonuo** (Peekaboo Nuonuo) | Nuonuo peeks out of bushes, pots and clouds: tap her. Sometimes it's Gugu Gaga. | 3 → 5 → 6 spots, faster, more Gugu |
+| **Wie zegt dat?** (Who says that?) | Someone makes her sound behind a door: who is it? | 2 → 3 friends → shadow + sound |
+
+The friends' pictures and sounds come from other fan repos through jsDelivr, pinned to one commit, and the sources are listed in `js/friends.js`: [nbspqq/gugugaga](https://github.com/nbspqq/gugugaga), [Hidden61ade/GugugagaPenguin](https://github.com/Hidden61ade/GugugagaPenguin), [Yakuso234/workFeiBi](https://github.com/Yakuso234/workFeiBi) and [bujue53/phoebe-vs-nuonuo](https://github.com/bujue53/phoebe-vs-nuonuo). That last repo also has 6 extra "wuu~ Phoebe chubi" clips. These are fan works without a clear licence, so this is only for private, non-commercial use.
+
 ## Parent area
 **Hold** the sliders button (top right on the home screen) for about 2 seconds. In there you can:
 - Choose the language: Nederlands / Polski / English / **Mix** (switches language every round)

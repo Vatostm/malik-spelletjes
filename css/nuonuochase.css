@@ -1,0 +1,151 @@
+/* Phoebe catches Nuonuo (nuonuochase) — side-scrolling meadow chase. Only transforms move. */
+.game-nuonuochase { background: linear-gradient(#bfe7ff, #e8f7ff 70%, #f4fff0); }
+.game-nuonuochase .prompt { color: #7a3d00; }
+.nuonuochase-tile-nuo { display: block; width: 1.7em; height: 1.7em; object-fit: contain; }
+
+.nuonuochase-wrap {
+  flex: 1; min-height: 0; display: flex; flex-direction: column;
+  touch-action: none; user-select: none; -webkit-user-select: none; -webkit-tap-highlight-color: transparent;
+}
+
+/* ---------- distance bar: Phoebe's head runs towards Nuonuo's head ---------- */
+.nuonuochase-bar { flex: none; padding: 2px 16px 6px; --hd: clamp(40px, 10vmin, 64px); }
+.nuonuochase-track {
+  position: relative; height: var(--hd); border-radius: 999px;
+  background: rgba(255, 255, 255, .8); box-shadow: 0 4px 0 rgba(255, 183, 3, .35);
+}
+.nuonuochase-track::before, .nuonuochase-fill {
+  content: ''; position: absolute; left: calc(var(--hd) / 2); right: calc(var(--hd) / 2); top: 38%; bottom: 38%; border-radius: 999px;
+}
+.nuonuochase-track::before { background: repeating-linear-gradient(90deg, #f3d9a4 0 10px, transparent 10px 18px); }
+.nuonuochase-fill {
+  background: linear-gradient(90deg, #ff9ec9, #ffb703); transform-origin: 0 50%; transform: scaleX(0); will-change: transform;
+}
+.nuonuochase-goal { position: absolute; right: 0; top: 0; }
+.nuonuochase-mover { position: absolute; left: 0; top: 0; bottom: 0; right: var(--hd); z-index: 2; will-change: transform; }
+.nuonuochase-head {
+  position: relative; display: block; width: var(--hd); height: var(--hd); border-radius: 50%; overflow: hidden;
+  background: #fff; border: 3px solid #ff7eb6; box-shadow: 0 2px 4px rgba(0, 0, 0, .15);
+}
+.nuonuochase-head-n { border-color: #7fa39a; }
+.nuonuochase-head img { position: absolute; max-width: none; height: auto; aspect-ratio: 1; pointer-events: none; }
+.nuonuochase-head-p img { width: 220%; left: -60%; top: -76%; }
+.nuonuochase-head-n img { width: 190%; left: -45%; top: -10%; }
+
+/* ---------- the meadow ---------- */
+.nuonuochase-scene {
+  flex: 1; min-height: 0; position: relative; overflow: hidden; container-type: size; cursor: pointer;
+  background: linear-gradient(#a9dcff, #dff3ff 60%, #f2fbff);
+  --S: min(60cqh, 58cqw);       /* size of Phoebe's picture box: all distances are based on it */
+  --gl: 30cqh;                  /* ground line (where the feet are) */
+}
+.nuonuochase-sun { position: absolute; top: 4%; left: 5%; font-size: calc(var(--S) * .36); line-height: 1; pointer-events: none; }
+.nuonuochase-layer { position: absolute; inset: 0; pointer-events: none; will-change: transform; }
+.nuonuochase-layer > span { position: absolute; line-height: 1; }
+.nuonuochase-cloud { font-size: calc(var(--S) * .45); opacity: .9; }
+.nuonuochase-hill { bottom: calc(var(--gl) + 4cqh); border-radius: 50% 50% 0 0 / 100% 100% 0 0; opacity: .95; }
+.nuonuochase-ground {
+  position: absolute; left: 0; right: 0; bottom: 0; height: calc(var(--gl) + 7cqh); pointer-events: none;
+  background: linear-gradient(#9be07a, #7fcd5c 30%, #69b84b);
+  box-shadow: inset 0 4px 0 #b6ec93;
+}
+.nuonuochase-ground::before {    /* the sandy path */
+  content: ''; position: absolute; left: 0; right: 0; top: 4cqh; height: 8cqh;
+  background: linear-gradient(#f1dca6, #e6c98a); box-shadow: 0 -2px 0 rgba(255, 255, 255, .5), 0 3px 0 rgba(150, 110, 40, .18);
+}
+.nuonuochase-deco { bottom: calc(var(--gl) + 2cqh); font-size: calc(var(--S) * .14); transform: translateX(-50%); }
+.nuonuochase-deco.lo { bottom: calc(var(--gl) - 10cqh); font-size: calc(var(--S) * .12); }
+.nuonuochase-tuft {
+  bottom: calc(var(--gl) + 3cqh); width: calc(var(--S) * .22); height: calc(var(--S) * .06);
+  border-radius: 50% 50% 0 0; background: #5aa83c; opacity: .55;
+}
+.nuonuochase-house { bottom: calc(var(--gl) - 1cqh); font-size: calc(var(--S) * .85); transform: translateX(-50%); }
+.nuonuochase-puddle {
+  bottom: calc(var(--gl) - var(--S) * .06); width: calc(var(--S) * .6); height: calc(var(--S) * .13); transform: translateX(-50%);
+  border-radius: 50%; background: radial-gradient(ellipse at 40% 40%, #d6f2ff, #6cc4f0 55%, #3d9fd6);
+  box-shadow: 0 0 0 4px rgba(255, 255, 255, .5);
+}
+.nuonuochase-bigflower { bottom: calc(var(--gl) - var(--S) * .04); font-size: calc(var(--S) * .38); transform: translateX(-50%); }
+.nuonuochase-butterfly { bottom: calc(var(--gl) + var(--S) * .8); font-size: calc(var(--S) * .18); animation: nuonuochase-flutter 2.4s ease-in-out infinite; }
+@keyframes nuonuochase-flutter { 0%, 100% { transform: translate(0, 0) rotate(-8deg); } 50% { transform: translate(30%, -40%) rotate(10deg); } }
+
+/* ---------- characters (moved by translate3d from the game loop) ---------- */
+.nuonuochase-actor {
+  position: absolute; left: 0; bottom: var(--gl); width: var(--S); aspect-ratio: 1;
+  margin-left: calc(var(--S) * -.5); pointer-events: none; will-change: transform;
+}
+.nuonuochase-off { visibility: hidden; }
+.nuonuochase-jump, .nuonuochase-hop, .nuonuochase-turn { width: 100%; height: 100%; transform-origin: 50% 100%; }
+.nuonuochase-pho { bottom: calc(var(--gl) - var(--S) * .03); z-index: 5; }
+.nuonuochase-pho-img {
+  display: block; width: 100%; height: 100%; object-fit: contain; transform-origin: 50% 95%;
+  filter: drop-shadow(0 6px 6px rgba(60, 90, 40, .25));
+  animation: nuonuochase-breathe 1.6s ease-in-out infinite;
+}
+@keyframes nuonuochase-breathe { 0%, 100% { transform: rotate(4deg) scale(1, 1); } 50% { transform: rotate(4deg) scale(1.02, .98); } }
+
+.nuonuochase-nuo { width: calc(var(--S) * .66); margin-left: calc(var(--S) * -.33); bottom: calc(var(--gl) - var(--S) * .05); z-index: 4; }
+.nuonuochase-nuo.nuonuochase-hiding { z-index: 2; }
+.nuonuochase-turn { transition: transform .2s; }
+.nuonuochase-turn.nuonuochase-back { transform: scaleX(-1); }
+.nuonuochase-nuo-img { display: block; width: 100%; height: auto; transform-origin: 50% 92%; filter: drop-shadow(0 6px 6px rgba(60, 90, 40, .22)); }
+.nuonuochase-nuo-img.nuonuochase-run { animation: nuonuochase-run var(--bob, .4s) ease-in-out infinite; }
+@keyframes nuonuochase-run { 0%, 100% { transform: translateY(0) rotate(-4deg); } 50% { transform: translateY(-9%) rotate(5deg); } }
+
+/* level 3: the tree Nuonuo hides behind (a real button, only catches taps while she hides) */
+.nuonuochase-tree {
+  width: calc(var(--S) * 1.05); aspect-ratio: auto; height: calc(var(--S) * 1.05); margin-left: calc(var(--S) * -.525);
+  bottom: calc(var(--gl) - var(--S) * .08); z-index: 3; pointer-events: auto;
+  padding: 0; border: 0; background: none; font-size: calc(var(--S) * .98); line-height: 1; cursor: pointer;
+  -webkit-tap-highlight-color: transparent; touch-action: none;
+}
+.nuonuochase-tree-in { display: block; transform-origin: 50% 100%; }
+.nuonuochase-wobble .nuonuochase-tree-in { animation: nuonuochase-wobble 1.1s ease-in-out infinite; }
+.nuonuochase-glow .nuonuochase-tree-in {
+  animation: nuonuochase-wobble .55s ease-in-out infinite;
+  filter: drop-shadow(0 0 10px #fff27a) drop-shadow(0 0 18px #ffcc00);
+}
+@keyframes nuonuochase-wobble { 0%, 100% { transform: rotate(0) scale(1); } 25% { transform: rotate(-4deg) scale(1.03); } 75% { transform: rotate(4deg) scale(1.03); } }
+
+/* the hug (both spin together) and the ride home (Nuonuo sits on top of Phoebe) */
+.nuonuochase-hug { width: calc(var(--S) * 1.25); aspect-ratio: 1.25; margin-left: calc(var(--S) * -.625); z-index: 6; perspective: 900px; }
+.nuonuochase-hug-in, .nuonuochase-ride-in, .nuonuochase-ride-flip { position: relative; width: 100%; height: 100%; transform-origin: 50% 100%; }
+.nuonuochase-hug-pho { position: absolute; left: 0; bottom: -3%; width: 80%; height: auto; aspect-ratio: 1; }
+.nuonuochase-hug .nuonuochase-hug-nuo { position: absolute; right: 0; bottom: -5%; width: 52.8%; height: auto; }
+.nuonuochase-ride { z-index: 6; bottom: calc(var(--gl) - var(--S) * .03); }
+.nuonuochase-ride-flip { transform: scaleX(-1); }
+.nuonuochase-ride-pho { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: contain; }
+.nuonuochase-ride .nuonuochase-rider { position: absolute; left: 25%; bottom: 55%; width: 50%; height: auto; }
+
+/* level 3: Gugu Gaga slides by on her belly (moved with WAAPI) */
+.nuonuochase-gugu {
+  position: absolute; left: 0; bottom: calc(var(--gl) - var(--S) * .22); width: calc(var(--S) * .42);
+  z-index: 7; pointer-events: none; visibility: hidden; will-change: transform;
+}
+.nuonuochase-gugu.nuonuochase-on { visibility: visible; }
+.nuonuochase-gugu-img { display: block; width: 100%; height: auto; }
+
+/* dust, hearts, splashes */
+.nuonuochase-fx { position: absolute; inset: 0; z-index: 8; pointer-events: none; }
+.nuonuochase-puff { position: absolute; left: 0; top: 0; font-size: calc(var(--S) * .2); line-height: 1; will-change: transform, opacity; }
+
+/* the big ⚡ run button (any tap on the meadow works too) */
+.nuonuochase-go {
+  --go: clamp(78px, 24vmin, 150px);
+  position: absolute; z-index: 9; left: 50%; bottom: 2.5cqh; width: var(--go); height: var(--go); margin-left: calc(var(--go) / -2);
+  border-radius: 50%; border: 5px solid #fff; padding: 0; cursor: pointer;
+  background: radial-gradient(circle at 40% 35%, #ffe680, #ffb703 60%, #f48c06);
+  box-shadow: 0 6px 0 rgba(160, 90, 0, .35), 0 8px 16px rgba(0, 0, 0, .15);
+  font-size: calc(var(--go) * .55); line-height: 1; display: grid; place-items: center;
+  -webkit-tap-highlight-color: transparent; touch-action: none; will-change: transform;
+}
+.nuonuochase-go > span { display: block; pointer-events: none; }
+
+@media (orientation: landscape) {
+  .nuonuochase-bar { --hd: clamp(34px, 8vmin, 56px); padding: 0 16px 4px; }
+  .nuonuochase-scene { --gl: 20cqh; }
+  .nuonuochase-go { --go: clamp(64px, min(22vmin, 32cqh), 150px); left: auto; right: 12px; bottom: auto; top: 8px; margin-left: 0; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .nuonuochase-turn { transition: none; }
+}

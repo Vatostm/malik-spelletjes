@@ -10,11 +10,12 @@
 
   // where every thing stands in the room (% of the room box) and how big it is (% of the room width)
   const SPOT = {
+    gugu: [79, 63, 14], nuonuo: [30, 66, 17],
     bed: [17, 80, 24], teddy: [33, 90, 10], lamp: [88, 10, 10], plant: [7, 60, 11], balloon: [72, 26, 10],
     cake: [67, 80, 10], train: [8, 92, 9], rainbow: [50, 19, 17], fish: [24, 46, 9], piano: [86, 86, 14],
     car: [74, 92, 8], unicorn: [10, 34, 10], castle: [90, 36, 10], rocket: [36, 26, 9], crown: [50, 52, 9]
   };
-  const ACT = { bed: 'boing', teddy: 'wiggle', lamp: 'light', plant: 'grow', balloon: 'fly', cake: 'shine', train: 'ride', rainbow: 'shine',
+  const ACT = { gugu: 'boing', nuonuo: 'wiggle', bed: 'boing', teddy: 'wiggle', lamp: 'light', plant: 'grow', balloon: 'fly', cake: 'shine', train: 'ride', rainbow: 'shine',
     fish: 'swim', piano: 'play', car: 'ride', unicorn: 'shine', castle: 'shine', rocket: 'launch', crown: 'wear' };
 
   App.register({
@@ -24,6 +25,7 @@
     icon: () => Phoebe.tile('plain', '🏠', true),
     start(ctx) {
       Phoebe.preload();
+      Friends.preload();
       const have = new Set(Phoebe.unlockedRoom().map(r => r.id));
       const nx = Phoebe.nextRoom();
       const need = nx ? nx.at - Phoebe.tomatoes() : 0;
@@ -40,7 +42,7 @@
             <div class="phoebehome-dark"></div>
             ${Phoebe.ROOM.map(r => {
               const [x, y, s] = SPOT[r.id];
-              return `<button type="button" class="phoebehome-thing${have.has(r.id) ? '' : ' locked'}" data-id="${r.id}" style="left:${x}%;top:${y}%;--s:${s}"><span>${r.e}</span></button>`;
+              return `<button type="button" class="phoebehome-thing${have.has(r.id) ? '' : ' locked'}${r.friend ? ' friend' : ''}" data-id="${r.id}" style="left:${x}%;top:${y}%;--s:${s}"><span>${r.friend ? Friends.pic(r.friend) : r.e}</span></button>`;
             }).join('')}
             <button type="button" class="phoebehome-girl" aria-label="Phoebe"><img src="${Phoebe.img('plain')}" alt="" draggable="false"></button>
           </div>
@@ -68,9 +70,9 @@
         else if (kind === 'launch') Sound.whoosh();
         else if (kind === 'grow') { Sound.pop(6); const t = h('span', 'phoebehome-pop', '🍅'); btn.appendChild(t); setTimeout(() => t.remove(), 1200); }
         else if (kind === 'swim') Sound.bubble();
-        else if (kind === 'boing') Sound.pop(2);
+        else if (kind === 'boing' && id !== 'gugu') Sound.pop(2);
         else if (kind === 'wear') { girl.classList.toggle('crowned'); Sound.sparkle(); }
-        else Sound.sparkle();
+        else if (id !== 'nuonuo') Sound.sparkle();
         replay(span, 'phoebehome-' + kind);
         ctx.burst(btn, 8);
       }
@@ -86,7 +88,9 @@
         }
         act(btn, id);
         phoebeReacts(parseFloat(btn.style.left));
-        ctx.speak(Phoebe.words[ctx.L].room[id], 120, () => Phoebe.say({ short: true }));
+        const fr = Phoebe.ROOM.find(r => r.id === id).friend;
+        if (fr) { Speech.stop(); Friends.say(fr); setTimeout(() => ctx.alive() && Phoebe.say({ short: true, solo: false }), 1300); }
+        else ctx.speak(Phoebe.words[ctx.L].room[id], 120, () => Phoebe.say({ short: true }));
       }));
 
       girl.addEventListener('pointerdown', e => {

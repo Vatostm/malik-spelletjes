@@ -23,6 +23,9 @@
 .phoebehome-thing { position: absolute; z-index: 2; transform: translate(-50%, -50%); width: calc(var(--s) * 1cqw); aspect-ratio: 1; display: grid; place-items: center; padding: 0; background: none; border: 0; touch-action: none; }
 .phoebehome-thing span { display: block; font-size: calc(var(--s) * .85cqw); line-height: 1; filter: drop-shadow(0 3px 0 #0002); }
 .phoebehome-thing[data-id="lamp"] { z-index: 4; }
+.phoebehome-thing.friend { aspect-ratio: auto; z-index: 1; }
+.phoebehome-thing.friend span { width: 100%; font-size: calc(var(--s) * .5cqw); }
+.phoebehome-thing.friend img { display: block; width: 100%; height: auto; pointer-events: none; }
 .phoebehome-thing.locked span { filter: grayscale(1) brightness(0); opacity: .13; }
 .phoebehome-thing.locked::after { content: "?"; position: absolute; font-weight: 900; font-size: calc(var(--s) * .45cqw); color: #fff; text-shadow: 0 2px 0 #0003; }
 .phoebehome-thing[data-id="crown"]:not(.locked) { display: none; }
