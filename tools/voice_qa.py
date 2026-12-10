@@ -16,6 +16,10 @@ def norm(s, L):
     for i, w in enumerate(NUM[L].split()):
         s = re.sub(r'\b%d\b' % (i + 1), w, s)
     s = s.replace('een', 'één') if L == 'nl' and s.strip() in ('een', '1') else s
+    s = s.replace('’', "'")
+    # the name Phoebe is respelled for the TTS (Fiebie / Fibi / Feebee): accept any spelling whisper hears
+    s = re.sub(r"\b(?:ph|f|v)(?:oe|ie|ee|ea|i|e|y)[ -]?b+(?:ie|ee+|ey|i+|e|y)\b", 'phoebe', s)
+    s = re.sub(r"\b(?:ph|f|v)(?:oe|ie|ee|ea|i|e|y)[ -]?b+(?:ie|ee+|ey|i+|e|y)(?='?s\b)", 'phoebe', s)
     s = re.sub(r"[^\w\s']", ' ', s)
     return re.sub(r'\s+', ' ', s).strip()
 def sim(a, b): return difflib.SequenceMatcher(None, a, b).ratio()
