@@ -17,12 +17,20 @@ const Season = (() => {
     const e = easter(y);
     if (now >= new Date(e - 14 * DAY) && now <= new Date(+e + 8 * DAY)) return 'easter';
     if ((m === 11 && d >= 12) || (m === 12 && d <= 6)) return 'sint';
-    if ((m === 12 && d >= 7) || (m === 1 && d <= 6)) return 'xmas';
+    if (m === 12 && d >= 7 && d <= 26) return 'xmas';
+    if ((m === 12 && d >= 27) || (m === 1 && d <= 6)) return 'newyear';
+    if (m === 1 || m === 2) return 'winter';
     return null;
   }
-  const GAME = { xmas: 'xmas', sint: 'sint', easter: 'easter', ramadan: 'lantern' };
+  const GAME = { newyear: 'fireworks', winter: 'phoebesnow', xmas: 'xmas', sint: 'sint', easter: 'easter', ramadan: 'lantern' };
+  const snow = () => `<div class="snow">${Array.from({ length: 26 }, (_, i) => `<i style="left:${(i * 37) % 100}%;animation-delay:-${(i * 1.7) % 9}s;animation-duration:${7 + (i % 5)}s;transform:scale(${0.5 + (i % 4) * 0.2})"></i>`).join('')}</div>`;
+  // New Year: "two more sleeps" until 31 December, then "Happy New Year!" (words live in js/games/fireworks.js)
+  function newYearText(L, now = new Date()) {
+    const T = Phoebe.TEXT.fireworks[L], n = 31 - now.getDate();
+    return now.getMonth() === 11 && n > 0 ? T.nights[Math.min(n, 5) - 1] : T.happy;
+  }
   function decor(s) {
-    if (s === 'xmas') return `<div class="snow">${Array.from({ length: 26 }, (_, i) => `<i style="left:${(i * 37) % 100}%;animation-delay:-${(i * 1.7) % 9}s;animation-duration:${7 + (i % 5)}s;transform:scale(${0.5 + (i % 4) * 0.2})"></i>`).join('')}</div>`;
+    if (s === 'xmas' || s === 'winter') return snow();
     if (s === 'ramadan') return `<div class="sky-deco"><span class="moon">${Art2.item('moon')}</span>${['#ffb703', '#e63946', '#2a9d3f'].map(c => `<span class="lamp">${Art2.item('lantern', c)}</span>`).join('')}</div>`;
     if (s === 'easter') return `<div class="egg-deco">${['#ff6fb5', '#4cc9f0', '#ffd60a', '#80b918'].map(c => `<span>${Art2.item('egg', c)}</span>`).join('')}</div>`;
     if (s === 'sint') return `<div class="egg-deco">${['#e63946', '#1e6fe5', '#ffb703'].map(c => `<span>${Art2.item('present', c)}</span>`).join('')}</div>`;
@@ -33,5 +41,5 @@ const Season = (() => {
     const r = RAMADAN[now.getFullYear()];
     return !!r && now >= new Date(+new Date(r[1]) - 3 * DAY) && now <= new Date(r[1]);
   }
-  return { current, game: s => GAME[s] || null, decor, isEid };
+  return { current, game: s => GAME[s] || null, decor, snow, newYearText, isEid };
 })();

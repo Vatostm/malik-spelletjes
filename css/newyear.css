@@ -1,0 +1,148 @@
+/* =========================================================
+   New Year + winter: home themes, fireworks, and the games
+   fireworks, phoebebake, phoebesnow, phoebestars, phoebepiano (js/fx.js has the shared helpers)
+   ========================================================= */
+
+/* ---------- home ---------- */
+.home[data-season="newyear"] { background: linear-gradient(#0f1238 0%, #2a2468 60%, #5a3f94 100%); }
+.home[data-season="newyear"] .clouds { display: none; }
+.home[data-season="winter"] { background: linear-gradient(#6fa8dc 0%, #bcdcf5 65%, #f1f8ff 100%); }
+.home[data-season="winter"] .home-road, .home[data-season="newyear"] .home-road { border-top-color: #eef7ff; }
+.home > .fx-canvas { z-index: 2; opacity: .85; } /* in front of the tiles; taps go through */
+.home > .home-head, .home > .cats, .home > .tiles, .home > .ny-strip { position: relative; z-index: 1; }
+.fx-canvas { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; }
+.ny-strip { flex: none; align-self: center; margin: 0 auto 8px; display: flex; align-items: center; gap: 6px; padding: 5px 16px; border: 0; border-radius: 999px;
+  background: #ffd60a; color: #2a2468; font: inherit; font-weight: 900; font-size: clamp(15px, 4.2vw, 21px); box-shadow: 0 3px 0 #0004; }
+@media (max-height: 480px) { .home > .ny-strip { position: absolute; top: 12px; left: 50%; translate: -50% 0; margin: 0; } }
+.tile.fresh::after { content: attr(data-new); position: absolute; top: -5px; left: -5px; z-index: 2; padding: 2px 9px; border-radius: 999px; background: #ffd60a; color: #7a1fa2; font-weight: 900; font-size: 12px; box-shadow: 0 2px 0 #0003; rotate: -8deg; pointer-events: none; }
+.tile.fresh { position: relative; }
+
+/* ---------- shared ---------- */
+/* a box exactly as big as the figure, so everybody stands on the same floor */
+.fx-girl { position: relative; display: block; height: 100%; pointer-events: none; }
+.fx-phoebe { aspect-ratio: .9; }
+.fx-phoebe img { position: absolute; width: 185%; max-width: none; left: -43%; bottom: -7%; aspect-ratio: 1; object-fit: contain; }
+.fx-gugu { aspect-ratio: 322 / 412; }
+.fx-nuonuo { aspect-ratio: 1; }
+.fx-gugu img, .fx-nuonuo img { width: 100%; height: 100%; object-fit: contain; object-position: 50% 100%; }
+.fx-hop { animation: fx-hop .5s ease-out; transform-origin: 50% 100%; }
+.fx-dance { animation: fx-dance .7s ease-in-out infinite; transform-origin: 50% 100%; }
+.fx-no { animation: fx-no .45s ease-in-out; }
+@keyframes fx-hop { 0%, 100% { transform: none; } 25% { transform: scale(1.1, .88); } 60% { transform: translateY(-10%) scale(.95, 1.06); } }
+@keyframes fx-dance { 0%, 100% { transform: rotate(-5deg); } 25% { transform: translateY(-7%); } 50% { transform: rotate(5deg); } 75% { transform: translateY(-7%); } }
+@keyframes fx-no { 25% { transform: rotate(-9deg); } 75% { transform: rotate(9deg); } }
+.fwg-scene button, .pb-kitchen button, .ps-scene button, .pst-sky button, .ppi-wrap button { border: 0; background: none; padding: 0; font: inherit; cursor: pointer; touch-action: none; -webkit-tap-highlight-color: transparent; }
+
+/* ---------- fireworks ---------- */
+.game-screen.game-fireworks, .game-screen.game-phoebestars { background: linear-gradient(#0f1238, #2a2468 65%, #5a3f94); }
+.game-fireworks .prompt, .game-phoebestars .prompt { color: #fff; }
+.fwg-icon { position: relative; width: 100%; height: 100%; background: linear-gradient(#0f1238, #4a3796); border-radius: 14px; display: grid; place-items: center; font-size: clamp(38px, 14vmin, 84px); line-height: 1; }
+.fwg-icon b { position: absolute; right: 2%; bottom: 2%; font-size: .55em; }
+.fwg-scene { position: relative; flex: 1; min-height: 0; overflow: hidden; touch-action: none; container-type: size; }
+.fwg-city { position: absolute; left: 0; right: 0; bottom: 0; width: 100%; height: 26%; }
+.fwg-girls { position: absolute; left: 0; right: 0; bottom: 1%; height: min(24cqh, 34cqw); display: flex; justify-content: center; align-items: flex-end; gap: 3cqw; z-index: 2; }
+.fwg-girls button { height: 100%; }
+.fwg-row { position: absolute; left: 2%; right: 2%; bottom: calc(min(24cqh, 34cqw) + 4%); display: flex; justify-content: center; align-items: flex-end; gap: 4cqw; z-index: 3; pointer-events: none; }
+.fwg-row button { pointer-events: auto; transition: opacity .25s; }
+.fwg-rocket { width: min(22cqw, 17cqh); }
+.fwg-rocket svg { display: block; width: 100%; height: auto; }
+.fwg-row .fwg-num { width: min(16cqw, 24cqh); aspect-ratio: 1; border-radius: 50%; border: 4px solid #fff; color: #22303f; font-weight: 900; font-size: min(9cqw, 14cqh); }
+.fwg-gone { opacity: 0; pointer-events: none !important; }
+.fwg-year { position: absolute; left: 0; right: 0; top: 12%; text-align: center; z-index: 2; pointer-events: none; font-weight: 900; font-size: min(28cqw, 34cqh); line-height: 1; color: #ffd60a; text-shadow: 0 0 24px #ff9f1c, 0 5px 0 #a33c00; }
+.fwg-pop { animation: fwg-pop .7s cubic-bezier(.2, 1.6, .4, 1); }
+@container (orientation: landscape) { .fwg-girls { height: 36cqh; } .fwg-row { bottom: 40cqh; } .fwg-rocket { width: 15cqh; } }
+@keyframes fwg-pop { from { transform: scale(0); } }
+
+/* ---------- Phoebe bakes ---------- */
+.game-screen.game-phoebebake { background: linear-gradient(#fff1d6, #ffe1b8 62%, #d99a5b 62%, #c98545); }
+.pb-kitchen { position: relative; flex: 1; min-height: 0; display: flex; flex-direction: column; align-items: center; container-type: size; padding-bottom: 3cqh; }
+.pb-top { flex: none; height: 27cqh; transition: height .4s; }
+.pb-top.pb-gone { height: 0; overflow: hidden; }
+.pb-cook { height: 100%; }
+.pb-work { flex: 1; min-height: 0; width: 100%; display: grid; place-items: center; touch-action: none; }
+.pb-tray { flex: none; min-height: 24cqh; width: 100%; display: flex; justify-content: center; align-items: center; gap: 3cqw; }
+.pb-kitchen .pb-food { width: min(20cqw, 22cqh); aspect-ratio: 1; border-radius: 24%; background: #fff; box-shadow: 0 5px 0 #0002; display: grid; place-items: center; font-size: min(13cqw, 14cqh); line-height: 1; }
+.pb-food svg { width: 74%; }
+.pb-used { opacity: 0; pointer-events: none; }
+.pb-bowl { position: relative; width: min(62cqw, 62cqh); aspect-ratio: 1.75; border-radius: 12% 12% 50% 50% / 8% 8% 92% 92%; background: #4cc9f0; border: 4px solid #22303f; overflow: visible; }
+.pb-mix { position: absolute; left: 7%; right: 7%; bottom: 10%; height: 0; max-height: 72%; background: #f6dfa4; border-radius: 14% 14% 50% 50% / 20% 20% 80% 80%; transition: height .4s; }
+.pb-spoon { position: absolute; left: 50%; top: 22%; font-size: min(26cqw, 26cqh); line-height: 1; margin: -.7em 0 0 -.5em; pointer-events: none; transform: rotate(var(--a, 0deg)) translateX(min(9cqw, 9cqh)) rotate(calc(-1 * var(--a, 0deg))); }
+.pb-kitchen .pb-pan { position: relative; width: min(78cqw, 80cqh); aspect-ratio: 1.8; border-radius: 18% / 30%; background: #55606e; border: 5px solid #22303f; }
+.pb-oil { position: absolute; inset: 9% 6%; border-radius: 16% / 26%; background: #f4b942; }
+.pb-balls { position: absolute; inset: 12% 8%; display: flex; flex-wrap: wrap; justify-content: center; align-content: center; gap: 2cqmin; }
+.pb-ball { width: min(17cqw, 18cqh); display: block; }
+.pb-balls .pb-ball { animation: fwg-pop .4s cubic-bezier(.2, 1.6, .4, 1); }
+.pb-ball svg { display: block; width: 100%; }
+.pb-dough { fill: #f8e6bb; transition: fill 1.8s; }
+.pb-sugar { opacity: 0; transition: opacity .3s; }
+.pb-hot .pb-dough, .pb-brown .pb-dough { fill: #b8712c; }
+.pb-hot .pb-ball { animation: fx-no .35s ease-in-out infinite; }
+.pb-white .pb-sugar { opacity: 1; }
+.pb-plate { display: flex; flex-wrap: wrap; justify-content: center; align-content: center; gap: 2cqmin; width: min(84cqw, 100cqh); min-height: 32cqh; padding: 3cqmin 8cqmin; background: #fff; border: 5px solid #dbe5ee; border-radius: 50%; }
+.pb-eaten { opacity: 0; pointer-events: none; }
+.pb-guest { height: min(38cqh, 34cqw); }
+/* landscape: Phoebe stands big on the left, the bowl/pan gets the full height */
+@container (orientation: landscape) {
+  .pb-top { position: absolute; left: 4cqw; bottom: 26cqh; height: 56cqh; z-index: 1; }
+  .pb-top.pb-gone { display: none; }
+  .pb-bowl { width: 88cqh; } .pb-kitchen .pb-pan { width: 106cqh; } .pb-guest { height: 42cqh; } .pb-ball { width: 20cqh; }
+}
+
+/* ---------- snowman ---------- */
+.game-screen.game-phoebesnow { background: linear-gradient(#8cc3ee, #d9eefb 70%, #fff); }
+.ps-scene { position: relative; flex: 1; min-height: 0; overflow: hidden; display: flex; flex-direction: column; container-type: size; }
+.ps-ground { position: absolute; left: -10%; right: -10%; bottom: 0; height: 40%; background: #fff; border-radius: 50% 50% 0 0 / 16% 16% 0 0; }
+.ps-play { position: relative; flex: 1; min-height: 0; display: flex; justify-content: center; align-items: flex-end; gap: 4cqw; z-index: 1; }
+.ps-ph { height: min(46cqh, 34cqw); margin-bottom: 1.5cqh; }
+.ps-man { height: 100%; aspect-ratio: 2 / 3; max-width: 50cqw; }
+.ps-man svg { display: block; width: 100%; height: 100%; }
+.ps-in { animation: fwg-pop .5s cubic-bezier(.2, 1.5, .4, 1); transform-box: fill-box; transform-origin: 50% 50%; }
+.ps-tray { position: relative; z-index: 1; flex: none; height: 30cqh; display: flex; flex-wrap: wrap; justify-content: center; align-items: center; align-content: center; gap: 2.5cqw; padding: 0 2cqw; }
+.ps-ball { height: min(29cqh, 28cqw); aspect-ratio: 1; filter: drop-shadow(0 4px 3px #4ea8de88); }
+.ps-ball svg { display: block; width: 100%; height: 100%; transform: scale(var(--k, 1)) rotate(var(--r, 0deg)); transition: transform .3s; }
+.ps-scene .ps-item { height: min(24cqh, 17cqw); min-height: min(13cqh, 80px); aspect-ratio: 1; padding: 1cqmin; border-radius: 22%; background: #eaf5fd; box-shadow: 0 4px 0 #4ea8de55; display: grid; place-items: center; }
+.ps-item svg { width: 100%; height: 100%; min-height: 0; } .ps-item span { font-size: min(12cqw, 13cqh); line-height: 1; }
+.ps-used { opacity: 0; pointer-events: none; }
+@container (orientation: portrait) { .ps-scene .ps-item { height: 20.5cqw; } }
+
+/* ---------- connect the stars ---------- */
+.pst-sky { position: relative; flex: 1; min-height: 0; overflow: hidden; display: grid; place-items: center; container-type: size; }
+.pst-dot { position: absolute; width: 4px; height: 4px; border-radius: 50%; background: #fff; animation: pst-tw 3s ease-in-out infinite; }
+@keyframes pst-tw { 50% { opacity: .2; } }
+.pst-box { position: relative; width: min(84cqw, 84cqh); aspect-ratio: 1; }
+@container (orientation: portrait) { .pst-box { width: 84cqw; height: min(84cqh, 116cqw); aspect-ratio: auto; } }
+.pst-box > svg { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; }
+.pst-box polygon { opacity: 0; transition: opacity .8s; }
+.pst-box > svg { display: block; }
+.pst-box.done polygon { opacity: .55; }
+.pst-emoji { position: absolute; inset: 0; display: grid; place-items: center; font-size: min(38cqw, 38cqh); line-height: 1; transform: scale(0); transition: transform .6s cubic-bezier(.2, 1.6, .4, 1); pointer-events: none; }
+.pst-box.done .pst-emoji { transform: none; }
+.pst-star { position: absolute; width: min(17cqw, 19cqh); aspect-ratio: 1; translate: -50% -50%; color: #c9cdf2; z-index: 2; }
+.pst-star svg { display: block; width: 100%; height: 100%; }
+.pst-star b { position: absolute; inset: 12% 0 0; display: grid; place-items: center; font-size: min(7cqw, 8cqh); color: #22303f; }
+.pst-star.on { color: #ffd60a; }
+.pst-star.next { color: #fff3b0; animation: pst-next .9s ease-in-out infinite; }
+.pst-star.no { animation: fx-no .45s ease-in-out; }
+@keyframes pst-next { 50% { transform: scale(1.22); filter: drop-shadow(0 0 10px #ffd60a); } }
+.pst-sky .pst-ship { position: absolute; height: min(20cqw, 22cqh); translate: -50% -92%; z-index: 3; transition: left .55s ease-in-out, top .55s ease-in-out, opacity .5s; pointer-events: none; }
+.pst-ship b { position: absolute; left: 50%; top: 82%; font-size: min(11cqw, 12cqh); line-height: 1; translate: -50% 0; z-index: -1; }
+.pst-ship.away { opacity: 0; }
+
+/* ---------- chubi piano ---------- */
+.ppi-wrap { flex: 1; min-height: 0; display: flex; flex-direction: column; align-items: center; container-type: size; padding-bottom: 2cqh; }
+.ppi-band { flex: 1; min-height: 0; width: 100%; display: flex; justify-content: center; align-items: flex-end; gap: 4cqw; padding-bottom: 2cqh; }
+.ppi-band button { height: min(80%, 27cqw); opacity: .6; transition: opacity .2s, height .3s; }
+.ppi-band button.on { opacity: 1; height: min(94%, 40cqw); }
+.ppi-bar { flex: none; width: 90cqw; height: 12px; border-radius: 9px; background: #fff; overflow: hidden; margin-bottom: 1.5cqh; }
+.ppi-bar i { display: block; height: 100%; width: 0; background: #ff5fa2; border-radius: 9px; transition: width .2s; }
+.ppi-keys { flex: none; box-sizing: border-box; width: 96cqw; height: 44cqh; display: flex; gap: 1cqw; padding: 2cqw; border-radius: 22px; background: #5a3fb0; touch-action: none; }
+.ppi-wrap .ppi-keys button { flex: 1; min-width: 0; border-radius: 6px 6px 14px 14px; background: linear-gradient(#fff 0 18%, var(--c) 60%); box-shadow: 0 5px 0 #0004; display: flex; align-items: flex-end; justify-content: center; }
+.ppi-keys button span { font-size: min(9cqw, 13cqh); line-height: 1; margin-bottom: 14%; opacity: 0; pointer-events: none; }
+.ppi-keys button.next { outline: 4px solid #ffd60a; outline-offset: -2px; }
+.ppi-keys button.next span { opacity: 1; animation: pst-next .8s ease-in-out infinite; }
+.ppi-keys button.down { animation: ppi-down .25s ease-out; }
+@keyframes ppi-down { 40% { transform: translateY(5px); filter: brightness(1.2); } }
+.ppi-note { position: fixed; z-index: 60; translate: -50% -50%; font-size: clamp(28px, 8vmin, 56px); pointer-events: none; animation: ppi-note 1.1s ease-out forwards; }
+@keyframes ppi-note { to { transform: translateY(-26vh) rotate(20deg); opacity: 0; } }
+
+@media (prefers-reduced-motion: reduce) { .fx-dance, .pst-dot, .pb-hot .pb-ball { animation: none; } }

@@ -65,7 +65,7 @@
     id: 'phoebedress',
     color: '#9b6bff',
     maxLevel: 0,
-    icon: () => Phoebe.tile('santa', '🎀'),
+    icon: () => Phoebe.tile('hat', '🎀'),
     start(ctx) {
       Phoebe.preload();
       let L = ctx.newRound();

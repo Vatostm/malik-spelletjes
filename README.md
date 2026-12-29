@@ -82,6 +82,17 @@ Both also move into Phoebe's house: Gugu Gaga at 8 🍅 and Nuonuo at 16 🍅.
 
 The friends' pictures and sounds come from other fan repos through jsDelivr, pinned to one commit, and the sources are listed in `js/friends.js`: [nbspqq/gugugaga](https://github.com/nbspqq/gugugaga), [Hidden61ade/GugugagaPenguin](https://github.com/Hidden61ade/GugugagaPenguin), [Yakuso234/workFeiBi](https://github.com/Yakuso234/workFeiBi) and [bujue53/phoebe-vs-nuonuo](https://github.com/bujue53/phoebe-vs-nuonuo). That last repo also has 6 extra "wuu~ Phoebe chubi" clips. These are fan works without a clear licence, so this is only for private, non-commercial use.
 
+### New Year and winter (version 20)
+Christmas is over: from 27 December to 6 January the home screen has a night sky with fireworks, a countdown ("Nog twee nachtjes slapen!") and a party hat for the buddy. After that (January and February) it becomes a snowy winter theme by itself. New games get a yellow "nieuw" sticker until they have been played once.
+
+| Game | What he does | Levels |
+|---|---|---|
+| **Vuurwerk** (Fireworks, Feest tab) | Tap the sky, launch rockets, count down with Phoebe and her friends to a big show with the new year. He also hears that real fireworks are only for grown-ups. | tap and count to 5 → pick the rocket colour → count down 5 to 1 |
+| **Oliebollen bakken** | Ingredients in the bowl, stir, fry, powdered sugar, then hand them out to Phoebe and friends. | more ingredients, more oliebollen |
+| **Sneeuwpop maken** (Snowman) | Stack the snowballs from big to small and dress the snowman. | free → by name → with wrong items mixed in |
+| **Sterren verbinden** (Connect the stars) | Tap the stars in number order; Phoebe flies along and the drawing appears. | more stars per drawing |
+| **Chubi-piano** | Eight keys that sing with Phoebe's real voice. Follow the star to play a song. | a short bit → a whole line → a longer song |
+
 ## Parent area
 **Hold** the sliders button (top right on the home screen) for about 2 seconds. In there you can:
 - Choose the language: Nederlands / Polski / English / **Mix** (switches language every round)

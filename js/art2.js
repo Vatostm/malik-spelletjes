@@ -21,6 +21,7 @@ const Art2 = (() => {
   const WEAR = {
     hat: `<path d="M52 74 Q58 26 100 24 Q142 26 148 74 Z" fill="#e63946"/><path d="M70 40 Q100 30 130 40" fill="none" stroke="#ff8fa3" stroke-width="5"/><rect x="46" y="66" width="108" height="16" rx="8" fill="#fff1f1"/><circle cx="100" cy="22" r="12" fill="#fff"/>`,
     santa: `<path d="M54 74 Q70 24 112 20 Q150 22 166 50 L150 58 Q138 40 120 40 Q138 56 146 74 Z" fill="#e63946"/><rect x="48" y="66" width="104" height="16" rx="8" fill="#fff"/><circle cx="160" cy="58" r="11" fill="#fff"/>`,
+    party: `<path d="M62 72 L100 2 L138 72 Q100 84 62 72 Z" fill="#7b2ff7"/><path d="M82 38 L114 28 M71 58 L129 46" stroke="#ffd60a" stroke-width="7"/><circle cx="100" cy="4" r="11" fill="#ffd60a"/>`,
     cap: `<path d="M56 72 Q60 30 100 28 Q140 30 144 72 Z" fill="#1e6fe5"/><path d="M140 66 Q176 66 184 76 Q160 82 136 76 Z" fill="#164fae"/><circle cx="100" cy="30" r="5" fill="#164fae"/>`,
     sunglasses: `<rect x="56" y="86" width="38" height="26" rx="10" fill="#2b2d42"/><rect x="106" y="86" width="38" height="26" rx="10" fill="#2b2d42"/><path d="M94 96 H106" stroke-width="4"/><path d="M62 92 l10 0" stroke="#fff" stroke-width="3" opacity=".7"/><path d="M112 92 l10 0" stroke="#fff" stroke-width="3" opacity=".7"/>`,
     scarf: `<path d="M44 140 Q100 162 156 140 L158 156 Q100 178 42 156 Z" fill="#2a9d3f"/><path d="M60 150 l0 12 M80 156 l0 12 M120 156 l0 12 M140 150 l0 12" stroke="#a7e3b2" stroke-width="4"/><path d="M128 156 L136 190 L118 192 L114 160 Z" fill="#2a9d3f"/>`,
@@ -52,7 +53,7 @@ const Art2 = (() => {
       ${eyes}
       <ellipse cx="58" cy="124" rx="9" ry="6" fill="#ff8fab" opacity=".7" stroke="none"/><ellipse cx="142" cy="124" rx="9" ry="6" fill="#ff8fab" opacity=".7" stroke="none"/>
       ${mouth}
-      ${['scarf', 'boots', 'mittens', 'sunglasses', 'hat', 'cap', 'santa', 'umbrella'].filter(w => wear.includes(w)).map(w => `<g class="wear wear-${w}">${WEAR[w]}</g>`).join('')}`, 'pompom' + (o.cls ? ' ' + o.cls : ''));
+      ${['scarf', 'boots', 'mittens', 'sunglasses', 'hat', 'cap', 'santa', 'party', 'umbrella'].filter(w => wear.includes(w)).map(w => `<g class="wear wear-${w}">${WEAR[w]}</g>`).join('')}`, 'pompom' + (o.cls ? ' ' + o.cls : ''));
   }
 
   /* ---------------- toys (viewBox 0 0 100 100) ---------------- */

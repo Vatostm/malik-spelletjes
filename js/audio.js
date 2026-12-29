@@ -362,6 +362,12 @@ const Sound = (() => {
     whoosh() { if (playBuf('ui-whoosh', { vol: 0.6 })) return; if (!ready()) return; noise(now(), 0.45, 0.2, { f: [300, [0.45, 2200]], q: 1 }); },
     bubble() { if (playBuf('ui-bubble', { vol: 0.5, rate: 0.9 + Math.random() * 0.4, dur: 0.35 })) return; if (!ready()) return; tone('sine', [300 + Math.random() * 300, [0.06, 900]], now(), 0.08, 0.08); },
     // musical note with a friendly "toeter" (horn) colour
+    // soft firework: a low thump and a sparkly crackle (never loud)
+    boom() {
+      if (!ready()) return; const t = now();
+      tone('sine', [130, [0.25, 45]], t, 0.3, 0.3); noise(t, 0.35, 0.22, { type: 'lowpass', f: 600, env: [[0.01, 1], [0.35, 0]] });
+      for (let i = 0; i < 8; i++) noise(t + 0.2 + Math.random() * 0.6, 0.03, 0.05, { f: 3500 + Math.random() * 2500, q: 2, a: 0.002, r: 0.02 });
+    },
     note(f, len = 0.45) {
       if (!ready()) return;
       const t = now();

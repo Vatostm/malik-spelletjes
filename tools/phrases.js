@@ -18,7 +18,7 @@ function phoebeText() {
   vm.runInContext(fs.readFileSync(path.join(__dirname, '../js/phoebe.js'), 'utf8') + ';globalThis.Phoebe = Phoebe;', ctx);
   vm.runInContext(fs.readFileSync(path.join(__dirname, '../js/friends.js'), 'utf8') + ';globalThis.Friends = Friends;', ctx);
   const dir = path.join(__dirname, '../js/games');
-  for (const f of fs.readdirSync(dir).filter(f => /^(phoebe|friends|nuonuo|gugu)/.test(f) || f === 'chibibubbles.js')) {
+  for (const f of fs.readdirSync(dir).filter(f => /^(phoebe|friends|nuonuo|gugu|fireworks)/.test(f) || f === 'chibibubbles.js')) {
     try { vm.runInContext(fs.readFileSync(path.join(dir, f), 'utf8'), ctx, { filename: f }); }
     catch (e) { console.error('phoebe text: could not load', f, e.message); process.exitCode = 1; }
   }

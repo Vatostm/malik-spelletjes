@@ -29,7 +29,7 @@ Speech.rate = Store.d.rate;
 Sound.enabled = Store.d.sfx;
 
 const PTS_PER_LEVEL = 5;
-const APP_VERSION = 'v19';
+const APP_VERSION = 'v20';
 
 /* ---------------- rewards: new things unlock as he earns stars ---------------- */
 const Rewards = (() => {
@@ -388,7 +388,8 @@ const App = (() => {
     xmas: 'party', sint: 'party', easter: 'party', lantern: 'party',
     chibibubbles: 'phoebe', phoebetap: 'phoebe', phoebedress: 'phoebe', phoebehide: 'phoebe', phoebecount: 'phoebe',
     phoebepuzzle: 'phoebe', phoebememory: 'phoebe', phoebecatch: 'phoebe', phoebephone: 'phoebe', phoebebath: 'phoebe', phoebeparty: 'phoebe', phoebehome: 'phoebe',
-    friendsband: 'phoebe', nuonuochase: 'phoebe', gugufish: 'phoebe', nuonuopop: 'phoebe', friendswho: 'phoebe'
+    friendsband: 'phoebe', nuonuochase: 'phoebe', gugufish: 'phoebe', nuonuopop: 'phoebe', friendswho: 'phoebe',
+    fireworks: 'party', phoebebake: 'phoebe', phoebesnow: 'phoebe', phoebestars: 'phoebe', phoebepiano: 'phoebe'
   };
   const CAT_ICON = {
     vehicles: () => Art.svg('car'),
@@ -400,9 +401,11 @@ const App = (() => {
   };
   const ORDER = ['explore', 'find', 'sounds', 'garage', 'traffic', 'drive', 'puzzle', 'shadows', 'places', 'wash',
     'farm', 'moo', 'feed', 'apuzzle', 'ashadows', 'fruit', 'body', 'colors', 'count', 'size', 'shapes', 'music',
-    'phoebetap', 'phoebehome', 'friendsband', 'nuonuochase', 'gugufish', 'nuonuopop', 'friendswho', 'chibibubbles', 'phoebehide', 'phoebedress', 'phoebecount', 'phoebepuzzle', 'phoebememory',
+    'phoebebake', 'phoebesnow', 'phoebestars', 'phoebepiano', 'phoebetap', 'phoebehome', 'friendsband', 'nuonuochase', 'gugufish', 'nuonuopop', 'friendswho', 'chibibubbles', 'phoebehide', 'phoebedress', 'phoebecount', 'phoebepuzzle', 'phoebememory',
     'phoebecatch', 'phoebephone', 'phoebebath', 'phoebeparty',
-    'teeth', 'hands', 'tidy', 'dress', 'xmas', 'sint', 'easter', 'lantern'];
+    'teeth', 'hands', 'tidy', 'dress', 'fireworks', 'easter', 'lantern', 'xmas', 'sint'];
+  const FRESH = ['fireworks', 'phoebebake', 'phoebesnow', 'phoebestars', 'phoebepiano']; // "new" sticker until he has played it once
+  const NEW_WORD = { nl: 'nieuw', pl: 'nowe', en: 'new' };
   function register(g) { g.cat = CAT_OF[g.id] || g.cat || 'learn'; games.push(g); }
 
   function renderHome() {
@@ -418,10 +421,15 @@ const App = (() => {
         <button class="parent-btn" aria-label="Parents (hold)">${ICON.parent}<svg class="ring" viewBox="0 0 50 50"><circle cx="25" cy="25" r="22"/></svg></button>
       </header>
       <div class="cats">${Object.keys(CATEGORIES).map(c => `<button class="cat cat-${c}${(Store.d.tab || 'vehicles') === c ? ' on' : ''}" data-cat="${c}"><span class="cat-art">${CAT_ICON[c]()}</span><span class="cat-name">${CATEGORIES[c][L]}</span></button>`).join('')}</div>
+      ${season === 'newyear' ? `<button class="ny-strip">🎆 ${Season.newYearText(L)}</button>` : ''}
       <div class="tiles"></div>
-      <button class="home-pom" aria-label="Buddy">${buddyArt({ wear: season === 'xmas' ? ['santa'] : [] })}</button>
+      <button class="home-pom" aria-label="Buddy">${buddyArt({ wear: ({ xmas: ['santa'], newyear: ['party'], winter: ['hat', 'scarf'] })[season] || [] })}</button>
       <div class="home-road"><div class="road-line"></div><div class="road-car">${Art.svg(({ farm: 'tractor', learn: 'bus' })[Store.d.tab] || 'car', null, { cls: 'anim' })}</div></div>`;
     const tiles = homeEl.querySelector('.tiles');
+    if (season === 'newyear') {
+      const fw = Fx.fireworks(homeEl, { auto: true });
+      homeEl.querySelector('.ny-strip').addEventListener('click', () => { Sound.init(); fw.show(2500); Speech.say(Season.newYearText(L), L); });
+    }
     const tab = Store.d.tab || 'vehicles';
     homeEl.dataset.tab = tab;
     if (tab === 'phoebe') { Phoebe.preload(); Friends.preload(); }
@@ -437,6 +445,7 @@ const App = (() => {
       const stars = g.maxLevel ? `<div class="tile-lvl">${Array.from({ length: g.maxLevel }, (_, i) => i < st.level ? ICON.star : ICON.starEmpty).join('')}</div>` : '';
       const t = h('button', 'tile' + (g.id === Season.game(season) ? ' now' : ''), `<div class="tile-art">${g.icon()}</div><div class="tile-name">${GAME_TITLES[g.id][L]}</div>${stars}`);
       t.style.setProperty('--tc', g.color);
+      if (FRESH.includes(g.id) && !st.rounds) { t.classList.add('fresh'); t.dataset.new = NEW_WORD[L]; }
       t.addEventListener('click', () => { Sound.init(); Sound.pop(); openGame(g); });
       tiles.appendChild(t);
     });
