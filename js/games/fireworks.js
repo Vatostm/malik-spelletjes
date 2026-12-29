@@ -110,11 +110,13 @@
           row.innerHTML = ''; yearEl.textContent = '';
           const ok = await [sky, colours, countdown][ctx.level - 1]();
           row.innerHTML = '';
-          yearEl.textContent = Fx.year(); Fx.replay(yearEl, 'fwg-pop');
           girls.forEach(b => b.classList.add('fx-dance'));
-          fw.show(4500);
-          ctx.prompt(T[L].happy); ctx.onRepeat(() => ctx.speak(T[L].happy));
-          await ctx.speak(pick(T[L].wow), 100, T[L].happy, 150, () => Phoebe.say({ long: true }));
+          fw.show(9000); fw.face(); // the biggest one: Phoebe's own face in sparks
+          ctx.prompt(pick(T[L].wow)); ctx.onRepeat(() => ctx.speak(T[L].happy));
+          const seen = ctx.wait(4000);
+          await ctx.speak(pick(T[L].wow), 150, () => Phoebe.say({ long: true })); await seen;
+          yearEl.textContent = Fx.year(); Fx.replay(yearEl, 'fwg-pop'); ctx.prompt(T[L].happy);
+          await ctx.speak(T[L].happy);
           if (!told) { told = true; await ctx.speak(T[L].safe); }
           await ctx.wait(700);
           girls.forEach(b => b.classList.remove('fx-dance'));

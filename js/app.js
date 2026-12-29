@@ -29,7 +29,7 @@ Speech.rate = Store.d.rate;
 Sound.enabled = Store.d.sfx;
 
 const PTS_PER_LEVEL = 5;
-const APP_VERSION = 'v21';
+const APP_VERSION = 'v22';
 
 /* ---------------- rewards: new things unlock as he earns stars ---------------- */
 const Rewards = (() => {
@@ -389,7 +389,8 @@ const App = (() => {
     chibibubbles: 'phoebe', phoebetap: 'phoebe', phoebedress: 'phoebe', phoebehide: 'phoebe', phoebecount: 'phoebe',
     phoebepuzzle: 'phoebe', phoebememory: 'phoebe', phoebecatch: 'phoebe', phoebephone: 'phoebe', phoebebath: 'phoebe', phoebeparty: 'phoebe', phoebehome: 'phoebe',
     friendsband: 'phoebe', nuonuochase: 'phoebe', gugufish: 'phoebe', nuonuopop: 'phoebe', friendswho: 'phoebe',
-    fireworks: 'party', phoebebake: 'phoebe', phoebesnow: 'phoebe', phoebestars: 'phoebe', phoebepiano: 'phoebe'
+    fireworks: 'party', phoebebake: 'phoebe', phoebesnow: 'phoebe', phoebestars: 'phoebe', phoebepiano: 'phoebe',
+    phoebeeggs: 'phoebe', phoebetrain: 'phoebe', phoebesled: 'phoebe', phoebedoctor: 'phoebe', phoebeshop: 'phoebe', phoeberoad: 'phoebe', phoebepaint: 'phoebe'
   };
   const CAT_ICON = {
     vehicles: () => Art.svg('car'),
@@ -401,10 +402,11 @@ const App = (() => {
   };
   const ORDER = ['explore', 'find', 'sounds', 'garage', 'traffic', 'drive', 'puzzle', 'shadows', 'places', 'wash',
     'farm', 'moo', 'feed', 'apuzzle', 'ashadows', 'fruit', 'body', 'colors', 'count', 'size', 'shapes', 'music',
+    'phoebeeggs', 'phoebetrain', 'phoebesled', 'phoebedoctor', 'phoebeshop', 'phoeberoad', 'phoebepaint',
     'phoebebake', 'phoebesnow', 'phoebestars', 'phoebepiano', 'phoebetap', 'phoebehome', 'friendsband', 'nuonuochase', 'gugufish', 'nuonuopop', 'friendswho', 'chibibubbles', 'phoebehide', 'phoebedress', 'phoebecount', 'phoebepuzzle', 'phoebememory',
     'phoebecatch', 'phoebephone', 'phoebebath', 'phoebeparty',
     'teeth', 'hands', 'tidy', 'dress', 'fireworks', 'easter', 'lantern', 'xmas', 'sint'];
-  const FRESH = ['fireworks', 'phoebebake', 'phoebesnow', 'phoebestars', 'phoebepiano']; // "new" sticker until he has played it once
+  const FRESH = ['phoebeeggs', 'phoebetrain', 'phoebesled', 'phoebedoctor', 'phoebeshop', 'phoeberoad', 'phoebepaint', 'fireworks', 'phoebebake', 'phoebesnow', 'phoebestars', 'phoebepiano']; // "new" sticker until he has played it once
   const NEW_WORD = { nl: 'nieuw', pl: 'nowe', en: 'new' };
   function register(g) { g.cat = CAT_OF[g.id] || g.cat || 'learn'; games.push(g); }
 
@@ -428,8 +430,9 @@ const App = (() => {
     const tiles = homeEl.querySelector('.tiles');
     if (season === 'newyear') {
       const fw = Fx.fireworks(homeEl, { auto: true });
-      homeEl.querySelector('.ny-strip').addEventListener('click', () => { Sound.init(); fw.show(2500); Speech.say(Season.newYearText(L), L); });
+      homeEl.querySelector('.ny-strip').addEventListener('click', () => { Sound.init(); fw.show(2500); fw.face(); Speech.say(Season.newYearText(L), L); });
     }
+    Gift.home(homeEl, L);
     const tab = Store.d.tab || 'vehicles';
     homeEl.dataset.tab = tab;
     if (tab === 'phoebe') { Phoebe.preload(); Friends.preload(); }

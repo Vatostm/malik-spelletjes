@@ -1,0 +1,153 @@
+/* =========================================================
+   v22 games: phoebeeggs (pxe-), phoebetrain (pxt-), phoebesled (pxj-), phoebedoctor (pxd-),
+   phoebeshop (pxs-), phoeberoad (pxm-), phoebepaint (pxv-) and the daily present (gift-)
+   ========================================================= */
+[class^="pxe-"], [class^="pxt-"], [class^="pxj-"], [class^="pxd-"], [class^="pxs-"], [class^="pxm-"], [class^="pxv-"] { box-sizing: border-box; font-style: normal; }
+.pxe-scene button, .pxt-scene button, .pxd-scene button, .pxs-scene button, .pxm-field button, .pxv-scene button { border: 0; background: none; padding: 0; font: inherit; line-height: 1; cursor: pointer; touch-action: none; -webkit-tap-highlight-color: transparent; }
+.pxe-scene, .pxt-scene, .pxj-scene, .pxd-scene, .pxs-scene, .pxv-scene { position: relative; flex: 1; min-height: 0; overflow: hidden; container-type: size; }
+.pxt-emo { display: grid; place-items: center; height: 100%; aspect-ratio: 1; font-size: var(--e, 12cqmin); line-height: 1; pointer-events: none; }
+
+/* ---------- surprise eggs ---------- */
+.game-screen.game-phoebeeggs { background: linear-gradient(#ffe5d6, #fff6e9 60%, #ffd9a8); }
+.pxe-scene { display: flex; flex-direction: column; align-items: center; justify-content: space-evenly; }
+.pxe-scene .pxe-shelf { position: absolute; right: 12px; top: 4px; z-index: 5; padding: 8px 14px; border-radius: 999px; background: #fff; box-shadow: 0 3px 0 #0002; font-weight: 800; font-size: clamp(16px, 4.6cqmin, 24px); color: #23384d; }
+.pxe-ph { height: 27cqh; }
+.pxe-row { display: flex; flex-wrap: wrap; justify-content: center; align-items: center; align-content: center; gap: 3cqw; height: 48cqh; width: 100%; }
+.pxe-egg { width: min(26cqw, 32cqh); animation: fwg-pop .5s backwards cubic-bezier(.2, 1.5, .4, 1); transition: width .3s, opacity .3s; }
+.pxe-row .pxe-egg:nth-child(4):last-child, .pxe-row:has(.pxe-egg:nth-child(4)) .pxe-egg { width: min(30cqw, 18cqh); }
+.pxe-row .pxe-egg.pxe-big { width: min(52cqw, 38cqh); }
+.pxe-row .pxe-egg.pxe-off { width: 0; opacity: 0; pointer-events: none; overflow: hidden; }
+.pxe-egg svg { display: block; width: 100%; height: auto; overflow: visible; pointer-events: none; }
+.pxe-c1, .pxe-c2, .pxe-c3 { opacity: 0; }
+.pxe-egg[data-k="1"] .pxe-c1, .pxe-egg[data-k="2"] :is(.pxe-c1, .pxe-c2), .pxe-egg:is([data-k="3"], [data-k="4"]) :is(.pxe-c1, .pxe-c2, .pxe-c3) { opacity: 1; }
+.pxe-knock { animation: pxe-knock .3s; transform-origin: 50% 100%; }
+@keyframes pxe-knock { 25% { transform: rotate(-8deg) scale(1.05); } 70% { transform: rotate(8deg); } }
+.pxe-top, .pxe-bot { transition: transform .5s, opacity .5s .5s; }
+.pxe-open :is(.pxe-c1, .pxe-c2, .pxe-c3) { opacity: 0 !important; }
+.pxe-open .pxe-top { transform: translate(-60px, -90px) rotate(-40deg); opacity: 0; } .pxe-open .pxe-bot { transform: translateY(40px); opacity: 0; }
+.pxe-out { position: absolute; inset: 0; display: grid; place-items: end center; padding-bottom: 12cqh; pointer-events: none; }
+.pxe-item { position: relative; width: min(66cqw, 72cqh); animation: fwg-pop .8s cubic-bezier(.2, 1.6, .4, 1); filter: drop-shadow(0 0 18px #ffd60a); text-align: center; }
+.pxe-item svg { width: 100%; height: auto; } .pxe-item > b { position: absolute; right: -4%; top: -14%; font-size: 14cqmin; }
+.pxe-emo { font-size: min(46cqw, 44cqh); line-height: 1.1; display: block; }
+.pxe-book .stk i { font-size: 34px; font-style: normal; opacity: .35; } .pxe-book .pxe-emo { font-size: 42px; }
+
+/* ---------- daily present ---------- */
+.gift-btn { position: absolute; right: 12px; bottom: 40px; z-index: 3; height: clamp(64px, 17vmin, 96px); padding: 0; border: 0; background: none; animation: gift-bob 1.6s ease-in-out infinite; -webkit-tap-highlight-color: transparent; }
+.gift-btn b { position: absolute; left: -26%; bottom: -6%; font-size: clamp(34px, 9vmin, 52px); line-height: 1; }
+@keyframes gift-bob { 50% { transform: translateY(-9px) rotate(4deg); } }
+.gift-ov { position: fixed; inset: 0; z-index: 80; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 4vmin; background: radial-gradient(circle, #ff8fc4, #6a3fb5); animation: gift-in .3s; }
+@keyframes gift-in { from { opacity: 0; } } .gift-bye { opacity: 0; transition: opacity .4s; }
+.gift-txt { color: #fff; font-weight: 900; font-size: clamp(24px, 7vmin, 44px); text-align: center; text-shadow: 0 3px 0 #0003; padding: 0 16px; }
+.gift-row { display: flex; align-items: flex-end; justify-content: center; gap: 4vmin; height: 46vmin; } .gift-row .fx-girl { height: 100%; }
+@media (orientation: portrait) { .gift-row { height: 40vmin; } .gift-ov .gift-box { font-size: 34vmin; } .gift-ov .gift-item { width: 42vmin; } }
+.gift-box { position: relative; border: 0; background: none; padding: 0; font-size: 38vmin; line-height: 1; touch-action: none; -webkit-tap-highlight-color: transparent; filter: drop-shadow(0 0 16px #ffd60a); }
+.gift-item { width: 48vmin; animation: fwg-pop .7s cubic-bezier(.2, 1.6, .4, 1); } .gift-item svg { width: 100%; height: auto; } .gift-item .pxe-emo { font-size: 34vmin; }
+.gift-item > b { position: absolute; left: 0; right: 0; top: -12vmin; font-size: 8vmin; color: #fff; }
+
+/* ---------- train ---------- */
+.game-screen.game-phoebetrain { background: linear-gradient(#9fdcff, #e6f8ff 55%, #9ad67c 55%); }
+.pxt-hills { position: absolute; left: 0; right: 0; bottom: 50cqh; height: 20cqh; background: radial-gradient(ellipse at 50% 100%, #7cc46a 68%, #0000 70%) 0 0 / 46cqmin 100% repeat-x; }
+.pxt-trees { position: absolute; left: 0; width: 200%; bottom: 47cqh; height: 12cqh; } .pxt-trees i { position: absolute; bottom: 0; font-size: min(13cqh, 13cqw); line-height: 1; }
+.pxt-ride .pxt-trees { animation: pxt-trees 3.2s linear infinite; } .pxt-ride .pxt-hills { animation: pxt-hills 3s linear infinite; }
+@keyframes pxt-trees { to { transform: translateX(-50%); } } @keyframes pxt-hills { to { background-position-x: -46cqmin; } }
+.pxt-train { --w: min(25cqw, 38cqh); position: absolute; left: 0; right: 0; bottom: 34cqh; z-index: 2; display: flex; justify-content: center; align-items: flex-end; gap: .5cqw; animation: pxt-come 1s ease-out; }
+.pxt-train.pxt-out { transform: translateX(110cqw); transition: transform .7s ease-in; }
+@keyframes pxt-come { from { transform: translateX(-110cqw); } }
+.pxt-wagon { position: relative; width: var(--w); } .pxt-loco { position: relative; width: calc(var(--w) * .92 * 1.3); }
+@container (orientation: portrait) { .pxt-train { --w: 22.5cqw; } }
+.pxt-wagon svg, .pxt-loco > svg { display: block; width: 100%; height: auto; position: relative; pointer-events: none; overflow: visible; }
+.pxt-seat { position: absolute; left: 6%; right: 6%; bottom: 48%; height: 62%; display: flex; justify-content: center; align-items: flex-end; }
+.pxt-rider { height: 100%; animation: fwg-pop .4s; --e: calc(var(--w) * .5); margin: 0 -14%; display: block; }
+.pxt-rider .fx-nuonuo, .pxt-rider .pxt-emo { height: 100%; }
+.pxt-driver { position: absolute; left: 4%; bottom: 40%; height: 62%; z-index: 1; clip-path: inset(-20% -20% 6% -20%); }
+.pxt-ride .pxt-train { animation: pxt-jog .4s ease-in-out infinite; } @keyframes pxt-jog { 50% { transform: translateY(-3px); } }
+.pxt-ride .pxt-wh { animation: pxt-spin .7s linear infinite; transform-box: fill-box; transform-origin: center; } @keyframes pxt-spin { to { transform: rotate(1turn); } }
+.pxt-puff { position: absolute; right: 18%; top: -14%; font-size: 9cqmin; animation: pxt-puff 1.3s ease-out forwards; pointer-events: none; rotate: 90deg; } @keyframes pxt-puff { to { translate: -14cqmin -20cqmin; opacity: 0; scale: 1.7; } }
+.pxt-sky i { position: absolute; font-size: 15cqmin; line-height: 1; } .pxt-sky i:nth-child(1) { right: 8%; top: 3cqh; } .pxt-sky i:nth-child(2) { left: 6%; top: 8cqh; animation: gift-bob 5s infinite; } .pxt-sky i:nth-child(3) { left: 46%; top: 2cqh; font-size: 11cqmin; animation: gift-bob 7s infinite; }
+.pxt-trees.pxt-low { bottom: 6cqh; } .pxt-ride .pxt-low { animation-duration: 2.2s; }
+.pxt-rail { position: absolute; left: 0; right: 0; bottom: 31.5cqh; height: 3cqh; background: repeating-linear-gradient(90deg, #8b5e3c 0 14px, #0000 14px 32px), linear-gradient(#55606e 0 40%, #b98a5e 40%); }
+.pxt-ride .pxt-rail { animation: pxt-rail .25s linear infinite; } @keyframes pxt-rail { to { background-position-x: -32px, 0; } }
+.pxt-wait { position: absolute; left: 0; right: 0; bottom: 0; height: 29cqh; background: #d8c3a5; border-top: 1cqh solid #f7ede0; display: flex; flex-wrap: wrap; justify-content: center; align-content: center; align-items: center; gap: 1cqh 3cqw; transition: transform .6s; }
+.pxt-away { transform: translateY(110%); }
+.pxt-pas { position: relative; height: min(22cqh, 25cqw); --e: min(19cqh, 21cqw); transition: opacity .2s; }
+@container (orientation: portrait) { .pxt-wait:has(.pxt-pas:nth-child(4)) .pxt-pas { height: 12.5cqh; --e: 11cqh; } }
+.pxt-in { opacity: 0; pointer-events: none; }
+.pxt-pas em { position: absolute; right: -6%; bottom: 0; width: 42%; aspect-ratio: 1.3; border-radius: 6px; border: 3px solid #fff; box-shadow: 0 2px 4px #0005; } .pxt-cur { animation: fx-dance .8s infinite; }
+
+/* ---------- sled ---------- */
+.game-screen.game-phoebesled { background: linear-gradient(#7db9f0, #dff1ff 70%, #fff); }
+.pxj-scene { touch-action: none; cursor: pointer; }
+.pxj-mount { position: absolute; inset: 26cqh 0 24cqh; background: conic-gradient(from 145deg at 50% 0, #b6d4ee 70deg, #0000 0) 0 0 / 70cqmin 100% repeat-x; }
+.pxj-ground { position: absolute; left: 0; right: 0; bottom: 0; height: 26cqh; background: radial-gradient(circle, #dbeaf7 0 8px, #0000 9px) 0 0 / 90px 60px, linear-gradient(#fff, #eef6fd); border-top: 5px solid #cfe3f5; }
+.pxj-me { position: absolute; left: 26%; bottom: 21cqh; height: min(34cqh, 40cqw); translate: -50% 0; z-index: 3; }
+.pxj-spin { position: relative; height: 100%; transform-origin: 50% 60%; padding-bottom: 1cqmin; } .pxj-spin > b { position: absolute; left: 50%; bottom: -14%; translate: -50% 0; font-size: min(18cqh, 21cqw); line-height: 1; scale: -1 1; z-index: -1; }
+.pxj-roll { animation: pxj-roll .7s ease-out; } @keyframes pxj-roll { to { transform: rotate(1turn); } }
+.pxj-world i { position: absolute; left: 0; line-height: 1; z-index: 2; margin-left: -.5em; will-change: transform; }
+.pxj-bump { bottom: 19cqh; font-size: min(17cqh, 19cqw); } .pxj-tom { bottom: 62cqh; font-size: min(14cqh, 15cqw); } .pxj-low { bottom: 24cqh; font-size: min(13cqh, 14cqw); }
+.pxj-poof { opacity: 0; transition: opacity .3s; }
+.pxj-hand { position: absolute; left: 50%; top: 40%; translate: -50% 0; font-size: 22cqmin; line-height: 1; opacity: 0; z-index: 4; pointer-events: none; } .pxj-hand.on { opacity: 1; animation: gift-bob .6s ease-in-out infinite; }
+.pxj-count { position: absolute; left: 0; right: 0; top: 1cqh; text-align: center; font-size: clamp(18px, 6.4cqmin, 34px); color: #fff; letter-spacing: 2px; z-index: 4; }
+
+/* ---------- doctor ---------- */
+.game-screen.game-phoebedoctor { background: linear-gradient(#d8f6f1 0 58%, #a9dcd4 58%); }
+.pxd-scene { display: flex; flex-direction: column; }
+.pxd-play { flex: 1; min-height: 0; display: flex; justify-content: center; align-items: flex-end; gap: 4cqw; z-index: 1; }
+.pxd-ph { position: relative; height: min(50cqh, 40cqw); margin-bottom: 3cqh; } .pxd-ph b { position: absolute; left: 50%; top: 6%; translate: -50% 0; width: 1.7em; border-radius: 6px; background: #fff; border: 3px solid #22303f; font-size: min(4.6cqh, 4.4cqw); line-height: 1.5; color: #e63946; filter: none; text-align: center; }
+.pxd-pat { position: relative; height: min(60cqh, 46cqw); margin-bottom: 4cqh; } .pxd-emo { display: grid; place-items: center; height: 100%; font-size: min(52cqh, 40cqw); line-height: 1; pointer-events: none; }
+.pxd-hot .fx-girl img, .pxd-hot .pxd-emo { filter: saturate(.8) drop-shadow(0 0 12px #ff6b6b); }
+.pxd-bed { height: 7cqh; margin: -6cqh 6cqw 0; border-radius: 16px; background: #fff; border-bottom: 1.6cqh solid #19b5a5; }
+.pxd-ow { position: absolute; left: 54%; top: 14%; width: 13%; aspect-ratio: 1; border-radius: 50%; background: #ff4d6d; border: 3px solid #fff; animation: pst-next .8s infinite; pointer-events: none; }
+.pxd-fx { position: absolute; z-index: 3; line-height: 1; pointer-events: none; font-size: min(15cqh, 14cqw); animation: fwg-pop .35s; }
+.pxd-stick { left: 44%; top: 7%; rotate: -20deg; font-size: min(12cqh, 11cqw); } .pxd-kiss { left: 24%; top: 34%; rotate: -14deg; font-size: min(10cqh, 9cqw); }
+.pxd-temp { left: 78%; top: 24%; font-size: min(22cqh, 20cqw); } .pxd-temp u { position: absolute; }
+.pxd-heart { left: 32%; top: 48%; font-size: min(20cqh, 18cqw); animation: pxd-beat .62s infinite; } @keyframes pxd-beat { 30% { transform: scale(1.35); } }
+.pxd-ice { left: 38%; top: -8%; } .pxd-soup { left: 46%; top: 42%; animation: pxd-spoon .48s infinite alternate; } @keyframes pxd-spoon { to { transform: translate(-30%, -24%) rotate(-20deg); } }
+.pxd-lean { animation: pxd-lean .8s; } @keyframes pxd-lean { 45% { transform: translateX(22%) rotate(12deg); } }
+.pxd-tray { flex: none; height: 28cqh; display: flex; flex-wrap: wrap; justify-content: center; align-content: center; align-items: center; gap: 2.5cqmin; }
+.pxd-scene .pxd-tool, .pxs-scene .pxs-item { width: min(17cqw, 22cqh); aspect-ratio: 1; border-radius: 24%; background: #fff; box-shadow: 0 5px 0 #0002; font-size: min(11.5cqw, 15cqh); }
+@container (orientation: portrait) { .pxd-scene .pxd-tool, .pxs-scene .pxs-item { width: min(26cqw, 13cqh); font-size: min(17cqw, 9cqh); } }
+.pxd-used { opacity: 0; }
+
+/* ---------- shop ---------- */
+.game-screen.game-phoebeshop { background: linear-gradient(#fff3cf, #ffe6a3); }
+.pxs-scene { display: flex; flex-direction: column; }
+.pxs-awning { flex: none; height: 7cqh; background: repeating-linear-gradient(90deg, #ff5f6d 0 9cqmin, #fff 9cqmin 18cqmin); border-radius: 0 0 20px 20px; box-shadow: 0 4px 0 #0002; }
+.pxs-play { position: relative; flex: 1; min-height: 0; display: flex; justify-content: space-around; align-items: flex-end; padding: 0 2cqw; }
+.pxs-ph { height: min(44cqh, 38cqw); } .pxs-cus { position: relative; height: min(42cqh, 38cqw); --e: min(36cqh, 33cqw); }
+.pxs-come { animation: pxs-come .7s ease-out; } @keyframes pxs-come { from { transform: translateX(60cqw); } } .pxs-leave { transform: translateX(70cqw); transition: transform .7s ease-in; }
+.pxs-bag { position: absolute; left: -10%; bottom: 0; font-size: min(15cqh, 14cqw); }
+.pxs-bubble { position: absolute; left: 50%; top: 3cqh; translate: -50% 0; display: flex; gap: 1cqmin; padding: 1.4cqmin 3cqmin; border-radius: 26px; background: #fff; box-shadow: 0 4px 0 #0002; font-size: min(13cqh, 11cqw); line-height: 1.1; opacity: 0; scale: .4; transition: .25s; z-index: 2; } .pxs-bubble.on { opacity: 1; scale: 1; }
+.pxs-bubble::after { content: ''; position: absolute; right: 14%; bottom: -14px; border: 10px solid #0000; border-top-color: #fff; border-right-color: #fff; } .pxs-bubble .ok { opacity: .25; }
+.pxs-counter { position: relative; z-index: 1; flex: none; height: 16cqh; background: #c98545; border-top: 2cqh solid #8a5427; display: flex; align-items: center; justify-content: space-between; padding: 0 5cqw; }
+.pxs-belt { display: flex; align-items: center; flex: 1; height: 100%; font-size: min(11cqh, 12cqw); line-height: 1; } .pxs-belt i { animation: pxs-belt .5s ease-out; } @keyframes pxs-belt { from { transform: translate(20cqw, 24cqh); } }
+.pxs-reg { font-size: min(13cqh, 14cqw); line-height: 1; }
+.pxs-tray { flex: none; height: 27cqh; display: flex; flex-wrap: wrap; justify-content: center; align-content: center; align-items: center; gap: 2.4cqmin; background: #fff8e6; }
+.pxs-scene .pxs-coin { font-size: min(22cqw, 21cqh); animation: fwg-pop .4s backwards; transition: .35s; } @container (orientation: portrait) { .pxs-scene .pxs-coin { font-size: min(21cqw, 15cqh); } }
+.pxs-paid { translate: 0 -30cqh; opacity: 0; pointer-events: none; }
+
+/* ---------- road ---------- */
+.game-screen.game-phoeberoad { background: #a6dd86; }
+.pxm-field { position: relative; flex: 1; min-height: 0; overflow: hidden; touch-action: none; container-type: size; display: grid; place-items: center; }
+.pxm-deco { position: absolute; font-size: 9cqmin; line-height: 1; opacity: .75; pointer-events: none; }
+.pxm-box { position: relative; width: 88cqw; height: 88cqh; } .pxm-box > svg { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; } .pxm-box path { fill: none; stroke-linecap: round; stroke-linejoin: round; } .pxm-box .pxm-car path { stroke-linecap: initial; }
+.pxm-tom, .pxm-light, .pxm-end { position: absolute; translate: -50% -50%; font-size: 9cqmin; line-height: 1; pointer-events: none; } .pxm-light { font-size: 9cqmin; padding: 1.4cqmin; border-radius: 3cqmin; background: #22303f; border: 3px solid #fff; z-index: 2; } .pxm-end { height: 20cqmin; font-size: 18cqmin; display: grid; place-items: center; }
+.pxm-car { position: absolute; width: 25cqmin; translate: -50% -62%; z-index: 3; } .pxm-field .pxm-car > svg { width: 100%; height: auto; display: block; transform: scaleX(var(--f, 1)); position: relative; pointer-events: none; }
+.pxm-car span:first-child { display: block; height: 17cqmin; margin: 0 auto -10cqmin; width: max-content; } .pxm-car.pxm-hint::after { content: '👆'; position: absolute; left: 50%; top: 96%; font-size: 11cqmin; animation: gift-bob .7s infinite; pointer-events: none; }
+
+/* ---------- magic paint ---------- */
+.game-screen.game-phoebepaint { background: linear-gradient(#efe4ff, #fdf6ff); }
+.pxv-scene { display: flex; flex-direction: column; align-items: center; justify-content: space-evenly; }
+.pxv-card { position: relative; width: min(92cqw, 74cqh); aspect-ratio: 4 / 3; border-radius: 24px; overflow: hidden; border: 6px solid #fff; box-shadow: 0 6px 18px #0003; touch-action: none; flex: none; }
+.pxv-card canvas { position: absolute; inset: 0; width: 100%; height: 100%; transition: opacity .5s; touch-action: none; }
+.pxv-pic { position: absolute; inset: 0; background: var(--b); display: grid; place-items: center; } .pxv-pic svg { width: 82%; height: auto; } .pxv-girl { padding-top: 3%; } .pxv-girl .fx-girl { height: 88%; align-self: center; }
+.pxv-ph { position: relative; height: 22cqh; } .pxv-ph b { position: absolute; right: -14%; bottom: 8%; font-size: 10cqmin; }
+.pxv-row { display: flex; justify-content: center; gap: 2.5cqw; height: min(21cqw, 18cqh); } .pxv-row:empty { display: none; }
+.pxv-scene .pxv-pick { height: 100%; aspect-ratio: 1; border-radius: 20%; background: #fff; box-shadow: 0 4px 0 #0002; padding: 4%; display: grid; place-items: center; overflow: hidden; } .pxv-pick svg { width: 100%; height: auto; pointer-events: none; } .pxv-pick .fx-girl { height: min(18cqw, 15cqh); } .pxv-off { opacity: .2; }
+@container (orientation: landscape) {
+  .pxe-ph { position: absolute; left: 4cqw; bottom: 8cqh; height: 52cqh; } .pxe-row { height: 80cqh; align-items: center; } .pxe-row .pxe-egg { width: 40cqh; } .pxe-row:has(.pxe-egg:nth-child(4)) .pxe-egg { width: 32cqh; } .pxe-row .pxe-egg.pxe-big { width: 58cqh; } .pxe-out { padding-bottom: 0; place-items: center; } .pxe-item { width: 80cqh; }
+  .pxv-card { width: min(52cqw, 118cqh); } .pxv-ph { height: 46cqh; }
+  .pxv-row { height: auto; display: grid; grid-template-columns: repeat(2, auto); gap: 3cqh; } .pxv-scene .pxv-pick { height: 28cqh; } .pxv-pick .fx-girl { height: 23cqh; }
+}
+/* a container can't query itself, so this one asks the screen */
+@media (orientation: landscape) { .pxv-scene { flex-direction: row; justify-content: center; gap: 3vw; } }
+@media (prefers-reduced-motion: reduce) { .gift-btn, .pxt-sky i { animation: none; } }

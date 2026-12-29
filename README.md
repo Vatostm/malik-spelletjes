@@ -82,6 +82,19 @@ Both also move into Phoebe's house: Gugu Gaga at 8 🍅 and Nuonuo at 16 🍅.
 
 The friends' pictures and sounds come from other fan repos through jsDelivr, pinned to one commit, and the sources are listed in `js/friends.js`: [nbspqq/gugugaga](https://github.com/nbspqq/gugugaga), [Hidden61ade/GugugagaPenguin](https://github.com/Hidden61ade/GugugagaPenguin), [Yakuso234/workFeiBi](https://github.com/Yakuso234/workFeiBi) and [bujue53/phoebe-vs-nuonuo](https://github.com/bujue53/phoebe-vs-nuonuo). That last repo also has 6 extra "wuu~ Phoebe chubi" clips. These are fan works without a clear licence, so this is only for private, non-commercial use.
 
+### Seven more Phoebe games and a daily present (version 22)
+| Game | What he does | Levels |
+|---|---|---|
+| **Verrassings-eieren** (Surprise eggs) | Tap an egg until it cracks. What jumps out goes into his collection of 24 things. | any egg → by colour → four eggs, harder shells |
+| **Phoebes trein** (Train) | Friends get in, toot toot, ride. | everybody in → coloured ticket to the right wagon → count the passengers |
+| **Sleetje springen** (Sled jump) | Tap to jump over the snow and grab tomatoes. | the game waits for him → slows down → fast |
+| **Dokter Phoebe** | Plaster, thermometer, stethoscope, soup, kiss: a friend gets better. | 2 → 3 → 5 things to choose from |
+| **Phoebes winkel** (Shop) | Give the customer what they ask for, beep, take the coins. | one thing → two things → "three apples" |
+| **Rijden met Phoebe** (Drive) | Follow the road with a finger. | one bend → winding road → long road with a traffic light |
+| **Toververf** (Magic paint) | Rub the paint away and see who is underneath. | just rub → guess from 2 → guess from 4 |
+
+Every day Phoebe also brings one present on the home screen (a thing for the collection + 2 🍅). The biggest firework now makes Phoebe's face.
+
 ### New Year and winter (version 21)
 Christmas is over: from 27 December to 6 January the home screen has a night sky with fireworks, a countdown ("Nog twee nachtjes slapen!") and a party hat for the buddy. After that (January and February) it becomes a snowy winter theme by itself. New games get a yellow "nieuw" sticker until they have been played once.
 

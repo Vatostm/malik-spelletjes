@@ -2,7 +2,7 @@
    - Program code (html/js/css/json): always fetched fresh from the internet first; the saved copy is only used offline.
    - Media (voices, sounds, icons, pictures): saved once in a separate cache that survives updates.
    Bump VERSION after changing files. */
-const VERSION = 'malik-v21';
+const VERSION = 'malik-v22';
 const CODE = 'malik-code-' + VERSION;
 const MEDIA = 'malik-media-v1';
 // Phoebe's pictures + voice clips come from the Phoebe Chubby fan site via jsDelivr (pinned commit) — see js/phoebe.js
@@ -35,6 +35,7 @@ const ASSETS = [
   'js/games/friendsband.js', 'css/friendsband.css', 'js/games/nuonuochase.js', 'css/nuonuochase.css', 'js/games/gugufish.js', 'css/gugufish.css',
   'js/games/nuonuopop.js', 'css/nuonuopop.css', 'js/games/friendswho.js', 'css/friendswho.css',
   'js/fx.js', 'css/newyear.css', 'js/games/fireworks.js', 'js/games/phoebebake.js', 'js/games/phoebesnow.js', 'js/games/phoebestars.js', 'js/games/phoebepiano.js',
+  'css/phoebemore.css', 'js/games/phoebeeggs.js', 'js/games/phoebetrain.js', 'js/games/phoebesled.js', 'js/games/phoebedoctor.js', 'js/games/phoebeshop.js', 'js/games/phoeberoad.js', 'js/games/phoebepaint.js',
   'rayan/', 'rayan/index.html', 'rayan/manifest.webmanifest',
   'icons/icon-192.png', 'icons/icon-512.png', 'icons/icon-maskable-512.png', 'icons/apple-touch-icon.png'
 ];

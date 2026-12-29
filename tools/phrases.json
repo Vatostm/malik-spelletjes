@@ -3611,6 +3611,106 @@
    "prio": 0
   },
   {
+   "key": "au au",
+   "text": "Au au!",
+   "prio": 0
+  },
+  {
+   "key": "wie is er ziek?",
+   "text": "Wie is er ziek?",
+   "prio": 0
+  },
+  {
+   "key": "gugu gaga is ziek",
+   "text": "Goegoe Gaga is ziek!",
+   "prio": 0
+  },
+  {
+   "key": "nuonuo is ziek",
+   "text": "Noenoe is ziek!",
+   "prio": 0
+  },
+  {
+   "key": "de beer is ziek",
+   "text": "De beer is ziek!",
+   "prio": 0
+  },
+  {
+   "key": "het hondje is ziek",
+   "text": "Het hondje is ziek!",
+   "prio": 0
+  },
+  {
+   "key": "weer beter",
+   "text": "Weer beter!",
+   "prio": 0
+  },
+  {
+   "key": "dank je wel, dokter",
+   "text": "Dank je wel, dokter!",
+   "prio": 0
+  },
+  {
+   "key": "waar is de pleister?",
+   "text": "Waar is de pleister?",
+   "prio": 0
+  },
+  {
+   "key": "waar is de thermometer?",
+   "text": "Waar is de thermometer?",
+   "prio": 0
+  },
+  {
+   "key": "luister naar het hartje",
+   "text": "Luister naar het hartje!",
+   "prio": 0
+  },
+  {
+   "key": "waar is het ijs?",
+   "text": "Waar is het ijs?",
+   "prio": 0
+  },
+  {
+   "key": "geef lekkere soep",
+   "text": "Geef lekkere soep!",
+   "prio": 0
+  },
+  {
+   "key": "geef een kusje",
+   "text": "Geef een kusje!",
+   "prio": 0
+  },
+  {
+   "key": "pleister erop",
+   "text": "Pleister erop!",
+   "prio": 0
+  },
+  {
+   "key": "even meten",
+   "text": "Even meten!",
+   "prio": 0
+  },
+  {
+   "key": "boem boem, boem boem",
+   "text": "Boem boem, boem boem!",
+   "prio": 0
+  },
+  {
+   "key": "brr, lekker koud",
+   "text": "Brr, lekker koud!",
+   "prio": 0
+  },
+  {
+   "key": "mmm, lekkere soep",
+   "text": "Mmm, lekkere soep!",
+   "prio": 0
+  },
+  {
+   "key": "een kusje erop",
+   "text": "Een kusje erop!",
+   "prio": 0
+  },
+  {
    "key": "kleed phoebe aan",
    "text": "Kleed Fiebie aan!",
    "prio": 0
@@ -3653,6 +3753,66 @@
   {
    "key": "phoebe is zo mooi",
    "text": "Fiebie is zo mooi!",
+   "prio": 0
+  },
+  {
+   "key": "kies een ei",
+   "text": "Kies een ei!",
+   "prio": 0
+  },
+  {
+   "key": "wat zit erin?",
+   "text": "Wat zit erin?",
+   "prio": 0
+  },
+  {
+   "key": "nog een keer tikken",
+   "text": "Nog een keer tikken!",
+   "prio": 0
+  },
+  {
+   "key": "die is nieuw",
+   "text": "Die is nieuw!",
+   "prio": 0
+  },
+  {
+   "key": "open het rode ei",
+   "text": "Open het rode ei!",
+   "prio": 0
+  },
+  {
+   "key": "open het gele ei",
+   "text": "Open het gele ei!",
+   "prio": 0
+  },
+  {
+   "key": "open het groene ei",
+   "text": "Open het groene ei!",
+   "prio": 0
+  },
+  {
+   "key": "open het blauwe ei",
+   "text": "Open het blauwe ei!",
+   "prio": 0
+  },
+  {
+   "key": "open het paarse ei",
+   "text": "Open het paarse ei!",
+   "prio": 0
+  },
+  {
+   "key": "open het roze ei",
+   "text": "Open het roze ei!",
+   "prio": 0
+  },
+  {
+   "key": "een cadeautje van phoebe",
+   "text": "Een cadeautje van Fiebie!",
+   "prio": 0
+  },
+  {
+   "key": "morgen weer een cadeautje",
+   "text": "Morgen weer een cadeautje!",
    "prio": 0
   },
   {
@@ -3766,6 +3926,31 @@
    "prio": 0
   },
   {
+   "key": "veeg met je vinger",
+   "text": "Veeg met je vinger!",
+   "prio": 0
+  },
+  {
+   "key": "wat zit eronder?",
+   "text": "Wat zit eronder?",
+   "prio": 0
+  },
+  {
+   "key": "het is phoebe",
+   "text": "Het is Fiebie!",
+   "prio": 0
+  },
+  {
+   "key": "het is gugu gaga",
+   "text": "Het is Goegoe Gaga!",
+   "prio": 0
+  },
+  {
+   "key": "het is nuonuo",
+   "text": "Het is Noenoe!",
+   "prio": 0
+  },
+  {
    "key": "phoebe is jarig",
    "text": "Fiebie is jarig!",
    "prio": 0
@@ -3863,11 +4048,6 @@
   {
    "key": "tik erop",
    "text": "Tik erop!",
-   "prio": 0
-  },
-  {
-   "key": "wat zit erin?",
-   "text": "Wat zit erin?",
    "prio": 0
   },
   {
@@ -4008,6 +4188,191 @@
   {
    "key": "daar is phoebe",
    "text": "Daar is Fiebie!",
+   "prio": 0
+  },
+  {
+   "key": "pak de auto",
+   "text": "Pak de auto!",
+   "prio": 0
+  },
+  {
+   "key": "volg de weg",
+   "text": "Volg de weg!",
+   "prio": 0
+  },
+  {
+   "key": "we rijden naar gugu gaga",
+   "text": "We rijden naar Goegoe Gaga!",
+   "prio": 0
+  },
+  {
+   "key": "we rijden naar nuonuo",
+   "text": "We rijden naar Noenoe!",
+   "prio": 0
+  },
+  {
+   "key": "we rijden naar huis",
+   "text": "We rijden naar huis!",
+   "prio": 0
+  },
+  {
+   "key": "we rijden naar de boerderij",
+   "text": "We rijden naar de boerderij!",
+   "prio": 0
+  },
+  {
+   "key": "welkom in de winkel van phoebe",
+   "text": "Welkom in de winkel van Fiebie!",
+   "prio": 0
+  },
+  {
+   "key": "nu betalen",
+   "text": "Nu betalen!",
+   "prio": 0
+  },
+  {
+   "key": "tik op de munt",
+   "text": "Tik op de munt!",
+   "prio": 0
+  },
+  {
+   "key": "tot ziens",
+   "text": "Tot ziens!",
+   "prio": 0
+  },
+  {
+   "key": "dat is genoeg",
+   "text": "Dat is genoeg!",
+   "prio": 0
+  },
+  {
+   "key": "ik wil een tomaat",
+   "text": "Ik wil een tomaat!",
+   "prio": 0
+  },
+  {
+   "key": "ik wil een appel",
+   "text": "Ik wil een appel!",
+   "prio": 0
+  },
+  {
+   "key": "ik wil een banaan",
+   "text": "Ik wil een banaan!",
+   "prio": 0
+  },
+  {
+   "key": "ik wil een wortel",
+   "text": "Ik wil een wortel!",
+   "prio": 0
+  },
+  {
+   "key": "ik wil een brood",
+   "text": "Ik wil een brood!",
+   "prio": 0
+  },
+  {
+   "key": "ik wil kaas",
+   "text": "Ik wil kaas!",
+   "prio": 0
+  },
+  {
+   "key": "ik wil een ijsje",
+   "text": "Ik wil een ijsje!",
+   "prio": 0
+  },
+  {
+   "key": "ik wil een taart",
+   "text": "Ik wil een taart!",
+   "prio": 0
+  },
+  {
+   "key": "ik wil twee tomaten",
+   "text": "Ik wil twee tomaten!",
+   "prio": 0
+  },
+  {
+   "key": "ik wil drie tomaten",
+   "text": "Ik wil drie tomaten!",
+   "prio": 0
+  },
+  {
+   "key": "ik wil vier tomaten",
+   "text": "Ik wil vier tomaten!",
+   "prio": 0
+  },
+  {
+   "key": "ik wil twee appels",
+   "text": "Ik wil twee appels!",
+   "prio": 0
+  },
+  {
+   "key": "ik wil drie appels",
+   "text": "Ik wil drie appels!",
+   "prio": 0
+  },
+  {
+   "key": "ik wil vier appels",
+   "text": "Ik wil vier appels!",
+   "prio": 0
+  },
+  {
+   "key": "ik wil twee bananen",
+   "text": "Ik wil twee bananen!",
+   "prio": 0
+  },
+  {
+   "key": "ik wil drie bananen",
+   "text": "Ik wil drie bananen!",
+   "prio": 0
+  },
+  {
+   "key": "ik wil vier bananen",
+   "text": "Ik wil vier bananen!",
+   "prio": 0
+  },
+  {
+   "key": "ik wil twee wortels",
+   "text": "Ik wil twee wortels!",
+   "prio": 0
+  },
+  {
+   "key": "ik wil drie wortels",
+   "text": "Ik wil drie wortels!",
+   "prio": 0
+  },
+  {
+   "key": "ik wil vier wortels",
+   "text": "Ik wil vier wortels!",
+   "prio": 0
+  },
+  {
+   "key": "tik",
+   "text": "Tik!",
+   "prio": 0
+  },
+  {
+   "key": "dan springt phoebe",
+   "text": "Dan springt Fiebie!",
+   "prio": 0
+  },
+  {
+   "key": "spring",
+   "text": "Spring!",
+   "prio": 0
+  },
+  {
+   "key": "oeps",
+   "text": "Oeps!",
+   "prio": 0
+  },
+  {
+   "key": "boem in de sneeuw",
+   "text": "Boem in de sneeuw!",
+   "prio": 0
+  },
+  {
+   "key": "wat een sprong",
+   "text": "Wat een sprong!",
    "prio": 0
   },
   {
@@ -4158,6 +4523,71 @@
   {
    "key": "phoebe is zo blij",
    "text": "Fiebie is zo blij!",
+   "prio": 0
+  },
+  {
+   "key": "iedereen instappen",
+   "text": "Iedereen instappen!",
+   "prio": 0
+  },
+  {
+   "key": "toet toet",
+   "text": "Toet toet!",
+   "prio": 0
+  },
+  {
+   "key": "de trein is vol",
+   "text": "De trein is vol!",
+   "prio": 0
+  },
+  {
+   "key": "er kan nog iemand mee",
+   "text": "Er kan nog iemand mee!",
+   "prio": 0
+  },
+  {
+   "key": "we zijn er",
+   "text": "We zijn er!",
+   "prio": 0
+  },
+  {
+   "key": "naar de rode wagon",
+   "text": "Naar de rode wagon!",
+   "prio": 0
+  },
+  {
+   "key": "naar de gele wagon",
+   "text": "Naar de gele wagon!",
+   "prio": 0
+  },
+  {
+   "key": "naar de groene wagon",
+   "text": "Naar de groene wagon!",
+   "prio": 0
+  },
+  {
+   "key": "naar de blauwe wagon",
+   "text": "Naar de blauwe wagon!",
+   "prio": 0
+  },
+  {
+   "key": "twee vriendjes mogen mee",
+   "text": "Twee vriendjes mogen mee!",
+   "prio": 0
+  },
+  {
+   "key": "drie vriendjes mogen mee",
+   "text": "Drie vriendjes mogen mee!",
+   "prio": 0
+  },
+  {
+   "key": "vier vriendjes mogen mee",
+   "text": "Vier vriendjes mogen mee!",
+   "prio": 0
+  },
+  {
+   "key": "vijf vriendjes mogen mee",
+   "text": "Vijf vriendjes mogen mee!",
    "prio": 0
   },
   {
@@ -9108,6 +9538,106 @@
    "prio": 0
   },
   {
+   "key": "au, au",
+   "text": "Au, au!",
+   "prio": 0
+  },
+  {
+   "key": "kto jest chory?",
+   "text": "Kto jest chory?",
+   "prio": 0
+  },
+  {
+   "key": "gugu gaga jest chora",
+   "text": "Gugu Gaga jest chora!",
+   "prio": 0
+  },
+  {
+   "key": "nuonuo jest chora",
+   "text": "Nuonuo jest chora!",
+   "prio": 0
+  },
+  {
+   "key": "miś jest chory",
+   "text": "Miś jest chory!",
+   "prio": 0
+  },
+  {
+   "key": "piesek jest chory",
+   "text": "Piesek jest chory!",
+   "prio": 0
+  },
+  {
+   "key": "już zdrowy",
+   "text": "Już zdrowy!",
+   "prio": 0
+  },
+  {
+   "key": "dziękuję, pani doktor",
+   "text": "Dziękuję, pani doktor!",
+   "prio": 0
+  },
+  {
+   "key": "gdzie jest plaster?",
+   "text": "Gdzie jest plaster?",
+   "prio": 0
+  },
+  {
+   "key": "gdzie jest termometr?",
+   "text": "Gdzie jest termometr?",
+   "prio": 0
+  },
+  {
+   "key": "posłuchaj serduszka",
+   "text": "Posłuchaj serduszka!",
+   "prio": 0
+  },
+  {
+   "key": "gdzie jest lód?",
+   "text": "Gdzie jest lód?",
+   "prio": 0
+  },
+  {
+   "key": "daj pyszną zupę",
+   "text": "Daj pyszną zupę!",
+   "prio": 0
+  },
+  {
+   "key": "daj buziaka",
+   "text": "Daj buziaka!",
+   "prio": 0
+  },
+  {
+   "key": "naklejamy plaster",
+   "text": "Naklejamy plaster!",
+   "prio": 0
+  },
+  {
+   "key": "mierzymy temperaturę",
+   "text": "Mierzymy temperaturę!",
+   "prio": 0
+  },
+  {
+   "key": "bum bum, bum bum",
+   "text": "Bum bum, bum bum!",
+   "prio": 0
+  },
+  {
+   "key": "brr, ale zimne",
+   "text": "Brr, ale zimne!",
+   "prio": 0
+  },
+  {
+   "key": "mmm, pyszna zupa",
+   "text": "Mmm, pyszna zupa!",
+   "prio": 0
+  },
+  {
+   "key": "buziak na zdrowie",
+   "text": "Buziak na zdrowie!",
+   "prio": 0
+  },
+  {
    "key": "ubierz phoebe",
    "text": "Ubierz Fibi!",
    "prio": 0
@@ -9145,6 +9675,66 @@
   {
    "key": "phoebe jest śliczna",
    "text": "Fibi jest śliczna!",
+   "prio": 0
+  },
+  {
+   "key": "wybierz jajko",
+   "text": "Wybierz jajko!",
+   "prio": 0
+  },
+  {
+   "key": "co jest w środku?",
+   "text": "Co jest w środku?",
+   "prio": 0
+  },
+  {
+   "key": "stuknij jeszcze raz",
+   "text": "Stuknij jeszcze raz!",
+   "prio": 0
+  },
+  {
+   "key": "to coś nowego",
+   "text": "To coś nowego!",
+   "prio": 0
+  },
+  {
+   "key": "otwórz czerwone jajko",
+   "text": "Otwórz czerwone jajko!",
+   "prio": 0
+  },
+  {
+   "key": "otwórz żółte jajko",
+   "text": "Otwórz żółte jajko!",
+   "prio": 0
+  },
+  {
+   "key": "otwórz zielone jajko",
+   "text": "Otwórz zielone jajko!",
+   "prio": 0
+  },
+  {
+   "key": "otwórz niebieskie jajko",
+   "text": "Otwórz niebieskie jajko!",
+   "prio": 0
+  },
+  {
+   "key": "otwórz fioletowe jajko",
+   "text": "Otwórz fioletowe jajko!",
+   "prio": 0
+  },
+  {
+   "key": "otwórz różowe jajko",
+   "text": "Otwórz różowe jajko!",
+   "prio": 0
+  },
+  {
+   "key": "prezent od phoebe",
+   "text": "Prezent od Fibi!",
+   "prio": 0
+  },
+  {
+   "key": "jutro znowu będzie prezent",
+   "text": "Jutro znowu będzie prezent!",
    "prio": 0
   },
   {
@@ -9235,6 +9825,26 @@
   {
    "key": "masz wszystkie pary",
    "text": "Masz wszystkie pary!",
+   "prio": 0
+  },
+  {
+   "key": "zetrzyj farbę palcem",
+   "text": "Zetrzyj farbę palcem!",
+   "prio": 0
+  },
+  {
+   "key": "co jest pod spodem?",
+   "text": "Co jest pod spodem?",
+   "prio": 0
+  },
+  {
+   "key": "to jest phoebe",
+   "text": "To jest Fibi!",
+   "prio": 0
+  },
+  {
+   "key": "to jest nuonuo",
+   "text": "To jest Nuonuo!",
    "prio": 0
   },
   {
@@ -9330,11 +9940,6 @@
   {
    "key": "postukaj w niego",
    "text": "Postukaj w niego!",
-   "prio": 0
-  },
-  {
-   "key": "co jest w środku?",
-   "text": "Co jest w środku?",
    "prio": 0
   },
   {
@@ -9478,6 +10083,186 @@
    "prio": 0
   },
   {
+   "key": "złap auto",
+   "text": "Złap auto!",
+   "prio": 0
+  },
+  {
+   "key": "jedź po drodze",
+   "text": "Jedź po drodze!",
+   "prio": 0
+  },
+  {
+   "key": "jedziemy do gugu gagi",
+   "text": "Jedziemy do Gugu Gagi!",
+   "prio": 0
+  },
+  {
+   "key": "jedziemy do nuonuo",
+   "text": "Jedziemy do Nuonuo!",
+   "prio": 0
+  },
+  {
+   "key": "jedziemy do domu",
+   "text": "Jedziemy do domu!",
+   "prio": 0
+  },
+  {
+   "key": "jedziemy na farmę",
+   "text": "Jedziemy na farmę!",
+   "prio": 0
+  },
+  {
+   "key": "witamy w sklepie phoebe",
+   "text": "Witamy w sklepie Fibi!",
+   "prio": 0
+  },
+  {
+   "key": "teraz płacimy",
+   "text": "Teraz płacimy!",
+   "prio": 0
+  },
+  {
+   "key": "dotknij monety",
+   "text": "Dotknij monety!",
+   "prio": 0
+  },
+  {
+   "key": "do widzenia",
+   "text": "Do widzenia!",
+   "prio": 0
+  },
+  {
+   "key": "już wystarczy",
+   "text": "Już wystarczy!",
+   "prio": 0
+  },
+  {
+   "key": "poproszę pomidora",
+   "text": "Poproszę pomidora!",
+   "prio": 0
+  },
+  {
+   "key": "poproszę jabłko",
+   "text": "Poproszę jabłko!",
+   "prio": 0
+  },
+  {
+   "key": "poproszę banana",
+   "text": "Poproszę banana!",
+   "prio": 0
+  },
+  {
+   "key": "poproszę marchewkę",
+   "text": "Poproszę marchewkę!",
+   "prio": 0
+  },
+  {
+   "key": "poproszę chleb",
+   "text": "Poproszę chleb!",
+   "prio": 0
+  },
+  {
+   "key": "poproszę ser",
+   "text": "Poproszę ser!",
+   "prio": 0
+  },
+  {
+   "key": "poproszę loda",
+   "text": "Poproszę loda!",
+   "prio": 0
+  },
+  {
+   "key": "poproszę tort",
+   "text": "Poproszę tort!",
+   "prio": 0
+  },
+  {
+   "key": "poproszę dwa pomidory",
+   "text": "Poproszę dwa pomidory!",
+   "prio": 0
+  },
+  {
+   "key": "poproszę trzy pomidory",
+   "text": "Poproszę trzy pomidory!",
+   "prio": 0
+  },
+  {
+   "key": "poproszę cztery pomidory",
+   "text": "Poproszę cztery pomidory!",
+   "prio": 0
+  },
+  {
+   "key": "poproszę dwa jabłka",
+   "text": "Poproszę dwa jabłka!",
+   "prio": 0
+  },
+  {
+   "key": "poproszę trzy jabłka",
+   "text": "Poproszę trzy jabłka!",
+   "prio": 0
+  },
+  {
+   "key": "poproszę cztery jabłka",
+   "text": "Poproszę cztery jabłka!",
+   "prio": 0
+  },
+  {
+   "key": "poproszę dwa banany",
+   "text": "Poproszę dwa banany!",
+   "prio": 0
+  },
+  {
+   "key": "poproszę trzy banany",
+   "text": "Poproszę trzy banany!",
+   "prio": 0
+  },
+  {
+   "key": "poproszę cztery banany",
+   "text": "Poproszę cztery banany!",
+   "prio": 0
+  },
+  {
+   "key": "poproszę dwie marchewki",
+   "text": "Poproszę dwie marchewki!",
+   "prio": 0
+  },
+  {
+   "key": "poproszę trzy marchewki",
+   "text": "Poproszę trzy marchewki!",
+   "prio": 0
+  },
+  {
+   "key": "poproszę cztery marchewki",
+   "text": "Poproszę cztery marchewki!",
+   "prio": 0
+  },
+  {
+   "key": "dotknij",
+   "text": "Dotknij!",
+   "prio": 0
+  },
+  {
+   "key": "phoebe skoczy",
+   "text": "Fibi skoczy!",
+   "prio": 0
+  },
+  {
+   "key": "skacz",
+   "text": "Skacz!",
+   "prio": 0
+  },
+  {
+   "key": "bum w śnieg",
+   "text": "Bum w śnieg!",
+   "prio": 0
+  },
+  {
+   "key": "ale skok",
+   "text": "Ale skok!",
+   "prio": 0
+  },
+  {
    "key": "lepimy bałwana",
    "text": "Lepimy bałwana!",
    "prio": 0
@@ -9610,6 +10395,76 @@
   {
    "key": "phoebe jest wesoła",
    "text": "Fibi jest wesoła!",
+   "prio": 0
+  },
+  {
+   "key": "wszyscy wsiadają",
+   "text": "Wszyscy wsiadają!",
+   "prio": 0
+  },
+  {
+   "key": "dotknij pociągu",
+   "text": "Dotknij pociągu!",
+   "prio": 0
+  },
+  {
+   "key": "tu tuuu",
+   "text": "Tu tuuu!",
+   "prio": 0
+  },
+  {
+   "key": "pociąg jest pełny",
+   "text": "Pociąg jest pełny!",
+   "prio": 0
+  },
+  {
+   "key": "jeszcze ktoś może wsiąść",
+   "text": "Jeszcze ktoś może wsiąść!",
+   "prio": 0
+  },
+  {
+   "key": "jesteśmy na miejscu",
+   "text": "Jesteśmy na miejscu!",
+   "prio": 0
+  },
+  {
+   "key": "do czerwonego wagonu",
+   "text": "Do czerwonego wagonu!",
+   "prio": 0
+  },
+  {
+   "key": "do żółtego wagonu",
+   "text": "Do żółtego wagonu!",
+   "prio": 0
+  },
+  {
+   "key": "do zielonego wagonu",
+   "text": "Do zielonego wagonu!",
+   "prio": 0
+  },
+  {
+   "key": "do niebieskiego wagonu",
+   "text": "Do niebieskiego wagonu!",
+   "prio": 0
+  },
+  {
+   "key": "jedzie dwóch przyjaciół",
+   "text": "Jedzie dwóch przyjaciół!",
+   "prio": 0
+  },
+  {
+   "key": "jedzie trzech przyjaciół",
+   "text": "Jedzie trzech przyjaciół!",
+   "prio": 0
+  },
+  {
+   "key": "jedzie czterech przyjaciół",
+   "text": "Jedzie czterech przyjaciół!",
+   "prio": 0
+  },
+  {
+   "key": "jedzie pięciu przyjaciół",
+   "text": "Jedzie pięciu przyjaciół!",
    "prio": 0
   },
   {
@@ -14810,6 +15665,106 @@
    "prio": 0
   },
   {
+   "key": "ouch",
+   "text": "Ouch!",
+   "prio": 0
+  },
+  {
+   "key": "who is not well?",
+   "text": "Who is not well?",
+   "prio": 0
+  },
+  {
+   "key": "gugu gaga is not well",
+   "text": "Goo-goo Gaga is not well!",
+   "prio": 0
+  },
+  {
+   "key": "nuonuo is not well",
+   "text": "Noo-noo is not well!",
+   "prio": 0
+  },
+  {
+   "key": "the bear is not well",
+   "text": "The bear is not well!",
+   "prio": 0
+  },
+  {
+   "key": "the little dog is not well",
+   "text": "The little dog is not well!",
+   "prio": 0
+  },
+  {
+   "key": "all better",
+   "text": "All better!",
+   "prio": 0
+  },
+  {
+   "key": "thank you, doctor",
+   "text": "Thank you, doctor!",
+   "prio": 0
+  },
+  {
+   "key": "where is the plaster?",
+   "text": "Where is the plaster?",
+   "prio": 0
+  },
+  {
+   "key": "where is the thermometer?",
+   "text": "Where is the thermometer?",
+   "prio": 0
+  },
+  {
+   "key": "listen to the heart",
+   "text": "Listen to the heart!",
+   "prio": 0
+  },
+  {
+   "key": "where is the ice?",
+   "text": "Where is the ice?",
+   "prio": 0
+  },
+  {
+   "key": "give some yummy soup",
+   "text": "Give some yummy soup!",
+   "prio": 0
+  },
+  {
+   "key": "give a little kiss",
+   "text": "Give a little kiss!",
+   "prio": 0
+  },
+  {
+   "key": "plaster on",
+   "text": "Plaster on!",
+   "prio": 0
+  },
+  {
+   "key": "let’s measure",
+   "text": "Let’s measure!",
+   "prio": 0
+  },
+  {
+   "key": "boom boom, boom boom",
+   "text": "Boom boom, boom boom!",
+   "prio": 0
+  },
+  {
+   "key": "brr, nice and cold",
+   "text": "Brr, nice and cold!",
+   "prio": 0
+  },
+  {
+   "key": "mmm, yummy soup",
+   "text": "Mmm, yummy soup!",
+   "prio": 0
+  },
+  {
+   "key": "a little kiss",
+   "text": "A little kiss!",
+   "prio": 0
+  },
+  {
    "key": "dress up phoebe",
    "text": "Dress up Feebee!",
    "prio": 0
@@ -14857,6 +15812,66 @@
   {
    "key": "phoebe looks lovely",
    "text": "Feebee looks lovely!",
+   "prio": 0
+  },
+  {
+   "key": "choose an egg",
+   "text": "Choose an egg!",
+   "prio": 0
+  },
+  {
+   "key": "what is inside?",
+   "text": "What is inside?",
+   "prio": 0
+  },
+  {
+   "key": "tap it again",
+   "text": "Tap it again!",
+   "prio": 0
+  },
+  {
+   "key": "that one is new",
+   "text": "That one is new!",
+   "prio": 0
+  },
+  {
+   "key": "open the red egg",
+   "text": "Open the red egg!",
+   "prio": 0
+  },
+  {
+   "key": "open the yellow egg",
+   "text": "Open the yellow egg!",
+   "prio": 0
+  },
+  {
+   "key": "open the green egg",
+   "text": "Open the green egg!",
+   "prio": 0
+  },
+  {
+   "key": "open the blue egg",
+   "text": "Open the blue egg!",
+   "prio": 0
+  },
+  {
+   "key": "open the purple egg",
+   "text": "Open the purple egg!",
+   "prio": 0
+  },
+  {
+   "key": "open the pink egg",
+   "text": "Open the pink egg!",
+   "prio": 0
+  },
+  {
+   "key": "a present from phoebe",
+   "text": "A present from Feebee!",
+   "prio": 0
+  },
+  {
+   "key": "another present tomorrow",
+   "text": "Another present tomorrow!",
    "prio": 0
   },
   {
@@ -14967,6 +15982,31 @@
   {
    "key": "you found all the pairs",
    "text": "You found all the pairs!",
+   "prio": 0
+  },
+  {
+   "key": "rub with your finger",
+   "text": "Rub with your finger!",
+   "prio": 0
+  },
+  {
+   "key": "what is underneath?",
+   "text": "What is underneath?",
+   "prio": 0
+  },
+  {
+   "key": "it’s phoebe",
+   "text": "It’s Feebee!",
+   "prio": 0
+  },
+  {
+   "key": "it’s gugu gaga",
+   "text": "It’s Goo-goo Gaga!",
+   "prio": 0
+  },
+  {
+   "key": "it’s nuonuo",
+   "text": "It’s Noo-noo!",
    "prio": 0
   },
   {
@@ -15205,6 +16245,186 @@
    "prio": 0
   },
   {
+   "key": "hold the car",
+   "text": "Hold the car!",
+   "prio": 0
+  },
+  {
+   "key": "follow the road",
+   "text": "Follow the road!",
+   "prio": 0
+  },
+  {
+   "key": "we are driving to gugu gaga",
+   "text": "We are driving to Goo-goo Gaga!",
+   "prio": 0
+  },
+  {
+   "key": "we are driving to nuonuo",
+   "text": "We are driving to Noo-noo!",
+   "prio": 0
+  },
+  {
+   "key": "we are driving home",
+   "text": "We are driving home!",
+   "prio": 0
+  },
+  {
+   "key": "we are driving to the farm",
+   "text": "We are driving to the farm!",
+   "prio": 0
+  },
+  {
+   "key": "welcome to phoebe’s shop",
+   "text": "Welcome to Feebee’s shop!",
+   "prio": 0
+  },
+  {
+   "key": "time to pay",
+   "text": "Time to pay!",
+   "prio": 0
+  },
+  {
+   "key": "tap the coin",
+   "text": "Tap the coin!",
+   "prio": 0
+  },
+  {
+   "key": "that is enough",
+   "text": "That is enough!",
+   "prio": 0
+  },
+  {
+   "key": "i want a tomato",
+   "text": "I want a tomato!",
+   "prio": 0
+  },
+  {
+   "key": "i want an apple",
+   "text": "I want an apple!",
+   "prio": 0
+  },
+  {
+   "key": "i want a banana",
+   "text": "I want a banana!",
+   "prio": 0
+  },
+  {
+   "key": "i want a carrot",
+   "text": "I want a carrot!",
+   "prio": 0
+  },
+  {
+   "key": "i want some bread",
+   "text": "I want some bread!",
+   "prio": 0
+  },
+  {
+   "key": "i want some cheese",
+   "text": "I want some cheese!",
+   "prio": 0
+  },
+  {
+   "key": "i want an ice cream",
+   "text": "I want an ice cream!",
+   "prio": 0
+  },
+  {
+   "key": "i want a cake",
+   "text": "I want a cake!",
+   "prio": 0
+  },
+  {
+   "key": "i want two tomatoes",
+   "text": "I want two tomatoes!",
+   "prio": 0
+  },
+  {
+   "key": "i want three tomatoes",
+   "text": "I want three tomatoes!",
+   "prio": 0
+  },
+  {
+   "key": "i want four tomatoes",
+   "text": "I want four tomatoes!",
+   "prio": 0
+  },
+  {
+   "key": "i want two apples",
+   "text": "I want two apples!",
+   "prio": 0
+  },
+  {
+   "key": "i want three apples",
+   "text": "I want three apples!",
+   "prio": 0
+  },
+  {
+   "key": "i want four apples",
+   "text": "I want four apples!",
+   "prio": 0
+  },
+  {
+   "key": "i want two bananas",
+   "text": "I want two bananas!",
+   "prio": 0
+  },
+  {
+   "key": "i want three bananas",
+   "text": "I want three bananas!",
+   "prio": 0
+  },
+  {
+   "key": "i want four bananas",
+   "text": "I want four bananas!",
+   "prio": 0
+  },
+  {
+   "key": "i want two carrots",
+   "text": "I want two carrots!",
+   "prio": 0
+  },
+  {
+   "key": "i want three carrots",
+   "text": "I want three carrots!",
+   "prio": 0
+  },
+  {
+   "key": "i want four carrots",
+   "text": "I want four carrots!",
+   "prio": 0
+  },
+  {
+   "key": "tap",
+   "text": "Tap!",
+   "prio": 0
+  },
+  {
+   "key": "and phoebe jumps",
+   "text": "And Feebee jumps!",
+   "prio": 0
+  },
+  {
+   "key": "jump",
+   "text": "Jump!",
+   "prio": 0
+  },
+  {
+   "key": "oops",
+   "text": "Oops!",
+   "prio": 0
+  },
+  {
+   "key": "boom in the snow",
+   "text": "Boom in the snow!",
+   "prio": 0
+  },
+  {
+   "key": "what a jump",
+   "text": "What a jump!",
+   "prio": 0
+  },
+  {
    "key": "let’s build a snowman",
    "text": "Let’s build a snowman!",
    "prio": 0
@@ -15347,6 +16567,71 @@
   {
    "key": "phoebe is so happy",
    "text": "Feebee is so happy!",
+   "prio": 0
+  },
+  {
+   "key": "all aboard",
+   "text": "All aboard!",
+   "prio": 0
+  },
+  {
+   "key": "toot toot",
+   "text": "Toot toot!",
+   "prio": 0
+  },
+  {
+   "key": "the train is full",
+   "text": "The train is full!",
+   "prio": 0
+  },
+  {
+   "key": "there is room for one more",
+   "text": "There is room for one more!",
+   "prio": 0
+  },
+  {
+   "key": "we are there",
+   "text": "We are there!",
+   "prio": 0
+  },
+  {
+   "key": "to the red wagon",
+   "text": "To the red wagon!",
+   "prio": 0
+  },
+  {
+   "key": "to the yellow wagon",
+   "text": "To the yellow wagon!",
+   "prio": 0
+  },
+  {
+   "key": "to the green wagon",
+   "text": "To the green wagon!",
+   "prio": 0
+  },
+  {
+   "key": "to the blue wagon",
+   "text": "To the blue wagon!",
+   "prio": 0
+  },
+  {
+   "key": "two friends may come",
+   "text": "Two friends may come!",
+   "prio": 0
+  },
+  {
+   "key": "three friends may come",
+   "text": "Three friends may come!",
+   "prio": 0
+  },
+  {
+   "key": "four friends may come",
+   "text": "Four friends may come!",
+   "prio": 0
+  },
+  {
+   "key": "five friends may come",
+   "text": "Five friends may come!",
    "prio": 0
   },
   {

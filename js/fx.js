@@ -13,7 +13,7 @@ const Fx = (() => {
     host.prepend(cv);
     const g = cv.getContext('2d');
     const dpr = Math.min(window.devicePixelRatio || 1, 1.5);
-    let W = 0, H = 0, parts = [], rockets = [], raf = 0, last = 0, auto = !!o.auto, nextAuto = 0, showUntil = 0;
+    let W = 0, H = 0, parts = [], rockets = [], faces = [], raf = 0, last = 0, auto = !!o.auto, nextAuto = 0, showUntil = 0;
     function size() {
       const w = host.clientWidth, hh = host.clientHeight;
       if (w === W && hh === H) return;
@@ -52,6 +52,23 @@ const Fx = (() => {
         run();
       });
     }
+    // a firework in the shape of Phoebe: her picture as a grid of coloured sparks
+    function face(x, y) {
+      size();
+      const im = new Image(); im.crossOrigin = 'anonymous';
+      im.onload = () => {
+        const n = 58, c = document.createElement('canvas'); c.width = c.height = n;
+        const k = c.getContext('2d'); k.drawImage(im, 0, 0, n, n);
+        let d; try { d = k.getImageData(0, 0, n, n).data; } catch (e) { return; }
+        const px = Math.min(W * 1.15, H * 0.95) / n, dots = [];
+        for (let j = 0; j < n; j++) for (let i = 0; i < n; i++) {
+          const o = (j * n + i) * 4; if (d[o + 3] < 140 || d[o] + d[o + 1] + d[o + 2] < 170) continue;
+          dots.push({ dx: (i - n / 2) * px, dy: (j - n * 0.6) * px, c: `rgb(${d[o]},${d[o + 1]},${d[o + 2]})`, r: Math.random() });
+        }
+        faces.push({ x: x ?? W / 2, y: y ?? H * 0.37, px, dots, t: 0 }); Sound.boom(); run();
+      };
+      im.src = Phoebe.img('plain');
+    }
     function frame(now) {
       raf = 0;
       if (!cv.isConnected) return;
@@ -89,13 +106,26 @@ const Fx = (() => {
           g.beginPath(); g.moveTo(p.x, p.y); g.lineTo(p.x - p.vx * 0.12, p.y - p.vy * 0.12); g.stroke();
           return true;
         });
+        g.globalCompositeOperation = 'source-over';
+        faces = faces.filter(f => {
+          f.t += dt; if (f.t > 4.4) return false;
+          const e = 1 - Math.pow(1 - Math.min(f.t / 0.7, 1), 3), out = Math.max(0, f.t - 2.9);
+          const R = f.px * 36, bg = g.createRadialGradient(f.x, f.y, R * 0.55, f.x, f.y, R); // a piece of night sky behind her
+          bg.addColorStop(0, '#14173f'); bg.addColorStop(1, '#14173f00');
+          g.globalAlpha = 0.95 * e * Math.max(0, 1 - out); g.fillStyle = bg; g.fillRect(f.x - R, f.y - R, R * 2, R * 2);
+          f.dots.forEach(p => {
+            g.globalAlpha = Math.max(0, 1 - out / (0.7 + p.r * 0.8)) * (0.78 + 0.22 * Math.sin(f.t * 9 + p.r * 40)); g.fillStyle = p.c;
+            g.beginPath(); g.arc(f.x + p.dx * e, f.y + p.dy * e + out * out * (30 + p.r * 60), f.px * 0.46, 0, 7); g.fill();
+          });
+          return true;
+        });
       }
       run();
     }
     function run() { if (!raf) { last = last || performance.now(); raf = requestAnimationFrame(frame); } }
     size(); run();
     return {
-      launch,
+      launch, face,
       show(ms) { showUntil = performance.now() + ms; run(); },
       set auto(v) { auto = v; run(); },
       stop() { cancelAnimationFrame(raf); cv.remove(); }
