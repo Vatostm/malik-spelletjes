@@ -35,11 +35,11 @@ const Fx = (() => {
     }
     function burst(x, y, c, shape) {
       const n = calm() ? 24 : shape === 'ball' ? 64 : 52;
-      const v = Math.min(W, H) * (0.34 + Math.random() * 0.12);
+      const v = Math.min(W, H) * (0.4 + Math.random() * 0.14);
       for (let i = 0; i < n; i++) {
         const [dx, dy] = dir(shape, i, n);
         const life = shape === 'palm' ? 1.9 : 1.3 + Math.random() * 0.4;
-        parts.push({ x, y, vx: dx * v, vy: dy * v, t: 0, life, c: Math.random() < 0.15 ? '#fff' : c, s: 1.6 + Math.random() * 1.6, gr: shape === 'palm' ? 110 : 45 });
+        parts.push({ x, y, vx: dx * v, vy: dy * v, t: 0, life, c: Math.random() < 0.15 ? '#fff' : c, s: 2.1 + Math.random() * 1.9, gr: shape === 'palm' ? 110 : 45 });
       }
       if (parts.length > 900) parts.splice(0, parts.length - 900);
     }
@@ -58,8 +58,7 @@ const Fx = (() => {
       const dt = Math.min((now - last) / 1000, 0.05); last = now;
       if (cv.offsetParent !== null || cv.getClientRects().length) {
         size();
-        g.globalCompositeOperation = 'destination-out';
-        g.globalAlpha = 1; g.fillStyle = 'rgba(0,0,0,.2)'; g.fillRect(0, 0, W, H);
+        g.clearRect(0, 0, W, H); // tails are drawn per spark: fading the canvas leaves dark smudges
         g.globalCompositeOperation = 'lighter';
         const showing = now < showUntil;
         if ((auto || showing) && now > nextAuto && !document.hidden) {
@@ -71,6 +70,7 @@ const Fx = (() => {
           const k = Math.min(r.t, 1), e = 1 - (1 - k) * (1 - k);
           const x = r.x0 + (r.x - r.x0) * e, y = H + (r.y1 - H) * e;
           g.globalAlpha = 1; g.fillStyle = '#ffe9b0'; g.beginPath(); g.arc(x, y, 3, 0, 7); g.fill();
+          g.globalAlpha = 0.45; g.strokeStyle = '#ffd98a'; g.lineWidth = 3; g.beginPath(); g.moveTo(x, y); g.lineTo(x, Math.min(H, y + 34)); g.stroke();
           if (k < 1) return true;
           burst(r.x, r.y1, r.c, r.sh);
           if (!r.quiet) Sound.boom();
@@ -85,6 +85,8 @@ const Fx = (() => {
           p.x += p.vx * dt; p.y += p.vy * dt;
           g.globalAlpha = Math.max(0, 1 - p.t / p.life); g.fillStyle = p.c;
           g.beginPath(); g.arc(p.x, p.y, p.s, 0, 7); g.fill();
+          g.strokeStyle = p.c; g.lineWidth = p.s; g.globalAlpha *= 0.4;
+          g.beginPath(); g.moveTo(p.x, p.y); g.lineTo(p.x - p.vx * 0.12, p.y - p.vy * 0.12); g.stroke();
           return true;
         });
       }

@@ -82,7 +82,7 @@ Both also move into Phoebe's house: Gugu Gaga at 8 🍅 and Nuonuo at 16 🍅.
 
 The friends' pictures and sounds come from other fan repos through jsDelivr, pinned to one commit, and the sources are listed in `js/friends.js`: [nbspqq/gugugaga](https://github.com/nbspqq/gugugaga), [Hidden61ade/GugugagaPenguin](https://github.com/Hidden61ade/GugugagaPenguin), [Yakuso234/workFeiBi](https://github.com/Yakuso234/workFeiBi) and [bujue53/phoebe-vs-nuonuo](https://github.com/bujue53/phoebe-vs-nuonuo). That last repo also has 6 extra "wuu~ Phoebe chubi" clips. These are fan works without a clear licence, so this is only for private, non-commercial use.
 
-### New Year and winter (version 20)
+### New Year and winter (version 21)
 Christmas is over: from 27 December to 6 January the home screen has a night sky with fireworks, a countdown ("Nog twee nachtjes slapen!") and a party hat for the buddy. After that (January and February) it becomes a snowy winter theme by itself. New games get a yellow "nieuw" sticker until they have been played once.
 
 | Game | What he does | Levels |
